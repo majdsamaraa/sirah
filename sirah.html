@@ -50,6 +50,13 @@ body{margin:0;min-height:100vh;overflow-x:clip;color:#f8f5ec;background:#060a1c}
 .rise{animation:rise .4s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .chunk{display:inline;padding:4px 8px;margin:2px;border-radius:10px;cursor:pointer;line-height:2.4;transition:all .2s;border:1px solid rgba(242,195,91,.15);background:rgba(30,41,70,.5);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tlq{position:relative;padding:4px 22px 4px 0;margin-bottom:6px}
+.tlq::before{content:'';position:absolute;right:7px;top:10px;bottom:10px;width:2px;background:rgba(242,195,91,.35);border-radius:2px}
+.tlq-y{position:relative;font-size:13px;font-weight:900;color:#f2c35b;margin:12px 0 6px}
+.tlq-y:first-child{margin-top:0}
+.tlq-y::before{content:'';position:absolute;right:-20px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#f2c35b;box-shadow:0 0 10px rgba(242,195,91,.7)}
+.chunk.tlq-e{display:block;margin:0 0 7px;padding:11px 14px;font-size:clamp(15px,2.2vw,19px);font-weight:800;line-height:1.6;border-radius:12px;border:1px solid rgba(242,195,91,.4);background:rgba(30,41,70,.75)}
+.chunk.tlq-dim{opacity:.38;cursor:default;border-style:dashed;border-color:rgba(148,163,184,.3);background:rgba(15,23,42,.4)}
 .chunk:hover:not(.locked){background:rgba(242,195,91,.2);border-color:rgba(242,195,91,.8)}
 .chip{transition:all .2s cubic-bezier(.22,1,.36,1)}
 .pts{position:fixed;left:50%;top:38%;z-index:96;pointer-events:none;animation:ptsUp 1.3s cubic-bezier(.22,1,.36,1) forwards}
@@ -102,7 +109,23 @@ body{margin:0;min-height:100vh;overflow-x:clip;color:#f8f5ec;background:#060a1c}
 #ctlF{left:14px}#ctlB{right:14px}
 #act{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);z-index:6;white-space:nowrap;animation:actPulse 1.4s ease-in-out infinite}
 @keyframes actPulse{0%,100%{box-shadow:0 0 0 0 rgba(242,195,91,.7)}50%{box-shadow:0 0 0 14px rgba(242,195,91,0)}}
-#hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;z-index:4}
+#hud{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;z-index:4}
+#hudSt{display:flex;align-items:center;padding:6px 12px 6px 12px;border-radius:999px;background:rgba(4,7,22,.8);border:1px solid rgba(242,195,91,.4);pointer-events:auto;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.jn{position:relative;display:flex;flex-direction:column;align-items:center}
+.jn .c{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(242,195,91,.4);color:rgba(246,214,140,.62);background:rgba(20,26,52,.85);transition:all .5s}
+.jn .c svg{width:64%;height:64%}
+.jn.done .c{border-color:#f2c35b;color:#fbe3a6;background:rgba(122,82,22,.6)}
+.jn.done .ok{position:absolute;bottom:-3px;left:-3px;width:15px;height:15px;border-radius:50%;background:#10b981;color:#fff;font-size:9px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #04131a}
+.jn.cur .c{width:44px;height:44px;border:2px solid #f6d27a;color:#fff6d8;background:rgba(150,100,24,.75);animation:jpulse 2.2s ease-in-out infinite}
+.jn .lb{position:absolute;top:calc(100% + 5px);white-space:nowrap;font-size:13px;font-weight:900;color:#ffe9b0;background:rgba(4,7,22,.82);border:1px solid rgba(242,195,91,.35);padding:2px 10px;border-radius:999px}
+.jl{width:14px;height:2px;margin:0 3px;border-radius:2px;background:rgba(242,195,91,.28)}
+.jl.done{background:#f2c35b}
+@keyframes jpulse{0%,100%{box-shadow:0 0 0 0 rgba(246,210,122,.55),0 0 16px rgba(246,210,122,.45)}50%{box-shadow:0 0 0 7px rgba(246,210,122,0),0 0 22px rgba(246,210,122,.7)}}
+.hchip{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(4,7,22,.8);border:1px solid rgba(242,195,91,.4);color:#ffe9b0;font-weight:900;font-size:15px;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.hchip svg{width:20px;height:20px;color:#f6d27a}
+.hchip small{font-size:11px;font-weight:800;color:#cbb98a}
+@media (max-width:560px){.jn .c{width:24px;height:24px}.jn.cur .c{width:36px;height:36px}.jl{width:8px;margin:0 2px}#hudSt{padding:5px 8px}.jn .lb{font-size:11px}.hchip{padding:5px 9px;font-size:13px}.hchip small{display:none}.hchip svg{width:17px;height:17px}}
+
 #hint{position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:4;pointer-events:none;white-space:nowrap}
 #hint:empty{display:none}
 #reciteCap{position:fixed;left:50%;top:6px;transform:translateX(-50%);z-index:92;width:min(94vw,640px);text-align:center;transition:opacity .5s}
@@ -142,10 +165,12 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
 .logo-host{position:absolute;top:50%;left:10px;transform:translateY(-50%);height:calc(100% - 12px);max-height:58px;width:auto;border-radius:6px;box-shadow:0 3px 12px rgba(0,0,0,.3)}
 .logo-cert{position:absolute;top:14px;left:14px;width:clamp(70px,9vw,104px);height:auto;border-radius:6px}
 /* ---- book, map, flying page ---- */
-.mdot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.35);filter:grayscale(1) brightness(.6);transition:all .5s}
+.si{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.22em;flex-shrink:0}
+.mdot svg{width:64%;height:64%}
+.mdot{color:#f6d27a;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:12px;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.35);filter:grayscale(1) brightness(.6);transition:all .5s}
 .mdot.big{width:34px;height:34px;font-size:18px}
 .mdot.on{filter:none;border-color:#f2c35b;box-shadow:0 0 10px rgba(242,195,91,.75),inset 0 0 6px rgba(242,195,91,.4);background:rgba(120,80,20,.55)}
-.mdot.pop{animation:mpop .9s ease}
+.mdot.pop,.jn .c.pop{animation:mpop .9s ease}
 @keyframes mpop{0%{transform:scale(1)}35%{transform:scale(1.9);box-shadow:0 0 28px #ffd77a}100%{transform:scale(1)}}
 .mline{display:inline-block;width:6px;height:2px;background:rgba(242,195,91,.35);vertical-align:middle}
 .bmap{display:flex;align-items:center;gap:2px}.hb-map{display:flex;align-items:center;gap:1px}
@@ -193,7 +218,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
   #bookPrint .tlist{display:grid;gap:2.2mm;margin-top:5mm}#bookPrint .trow{display:flex;gap:4mm;padding:2.2mm 3mm;border-radius:2.5mm;background:rgba(255,255,255,.05);font-size:11pt}
   #bookPrint .trow b{min-width:34mm;color:#f2c35b}
   #bookPrint .last{display:flex;align-items:center;justify-content:center}#bookPrint .last .bpage{width:100%;padding:12mm}
-  #bookPrint .mdot{width:12mm;height:12mm;font-size:16pt}#bookPrint .mline{width:5mm}
+  #bookPrint .mdot{width:12mm;height:12mm;font-size:16pt}#bookPrint .mdot{color:#8a5a12}#bookPrint .mdot.on{color:#3f2604}#bookPrint .mline{width:5mm}
   /* ---- parchment pages ---- */
   #bookPrint .pp.parch{background:radial-gradient(ellipse at 30% 20%,#fbf1d8,#f1e0b6 55%,#e6cd96)!important;color:#3b2612!important;border:0!important;padding:0!important;overflow:hidden}
   #bookPrint .pp.parch::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(120,70,20,.22))}
@@ -537,10 +562,10 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
       <div id="worldWrap" class="glass">
         <canvas id="world"></canvas>
         <div id="hud">
-          <div id="hudSt" class="px-3 py-1.5 rounded-xl bg-slate-950/75 text-xs sm:text-sm font-black text-amber-100"></div>
+          <div id="hudSt"></div>
           <div class="flex gap-1.5">
-            <div id="hudDates" class="px-2.5 py-1.5 rounded-xl bg-slate-950/75 text-xs sm:text-sm font-black" title="تحديات هذه المحطة">📜 0/3</div>
-            <button id="hudBag" type="button" class="px-2 py-1 rounded-xl bg-slate-950/75 text-sm cursor-pointer flex items-center gap-1" title="كتاب رحلتي — اضغط لتقرأه"><span class="hb-book">📖</span><span class="hb-map"></span></button>
+            <div id="hudDates" class="hchip" title="تحديات هذه المحطة"></div>
+            <button id="hudBag" type="button" class="hchip cursor-pointer" style="pointer-events:auto" title="كتاب رحلتي — اضغط لتقرأه"></button>
           </div>
         </div>
         <div id="hint" class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-amber-400/40 text-xs sm:text-sm font-black text-amber-100"></div>
@@ -550,7 +575,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
       </div>
       <div id="tbar" class="t-only glass rounded-2xl p-2 flex flex-wrap items-center justify-center gap-1.5">
         <span class="text-xs font-black text-sky-300 ml-1">🔧</span>
-        <button type="button" data-jump="0" class="tchip">🕋 1</button><button type="button" data-jump="1" class="tchip">⛰️ 2</button><button type="button" data-jump="2" class="tchip">🌙 3</button><button type="button" data-jump="3" class="tchip">🌴 4</button><button type="button" data-jump="4" class="tchip">☀️ 5</button>
+        <button type="button" data-jump="0" class="tchip">1</button><button type="button" data-jump="1" class="tchip">2</button><button type="button" data-jump="2" class="tchip">3</button><button type="button" data-jump="3" class="tchip">4</button><button type="button" data-jump="4" class="tchip">5</button>
         <button id="tNext" type="button" class="tchip">⏭ التالي</button><button id="tCamp" type="button" class="tchip">⛺ المخيّم</button>
         <div id="tmap" class="w-full flex flex-wrap items-center justify-center gap-1 pt-1.5 mt-1 border-t border-slate-700/60"></div>
       </div>
@@ -585,7 +610,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 09:20</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 10:05</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -602,7 +627,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     <div class="flex flex-wrap gap-2 mb-3">
       <span class="text-xs font-black text-slate-300 self-center">نمط المعاينة:</span>
       <button type="button" data-tmode="learn" class="tchip">🧭 رحلة التعلّم</button><button type="button" data-tmode="quiz" class="tchip">📝 رحلة الاختبار</button>
-      <button id="tReveal" type="button" class="tchip">👁️ إظهار الأجوبة</button><button id="tSkip" type="button" class="tchip">⏩ تخطّي المشاهد</button><button id="tFree" type="button" class="tchip">🚶 مشي حر</button>
+      
     </div>
     <div class="flex flex-wrap gap-2 mb-3">
       <button id="tBook" type="button" class="tchip">📥 ملخص الرحلة كاملًا</button><button id="tAsStudent" type="button" class="tchip">🎒 جرّب كطالب (نافذة جديدة)</button><button id="tSplit" type="button" class="tchip">🖥️📱 شاشة الصف + جوال طالب</button>
@@ -637,9 +662,21 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const isAyah = s => (String(s).match(/[ً-ْ]/g) || []).length >= 6;
 
 /* ================= TEACHER PREVIEW (open with ?teacher) ================= */
-const TEACH = { on: /[?&]teacher\b/.test(location.search), skipCine:false, free:true, reveal:false, mode:'learn', tab:'stations', st:-1 };
+const TEACH = { on: /[?&]teacher\b/.test(location.search), skipCine:false, free:true, reveal:true, mode:'learn', tab:'stations', st:-1 };
 
 /* ================= DATA ================= */
+/* ---- station icons: thin gold line drawings, one style everywhere (HUD, book, teacher tools, report, films) ---- */
+const SI_P = [
+  'M4.5 8.2 12 5l7.5 3.2v9.6L12 21l-7.5-3.2zM4.5 8.2 12 11.4l7.5-3.2M12 11.4V21M4.5 11.3 12 14.5l7.5-3.2',
+  'M2 20.5 8.6 8l2.6 3.6L14.6 6 22 20.5zM10.3 20.5c0-2.6.8-4 1.7-4s1.7 1.4 1.7 4M17.5 3.2v1.6M16.7 4h1.6',
+  'M3.5 20v-5.5c0-1.6 1.2-2.6 2.6-2.6.6-2.4 2-3.6 3.6-3.6s2.6 1.4 3 3c.5-1.1 1.4-1.7 2.4-1.7h1.4l.8-3.2c.2-.7.8-1.1 1.5-1.1h.9l.8 1.4-1.2.6-1 4.4c-.3 1.3-1.2 2.3-2.4 2.6V20M7.2 15.2V20M15.4 15.2V20',
+  'M5.5 20.5V14a6.5 6.5 0 0 1 13 0v6.5zM12 7.5V4.6M10.9 4.6h2.2M3 20.5h18M9.6 20.5v-3a2.4 2.4 0 0 1 4.8 0v3',
+  'M6 21.5V2.8M6 4h12.5l-2.8 3.6 2.8 3.6H6M4 21.5h4'
+];
+const ICO_BOOK = 'M3.5 6.5C6 5.6 9 5.8 12 7.3c3-1.5 6-1.7 8.5-.8V19c-2.5-.9-5.5-.7-8.5.8-3-1.5-6-1.7-8.5-.8zM12 7.3v12.5';
+const ICO_SCROLL = 'M7 4.5h10.5a2 2 0 0 1 0 4H17v9.5a2 2 0 0 1-2 2H6.5a2 2 0 0 1 0-4H7zM9.5 9h5M9.5 12h5M9.5 15h3';
+const svgI = (d, cls) => `<svg class="${cls || 'si'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const SI = (i, cls) => svgI(SI_P[i], cls);
 const STATIONS = [
   { key:'makkah',  icon:'🕋', short:'مكة المكرمة', name:'المحطة الأولى: مكة المكرمة', sub:'المولد والنشأة في مكة' },
   { key:'hira',    icon:'⛰️', short:'غار حراء',    name:'المحطة الثانية: غار حراء', sub:'بداية الوحي والدعوة' },
@@ -647,7 +684,16 @@ const STATIONS = [
   { key:'madinah', icon:'🌴', short:'المدينة',     name:'المحطة الرابعة: المدينة المنورة', sub:'بناء المجتمع الجديد' },
   { key:'fath',    icon:'☀️', short:'الفتح والوداع', name:'المحطة الخامسة: فتح مكة وحجة الوداع', sub:'تمام النعمة وختام الرحلة' }
 ];
+STATIONS.forEach((S,i) => { S.icon = SI(i); });
 
+// Madinah timeline for the two "pick from the timeline" questions: k = 'b' (building the community) or 'g' (battles)
+const MADINAH_TL = [
+  { y:'السنة الأولى للهجرة', ev:[ { t:'وصل النبيُّ ﷺ إلى المدينة المنورة', k:'b' }, { t:'بنى المسجدَ النبويَّ', k:'b' }, { t:'آخى بين المهاجرين والأنصار', k:'b' }, { t:'كتب وثيقةً تنظّم حياةَ أهلها', k:'b' } ] },
+  { y:'السنة الثانية للهجرة', ev:[ { t:'غزوة بدرٍ الكبرى', k:'g' } ] },
+  { y:'السنة الثالثة للهجرة', ev:[ { t:'غزوة أُحُد', k:'g' } ] },
+  { y:'السنة الخامسة للهجرة', ev:[ { t:'غزوة الخندق', k:'g' } ] }
+];
+const MADINAH_EV = MADINAH_TL.flatMap(g => g.ev);
 const MADINAH_TEXT = [
   'وصل النبيُّ ﷺ إلى المدينة المنورة،', 'فبنى المسجدَ النبويَّ،', 'وآخى بين المهاجرين والأنصار،',
   'وكتب وثيقةً تنظّم حياةَ أهلها.', 'وفي السنة الثانية للهجرة', 'كانت غزوةُ بدرٍ الكبرى',
@@ -707,15 +753,15 @@ const Q = [
     why:'استأجر النبي ﷺ وأبو بكر دليلًا ماهرًا بالطرق هو عبد الله بن أُريقط، وكان أمينًا مع أنه على دين قومه.',
     lesson:'الأخذ بالأسباب من التوكل: اختار النبي ﷺ دليلًا خبيرًا، وطريقًا غير معتاد، ووقتًا مناسبًا.' },
 
-  { st:3, type:'hunt', prompt:'انقر على العمل الذي جعل المسلمين في المدينة إخوةً متحابين:', a:2,
+  { st:3, type:'hunt', pick:'b', prompt:'من الخط الزمني: اختر العمل الذي جعل المسلمين في المدينة إخوةً متحابين', a:2,
     hint:'ابحث عن جملة فيها «المهاجرين» و«الأنصار».',
     why:'آخى النبي ﷺ بين المهاجرين القادمين من مكة والأنصار من أهل المدينة، فتقاسموا البيوت والأموال.',
     lesson:'قبلها بنى ﷺ المسجد النبوي، ليكون مكان العبادة والعلم واجتماع المسلمين.' },
-  { st:3, type:'hunt', prompt:'انقر على الغزوة التي كانت أول انتصار كبير للمسلمين، وسمّاها القرآن «يوم الفرقان»:', a:5,
+  { st:3, type:'hunt', pick:'g', prompt:'من الخط الزمني: اختر الغزوة التي كانت أول انتصار كبير للمسلمين، وسمّاها القرآن «يوم الفرقان»', a:4,
     hint:'وقعت في رمضان من السنة الثانية للهجرة.',
     why:'غزوة بدر الكبرى في رمضان سنة 2هـ، نصر الله فيها المؤمنين وكانوا نحو ثلاثمئة رجل.',
     lesson:'النصر من عند الله، وليس بكثرة العدد والعتاد.' },
-  { st:3, type:'hunt', prompt:'انقر على اسم الصحابي صاحب فكرة حفر الخندق:', a:11,
+  { st:3, type:'mcq', prompt:'مَن الصحابي الذي أشار على النبي ﷺ بحفر الخندق؟', options:['أبو بكر الصديق رضي الله عنه','سلمان الفارسي رضي الله عنه','عمر بن الخطاب رضي الله عنه','علي بن أبي طالب رضي الله عنه'], a:1,
     hint:'هو صحابي جاء من بلاد فارس.',
     why:'أشار سلمان الفارسي رضي الله عنه بحفر الخندق، وكانت هذه طريقة معروفة في بلاده.',
     lesson:'كان النبي ﷺ يستشير أصحابه ويأخذ بالرأي الصائب، وحفر الخندق بيده مع المسلمين.' },
@@ -1718,13 +1764,14 @@ function finaleCine(c,w,h,t,k){
   layer(1, () => {
     filmGround(c, cam, H, 0.03*H, '#141230', '#04030c', 1);
     // the road of light with the five stations glowing along it
-    const st = ['🕋','⛰️','🌙','🌴','☀️'], X = [1.6, 0.9, 0.2, -0.5, -1.2].map(v => v*H), shown = sstep(0.5, 6, k);
+    const X = [1.6, 0.9, 0.2, -0.5, -1.2].map(v => v*H), shown = sstep(0.5, 6, k);
     c.save(); c.globalCompositeOperation = 'lighter';
     for(let i=0;i<180;i++){ const q = i/180, x = lerp(2.0*H, -1.6*H, q), y = 0.045*H + Math.sin(q*9)*0.01*H; if(q > shown) break;
       c.globalAlpha = 0.5*(0.6 + 0.4*Math.sin(t*3 - q*30)); glow(c, x, y, 0.014*H, 'rgba(255,220,150,1)', 1); }
     c.restore(); c.globalAlpha = 1;
     X.forEach((x, i) => { const on = sstep(0.5 + i*1.1, 1.3 + i*1.1, k); if(on <= 0) return; glow(c, x, 0.02*H, 0.07*H, 'rgba(255,214,140,.9)', on);
-      c.globalAlpha = on; c.font = `${0.04*H}px sans-serif`; c.textAlign = 'center'; c.fillText(st[i], x, -0.04*H); c.globalAlpha = 1; });
+      c.globalAlpha = on; const sz = 0.05*H; c.save(); c.translate(x - sz/2, -0.04*H - sz*0.85); c.scale(sz/24, sz/24);
+      c.strokeStyle = '#ffe3a0'; c.lineWidth = 1.8; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(new Path2D(SI_P[i])); c.restore(); c.globalAlpha = 1; });
     silCaravan(c, lerp(-0.2*H, -1.0*H, sstep(0, 9, k)), 0.04*H, u, t, true, '#03040b', 'rgba(200,190,255,.7)', null);
   });
   grain(c,w,h,t,0.03); cineBars(c,w,h,k,dur); cineFades(c,w,h,k,dur);
@@ -1804,9 +1851,16 @@ const BOOK = [
     lessons:['العفو عند المقدرة من أعظم الأخلاق.','التواضع لله عند النصر.','سيرة النبي ﷺ قدوة لنا في الصدق والصبر والرحمة والتخطيط والتوكل على الله.','في ثلاث وعشرين سنة غيّر النبي ﷺ وجه التاريخ.'],
     ayah:'وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ', ref:'الأنبياء: 107', ask:'ما أكثر ما أثّر فيك من سيرته ﷺ؟' }
 ];
+BOOK.forEach((B,i) => { B.icon = SI(i); });
 const hasPage = si => bag.includes(CAMP[si].reward.i);
 const pagesN = () => BOOK.filter((_,i) => hasPage(i)).length;
 // the little map in the HUD: five stations, lit once their page is collected
+// the journey bar: done stations carry a check, the current one is larger and named, the rest wait dimly
+function journeyHTML(cur){
+  return STATIONS.map((S,i) => { const done = hasPage(i) && i !== cur;
+    return `<span class="jn ${done ? 'done' : ''} ${i === cur ? 'cur' : ''}" data-mi="${i}"><span class="c">${SI(i)}</span>${done ? '<span class="ok">✓</span>' : ''}${i === cur ? `<span class="lb">${esc(S.short)}</span>` : ''}</span>`; })
+    .map((h,i) => i ? `<span class="jl ${hasPage(i-1) ? 'done' : ''}"></span>` + h : h).join('');
+}
 function mapHTML(big){
   return BOOK.map((B,i) => `<span class="mdot ${hasPage(i) ? 'on' : ''} ${big ? 'big' : ''}" data-mi="${i}">${B.icon}</span>`).join('<span class="mline"></span>');
 }
@@ -1826,7 +1880,7 @@ function collectPage(si, then){
     const dx = (t.left + t.width/2) - (c.left + c.width/2), dy = (t.top + t.height/2) - (c.top + c.height/2);
     fl.querySelector('.pf-in').style.transform = `translate(${dx}px, ${dy}px) scale(.06) rotate(-8deg)`; fl.classList.add('fly');
   }, 2300);
-  setTimeout(() => { fl.className = ''; updBag(); const d = document.querySelector(`#hudBag .mdot[data-mi="${si}"]`); if(d){ d.classList.add('pop'); setTimeout(() => d.classList.remove('pop'), 900); } play('pick'); then && then(); }, 3050);
+  setTimeout(() => { fl.className = ''; updBag(); const d = document.querySelector(`#hudSt .jn[data-mi="${si}"] .c`); if(d){ d.classList.add('pop'); setTimeout(() => d.classList.remove('pop'), 900); } play('pick'); then && then(); }, 3050);
 }
 // the book viewer (tap the map in the HUD)
 function openBook(start){
@@ -1962,6 +2016,7 @@ function heroScene(c,w,h,t){
 }
 
 document.querySelectorAll('[data-logo]').forEach(im => { im.src = LOGO; });
+document.querySelectorAll('[data-jump]').forEach(b => { const i = +b.dataset.jump; b.innerHTML = SI(i) + ' ' + (i + 1); b.title = STATIONS[i].short; });
 /* ================= SCREENS ================= */
 const SCREENS = ['home','soloSetup','hostSetup','lobby','hostLive','hostEnd','join','game','summary'];
 function show(id){
@@ -1996,7 +2051,7 @@ function closeSheet(){ $('sheet').classList.add('hidden'); G.open = false; }
 function status(icon, txt){ const s = $('status'); if(!s) return; $('statusIcon').textContent = icon; $('statusTxt').textContent = txt; s.classList.remove('hidden'); s.classList.add('flex'); }
 function hideStatus(){ const s = $('status'); if(!s) return; s.classList.add('hidden'); s.classList.remove('flex'); }
 const optsHtml = (q, cols, attr = 'data-o', extra = '') => `<div class="grid ${cols} gap-3">${shuffle(q.options.map((o,i) => [o,i])).map(([o,i]) => `<button type="button" ${attr}="${i}" class="opt ${extra} px-4 py-3.5 rounded-2xl bg-slate-800/80 border-2 border-slate-600/70 ${isAyah(o) ? 'ayah text-xl sm:text-2xl' : 'text-base sm:text-lg'} font-bold text-white cursor-pointer min-h-[52px]">${esc(o)}</button>`).join('')}</div>`;
-const correctText = q => q.options ? q.options[q.a] : q.type === 'hunt' ? MADINAH_TEXT[q.a] : q.tokens.join(' ← ');
+const correctText = q => q.options ? q.options[q.a] : q.type === 'hunt' ? MADINAH_EV[q.a].t : q.tokens.join(' ← ');
 const cleanPrompt = p => String(p).replace(/^⭐[^:]*:\s*/, '');
 
 // Gate: the continue button unlocks after 4s (and after re-picking the right answer when needed)
@@ -2032,9 +2087,11 @@ function askQ(q, label, onDone, opts = {}){
     box.innerHTML = `<div class="mb-4 p-4 sm:p-5 rounded-2xl bg-rose-950/35 border-2 border-dashed border-rose-300/60"><div class="text-xs font-extrabold text-rose-300 mb-2">🪨 نقشٌ على الصخرة يحتاج إلى تصحيح:</div><p class="text-lg sm:text-2xl font-bold leading-loose text-center">${esc(q.wrong)}</p></div>
       <p class="text-sm sm:text-base font-bold text-slate-200 mb-3">${esc(prompt)}</p>` + optsHtml(q, 'grid-cols-1');
   } else if(q.type === 'hunt'){
-    box.innerHTML = `<p class="text-sm sm:text-base font-bold text-slate-100 mb-3">🪧 ${esc(prompt)}</p><div class="p-3 sm:p-5 rounded-2xl bg-slate-950/70 border border-emerald-500/30 text-base sm:text-xl font-bold">` +
-      MADINAH_TEXT.map((w,i) => `<span class="chunk" role="button" tabindex="0" data-c="${i}">${esc(w)}</span>`).join(' ') + `</div>`;
-    box.querySelectorAll('.chunk').forEach(el => { el.addEventListener('click', () => pick(el)); el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(el); } }); });
+    let n = 0;
+    box.innerHTML = `<p class="text-base sm:text-lg font-bold text-slate-100 mb-3">🗓️ ${esc(prompt)}</p><div class="tlq">` +
+      MADINAH_TL.map(g => `<div class="tlq-y">${esc(g.y)}</div>` + g.ev.map(e => { const i = n++, on = e.k === q.pick;
+        return `<div class="chunk tlq-e ${on ? '' : 'locked tlq-dim'}" ${on ? 'role="button" tabindex="0"' : 'aria-disabled="true"'} data-c="${i}">${esc(e.t)}</div>`; }).join('')).join('') + `</div>`;
+    box.querySelectorAll('.chunk:not(.tlq-dim)').forEach(el => { el.addEventListener('click', () => pick(el)); el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(el); } }); });
   } else if(q.type === 'order'){
     QA.ans = []; QA.pool = shuffle(q.tokens.map((t,i) => ({ t, i })));
     if(QA.pool.every((p,k) => p.i === k)) QA.pool.reverse();
@@ -2192,13 +2249,16 @@ function buildLevel(si){
 function loadLevel(si){
   stopRecite();
   G.lv = buildLevel(si); G.x = 0; G.hidden = false; G.arrived = false; G.open = false; G.camel = WSTYLE[G.lv.key] ? [-88, -165] : [150, 250]; G.caughtT = 0;
-  $('hudSt').textContent = `${STATIONS[si].icon} ${STATIONS[si].short} · ${si+1}/5`;
   updBag(); show('game'); closeSheet();
   if(role === 'player') Live.save();
 }
 function updBag(){
-  $('hudBag').querySelector('.hb-map').innerHTML = mapHTML(false);
-  if(G.lv){ const qs = G.lv.pois.filter(p => p.kind === 'q'); $('hudDates').textContent = `📜 ${qs.filter(p => p.done).length}/${qs.length}`; }
+  $('hudBag').innerHTML = svgI(ICO_BOOK, '') + `<span>${pagesN()}/5</span><small>كتابي</small>`;
+  if(G.lv){
+    const qs = G.lv.pois.filter(p => p.kind === 'q');
+    $('hudDates').innerHTML = svgI(ICO_SCROLL, '') + `<span>${qs.filter(p => p.done).length}/${qs.length}</span><small>تحديات</small>`;
+    $('hudSt').innerHTML = journeyHTML(G.lv.si);
+  }
 }
 
 // controls
@@ -2220,7 +2280,7 @@ $('act').addEventListener('click', onAct);
 
 const STOP = 46;
 const poiType = p => p.kind === 'story' ? 'story' : QB[p.qid].type;
-function nearPoi(){ const lv = G.lv; return lv && lv.pois.find(p => !p.done && p.x - G.x < STOP + 20 && p.x - G.x > -20); }
+function nearPoi(){ const lv = G.lv; return lv && lv.pois.find(p => (!p.done || TEACH.on) && p.x - G.x < STOP + 20 && p.x - G.x > -20); }
 function nearRock(){ const lv = G.lv; return lv && lv.rocks.find(r => Math.abs(G.x - r) < 46); }
 function onAct(){
   if(G.open || !G.lv) return;
@@ -2230,9 +2290,14 @@ function onAct(){
 }
 function openPoi(p){
   const lv = G.lv;
+  // teacher: anything already solved stays on the road (faded) and opens again for review, without recording anything
+  if(p.done && TEACH.on){
+    if(p.kind === 'story') return showStory(STORIES[lv.si][p.sid], () => {});
+    return askQ(QB[p.qid], `${STATIONS[lv.si].short} · مراجعة`, () => {});
+  }
   if(p.kind === 'story') return openStory(p);
   const qs = lv.pois.filter(x => x.kind === 'q');
-  askQ(QB[p.qid], `${STATIONS[lv.si].icon} ${STATIONS[lv.si].short} · ${MODE === 'quiz' ? 'سؤال' : 'تحدٍّ'} ${qs.indexOf(p)+1} من ${qs.length}`, res => {
+  askQ(QB[p.qid], `${STATIONS[lv.si].short} · ${MODE === 'quiz' ? 'سؤال' : 'تحدٍّ'} ${qs.indexOf(p)+1} من ${qs.length}`, res => {
     p.done = true; updBag(); record(p.qid, res);
   });
 }
@@ -2607,7 +2672,7 @@ function drawWorldAlto(c,w,h,t,lv,S,ctx){
   if(lv.zone){ const tx = sx(lv.tx); altoTorch(c, tx, gy, u, t, 0);
     if(Math.abs(lv.tx - G.x) < 240 && !G.hidden){ c.save(); c.textAlign = 'center'; c.font = `${22*u}px sans-serif`; c.fillText('👀', tx, gy - 118*u); c.restore(); } }
   drawCampAlto(c, sx(lv.len + 70), gy, u, t, col, rim);
-  for(const p of lv.pois){ const x = sx(p.x); if(x > -120 && x < w + 120) drawPoiAlto(c, p, x, gy, u, t, np === p, col, rim); }
+  for(const p of lv.pois){ const x = sx(p.x); if(x > -120 && x < w + 120){ const fade = p.done && TEACH.on; if(fade) c.globalAlpha = 0.45; drawPoiAlto(c, p, x, gy, u, t, np === p, col, rim); c.globalAlpha = 1; } }
   // the camels follow behind you (on your right)
   for(let k=0;k<2;k++){
     const room = (w - px0)/u, tg = G.x - (k ? Math.min(165, room*0.86) : Math.min(88, room*0.46)), prev = G.camel[k];
@@ -2678,7 +2743,7 @@ function drawWorld(t, dt){
   if(np && np !== G.nearPrev && !busy && role === 'solo') play('near');
   G.nearPrev = np;
   if(!busy){
-    if(np) setAct(TYPE_ACT[poiType(np)]);
+    if(np) setAct(np.done ? '🔁 راجع' : TYPE_ACT[poiType(np)]);
     else if(nearRock() && lv.zone) setAct(G.hidden ? '🚶 اخرج من المخبأ' : '🪨 اختبئ هنا');
     else setAct('');
   } else setAct('');
@@ -2746,7 +2811,7 @@ function drawWorld(t, dt){
   }
   // camp, pois
   drawCamp(c,sx(lv.len + 70),gy,u,t);
-  for(const p of lv.pois){ const x = sx(p.x); if(x > -120 && x < w + 120) drawPoi(c,p,x,gy,u,t,np === p); }
+  for(const p of lv.pois){ const x = sx(p.x); if(x > -120 && x < w + 120){ const fade = p.done && TEACH.on; if(fade) c.globalAlpha = 0.45; drawPoi(c,p,x,gy,u,t,np === p); c.globalAlpha = 1; } }
   // camels (wait beyond the danger zone)
   const target = (k) => {
     let cx = G.x + (k ? 255 : 150);
@@ -2921,7 +2986,7 @@ const backToPanel = () => { stopRecite(); setTimeout(openTP, 50); };
 function tRender(){
   document.querySelectorAll('[data-tmode]').forEach(b => b.classList.toggle('on', b.dataset.tmode === TEACH.mode));
   document.querySelectorAll('[data-ttab]').forEach(b => b.classList.toggle('on', b.dataset.ttab === TEACH.tab));
-  $('tReveal').classList.toggle('on', TEACH.reveal); $('tSkip').classList.toggle('on', TEACH.skipCine); $('tFree').classList.toggle('on', TEACH.free);
+
   const body = $('tbody'), quiz = TEACH.mode === 'quiz';
   if(TEACH.tab === 'stations'){
     body.innerHTML = `<p class="text-sm text-slate-300 mb-3">انتقل مباشرة إلى أي محطة بنمط ${quiz ? 'الاختبار' : 'التعلّم'}. داخل الرحلة استعمل شريط 🔧 تحت المشهد: ⏭ للتحدي التالي، و⛺ للمخيّم.</p>
@@ -2973,9 +3038,7 @@ if(TEACH.on){
   $('tpanel').addEventListener('click', e => { if(e.target.id === 'tpanel') closeTP(); });
   document.querySelectorAll('[data-tmode]').forEach(b => b.addEventListener('click', () => { TEACH.mode = b.dataset.tmode; setMode(TEACH.mode); if(G.lv && role === 'solo'){ const si = G.lv.si; closeTP(); tStart(si); } else tRender(); }));
   document.querySelectorAll('[data-ttab]').forEach(b => b.addEventListener('click', () => { TEACH.tab = b.dataset.ttab; tRender(); }));
-  $('tReveal').addEventListener('click', () => { TEACH.reveal = !TEACH.reveal; tRender(); });
-  $('tSkip').addEventListener('click', () => { TEACH.skipCine = !TEACH.skipCine; tRender(); });
-  $('tFree').addEventListener('click', () => { TEACH.free = !TEACH.free; tRender(); });
+
   $('tAsStudent').addEventListener('click', () => { window.open(location.href.split('?')[0].split('#')[0], '_blank'); });
   $('tSplit').addEventListener('click', tSplitView);
   $('tBook').addEventListener('click', () => { closeTP(); bookPrint({ all:true, name:'' }); });
@@ -3374,7 +3437,7 @@ const Live = (() => {
   }
   async function beginWalk(si){
     layout('walk');
-    $('hlTitle').textContent = `${STATIONS[si].icon} ${STATIONS[si].name}`;
+    $('hlTitle').innerHTML = `${STATIONS[si].icon} ${esc(STATIONS[si].name)}`;
     await setState({ phase:'walk', st:si });
     hostRender();
   }

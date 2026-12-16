@@ -667,7 +667,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 18:10</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 18:50</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -1168,26 +1168,37 @@ function noiseBuf(){
 }
 // ambient bus: in class the students' phones play the same ambience, but softer (many phones in one room)
 function ambOut(){ if(!Amb.bus){ Amb.bus = ac.createGain(); Amb.bus.connect(ac.destination); } Amb.bus.gain.value = 1; return Amb.bus; }
+// wind = a real recording (voice/wind.mp3), looped seamlessly; quiet, steady background
+const WIND_VOL = 0.26, WIND_A = 0.1, WIND_LEN = 22.0;
+function windLoad(){
+  if(Amb.wbuf || Amb.wload || !ac) return; Amb.wload = true;
+  fetch('voice/wind.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject())
+    .then(b => new Promise((res, rej) => ac.decodeAudioData(b, res, rej)))
+    .then(buf => { Amb.wbuf = buf; if(Amb.want && !Amb.on) ambStart(); })
+    .catch(() => { Amb.wload = false; });
+}
 function ambStart(){
   if(Amb.on || !ac) return;
+  if(!Amb.wbuf){ windLoad(); return; }
   try {
-    const src = ac.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
-    const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 620; f.Q.value = 0.5;
+    const src = ac.createBufferSource(); src.buffer = Amb.wbuf; src.loop = true;
+    src.loopStart = WIND_A; src.loopEnd = Math.min(Amb.wbuf.duration, WIND_A + WIND_LEN);
     const g = ac.createGain(); g.gain.value = 0.0001;
-    const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.06; lg.gain.value = 0.0018;
-    lfo.connect(lg); lg.connect(g.gain);
-    src.connect(f); f.connect(g); g.connect(ambOut()); src.start(); lfo.start();
-    g.gain.setTargetAtTime(0.012, ac.currentTime, 1.2);
-    Object.assign(Amb, { on:true, wind:src, windGain:g, windFilt:f, lfo, key:'' });
+    src.connect(g); g.connect(ambOut()); src.start(0, WIND_A);
+    g.gain.setTargetAtTime(WIND_VOL, ac.currentTime, 1.5);
+    Object.assign(Amb, { on:true, wind:src, windGain:g, windFilt:null, lfo:null, key:'' });
   } catch(e){}
 }
 function ambStop(){
   if(!Amb.on) return; Amb.on = false;
-  const { wind, windGain, lfo } = Amb;
-  try { const n = ac.currentTime; windGain.gain.cancelScheduledValues(n); windGain.gain.setTargetAtTime(0.0001, n, 0.25); wind.stop(n + 1.2); lfo.stop(n + 1.2); } catch(e){}
+  const { wind, windGain } = Amb;
+  try { const n = ac.currentTime; windGain.gain.cancelScheduledValues(n); windGain.gain.setTargetAtTime(0.0001, n, 0.25); wind.stop(n + 1.2); } catch(e){}
 }
 function ambSync(active){
-  const want = active && sound && (role === 'solo' || role === 'player') && !document.hidden && !!ac;
+  // wind: solo walk + the class screen (lobby and live journey); students' phones keep just the effects.
+  // it fades out during the films and the recitation so it never covers the narrator.
+  const hostOn = role === 'host' && (!$('lobby').classList.contains('hidden') || !$('hostLive').classList.contains('hidden'));
+  const want = sound && !document.hidden && !!ac && !Cine.on && !document.body.classList.contains('reciting') && ((active && role === 'solo') || hostOn); Amb.want = want;
   if(want && !Amb.on) ambStart(); else if(!want && Amb.on) ambStop();
 }
 function ambStep(dt, moving, lv, night){
@@ -1195,8 +1206,7 @@ function ambStep(dt, moving, lv, night){
   const n = ac.currentTime;
   if(Amb.key !== lv.key + (night ? 'n' : 'd')){
     Amb.key = lv.key + (night ? 'n' : 'd');
-    Amb.windFilt.frequency.setTargetAtTime(night ? 320 : 620, n, 1.5);
-    Amb.windGain.gain.setTargetAtTime(night ? 0.012 : 0.01, n, 1.5);
+    Amb.windGain.gain.setTargetAtTime(WIND_VOL*(night ? 1 : 0.85), n, 1.5);
   }
   // steps on sand
   if(moving){ Amb.stepT -= dt; if(Amb.stepT <= 0){ Amb.stepT = 0.34; sandStep(); } } else Amb.stepT = 0.05;
@@ -3581,6 +3591,7 @@ const Live = (() => {
   let dashTab = 'students', hostView = 'live';
   const roomMode = () => (room && room.mode) || 'learn';
   async function createRoom(mode){
+    if(sound){ try { audio(); } catch(e){} }   // the teacher's own click wakes the class screen's sound
     const note = $('setupNote'); note.classList.remove('hidden'); note.textContent = 'جارٍ تجهيز القافلة…';
     if(!(await ensureNet())){ note.textContent = 'تعذّر الاتصال بـFirebase. تأكد من الإنترنت. ' + (lastErr ? '[' + lastErr + ']' : ''); return false; }
     let c = null;
@@ -3616,6 +3627,7 @@ const Live = (() => {
     hostRender();
   }
   async function reopen(){
+    if(sound){ try { audio(); } catch(e){} }
     const c = $('reCode').value.trim(), err = m => { $('reErr').textContent = m; $('reErr').classList.remove('hidden'); };
     if(!/^\d{4}$/.test(c)) return err('اكتب كود القافلة المكوّن من 4 أرقام.');
     if(!(await ensureNet())) return err('تعذّر الاتصال. تأكد من الإنترنت.');
@@ -4137,7 +4149,8 @@ const Live = (() => {
   }
   function arrived(si){ save(); if(st && st.phase === 'walk') waitCamp(); }
   $('goJoin').addEventListener('click', () => { show('join'); });
-  $('jGo').addEventListener('click', join);
+  // the student's own tap on «انضم» wakes the phone's sound (iPhone only allows sound after a tap by the user)
+  $('jGo').addEventListener('click', () => { if(sound){ try { audio(); if(ac) tone(440, ac.currentTime, 0.05, 'sine', 0.0002); } catch(e){} } join(); });
 
   function init(){
     if(!hasFirebase && !forceLocal){ const n = $('homeNote'); n.textContent = 'رحلة الصف تحتاج إلى إنترنت (Firebase). الرحلة الفردية تعمل دائمًا.'; n.classList.remove('hidden'); }

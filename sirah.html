@@ -626,8 +626,8 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
           </div>
         </div>
         <div id="hint" class="px-3 py-1.5 rounded-xl bg-slate-950/80 border border-amber-400/40 text-xs sm:text-sm font-black text-amber-100"></div>
-        <button id="ctlF" class="ctl" type="button" aria-label="تقدّم">◀</button>
-        <button id="ctlB" class="ctl" type="button" aria-label="ارجع">▶</button>
+        <button id="ctlF" class="ctl" type="button" aria-label="تقدّم"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M16 4.5L6.5 12 16 19.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+        <button id="ctlB" class="ctl" type="button" aria-label="ارجع"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M8 4.5L17.5 12 8 19.5z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
         <button id="act" type="button" class="hidden px-5 py-3 rounded-2xl bg-gradient-to-l from-amber-300 to-amber-500 text-slate-950 font-black text-base sm:text-lg cursor-pointer"></button>
       </div>
       <div id="tbar" class="t-only glass rounded-2xl p-2 flex flex-wrap items-center justify-center gap-1.5">
@@ -667,7 +667,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 17:20</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 17:30</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -824,7 +824,7 @@ const EMAP = {
  '✋':['hand'],'👆':['tap'],'❗':['excl'],'❓':['ques'],'📋':['clip'],'🔔':['bell'],'🧩':['puzzle'],'⏳':['hourglass'],
  '🐘':['spark'],'🐑':['leaf'],'🤲':['moon'],'🏆':['seal'],
  '🥇':['rank1'],'🥈':['rank2'],'🥉':['rank3'],
- '🟢':['dot','ok'],'🟩':['dot','ok'],'🟡':['dot','am'],'🟨':['dot','am'],'🔴':['dot','no'],'🟥':['dot','no'],'⏭':['next'],'⬇':['down'],'⬆':['up']
+ '🟢':['dot','ok'],'🟩':['dot','ok'],'🟡':['dot','am'],'🟨':['dot','am'],'🔴':['dot','no'],'🟥':['dot','no'],'⏭':['next'],'◀':['triL'],'▶':['triR'],'⬇':['down'],'⬆':['up']
 };
 const ERX = new RegExp('(' + Object.keys(EMAP).sort((a,b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\uFE0F?', 'gu');
 function rankSVG(n){
@@ -840,6 +840,7 @@ function eiHTML(ch, big){
   const [k, tone] = m;
   if(k.startsWith('rank')) return rankSVG(+k[4]);
   if(k === 'seal') return sealSVG();
+  if(k === 'triL' || k === 'triR') return `<svg class="ei" viewBox="0 0 24 24" aria-hidden="true"><path d="${k === 'triL' ? 'M16 4.5L6.5 12 16 19.5z' : 'M8 4.5L17.5 12 8 19.5z'}" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
   if(k === 'dot') return `<span class="ei ei-dot ei-${tone}"></span>`;
   const svg = `<svg class="ei${tone ? ' ei-' + tone : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${EI[k]}"/></svg>`;
   return big ? `<span class="ei-badge${tone ? ' ei-' + tone : ''}">${svg}</span>` : svg;
@@ -1088,14 +1089,8 @@ const RANKS = [
 /* ================= AUDIO ================= */
 let sound = true, ac = null;
 document.addEventListener('visibilitychange', () => { if(!document.hidden && ac && ac.state !== 'running') ac.resume().catch(() => {}); });
-function audio(){
-  if(!ac){ const A = window.AudioContext || window.webkitAudioContext; if(A){ try { ac = new A({ latencyHint:'interactive' }); } catch(e){ ac = new A(); } } }
-  if(ac && ac.state !== 'running') ac.resume().catch(() => {});
-  // keep the audio engine awake (silent), so a tap is heard instantly, not after the engine wakes up
-  if(ac && !ac._keep){ try { const o = ac.createOscillator(), g = ac.createGain(); g.gain.value = 0.00001; o.frequency.value = 30; o.connect(g); g.connect(ac.destination); o.start(); ac._keep = o; } catch(e){} }
-}
-document.addEventListener('visibilitychange', () => { if(!document.hidden && ac && ac.state !== 'running') ac.resume().catch(() => {}); });
-function tone(f, start, dur, type, vol){ const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, start); g.gain.setValueAtTime(0.0001, start); g.gain.linearRampToValueAtTime(vol, start + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, start + dur); o.connect(g); g.connect(ac.destination); o.start(start); o.stop(start + dur + 0.05); }
+function audio(){ if(!ac){ const A = window.AudioContext || window.webkitAudioContext; if(A) ac = new A(); } if(ac && ac.state === 'suspended') ac.resume(); }
+function tone(f, start, dur, type, vol){ const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, start); g.gain.setValueAtTime(0.0001, start); g.gain.exponentialRampToValueAtTime(vol, start + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, start + dur); o.connect(g); g.connect(ac.destination); o.start(start); o.stop(start + dur + 0.05); }
 const SPLIT_PHONE = (() => { try { return window.parent !== window && /[?&]autoname=/.test(location.search) && !!parent.document.getElementById('h'); } catch(e){ return false; } })();
 function play(kind){
   if(!sound) return;

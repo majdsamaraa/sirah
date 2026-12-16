@@ -667,7 +667,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 18:00</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 18:10</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -1167,7 +1167,7 @@ function noiseBuf(){
   return (Amb.noise = b);
 }
 // ambient bus: in class the students' phones play the same ambience, but softer (many phones in one room)
-function ambOut(){ if(!Amb.bus){ Amb.bus = ac.createGain(); Amb.bus.connect(ac.destination); } Amb.bus.gain.value = role === 'player' ? 0.45 : 1; return Amb.bus; }
+function ambOut(){ if(!Amb.bus){ Amb.bus = ac.createGain(); Amb.bus.connect(ac.destination); } Amb.bus.gain.value = 1; return Amb.bus; }
 function ambStart(){
   if(Amb.on || !ac) return;
   try {

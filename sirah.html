@@ -32,7 +32,7 @@ body{margin:0;min-height:100vh;overflow-x:clip;color:#f8f5ec;background:#060a1c}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:95;pointer-events:none}
 .glass{background:rgba(10,16,40,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(242,195,91,.22);box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.shimmer{background:linear-gradient(90deg,#f2c35b,#fff3c4,#34d399,#fff3c4,#f2c35b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 6s linear infinite}
+.shimmer{color:#f8d98a;text-shadow:0 0 18px rgba(242,195,91,.28)}
 @keyframes shim{to{background-position:300% 0}}
 .floaty{animation:floaty 4.5s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -667,7 +667,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 17:30</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 17:45</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -1087,6 +1087,7 @@ const RANKS = [
 ];
 
 /* ================= AUDIO ================= */
+try { if(navigator.audioSession) navigator.audioSession.type = 'playback'; } catch(e){}
 let sound = true, ac = null;
 document.addEventListener('visibilitychange', () => { if(!document.hidden && ac && ac.state !== 'running') ac.resume().catch(() => {}); });
 function audio(){ if(!ac){ const A = window.AudioContext || window.webkitAudioContext; if(A) ac = new A(); } if(ac && ac.state === 'suspended') ac.resume(); }
@@ -2947,7 +2948,7 @@ function altoBackdrop(c,w,h,t,key,S,o){
   return rim;
 }
 function drawWorldAlto(c,w,h,t,lv,S,ctx){
-  const { u, gy, px0, sx, moving, np, dt } = ctx;
+  const { u, cu, gy, px0, sx, moving, np, dt } = ctx;
   const dawn = lv.key === 'hijra' && lv.zone ? clamp((G.x - lv.zone[1] - 50)/800, 0, 1) : 0;
   const rim = altoBackdrop(c, w, h, t, lv.key, S, { u, gy, sx, dawn, scroll:G.x, px0, len:lv.len });
   windNow = WIND[lv.key] || 0.8;
@@ -2960,12 +2961,12 @@ function drawWorldAlto(c,w,h,t,lv,S,ctx){
   // the camels follow behind you (on your right)
   // the camels keep a fixed distance on your right and turn with you; they never walk into you
   for(let k=0;k<2;k++){
-    const room = (w - px0)/u, off = k ? Math.min(222, room*1.02) : Math.min(108, room*0.52), x = px0 + off*u;
-    if(x > -90 && x < w + 90) silCamel(c, x, gy - 1*u, u*0.95, 2*Math.PI*(G.cph + k*0.41), moving, col, rim, G.face || 1);
+    const room = (w - px0)/cu, off = k ? Math.min(222, room*0.72) : Math.min(108, room*0.36), x = px0 + off*cu;
+    if(x > -90 && x < w + 90) silCamel(c, x, gy - 1*u, cu*0.95, 2*Math.PI*(G.cph + k*0.41), moving, col, rim, G.face || 1);
   }
   // you
   c.save(); if(G.hidden){ c.translate(px0, gy); c.scale(1.05, 0.62); c.translate(-px0, -gy); }
-  const Lt = silTraveler(c, px0, gy, u*1.05, G.ph, moving, t, col, rim, G.face || 1); c.restore();
+  const Lt = silTraveler(c, px0, gy, cu*1.05, G.ph, moving, t, col, rim, G.face || 1); c.restore();
   const night = S.night*(1 - dawn);
   if(!G.hidden){
     glow(c, Lt.lx, Lt.ly, 36*u, 'rgba(255,196,110,.85)', (0.35 + 0.5*Math.min(1, night*2))*Lt.fl);
@@ -2990,7 +2991,7 @@ function drawWorldAlto(c,w,h,t,lv,S,ctx){
 
 function drawWorld(t, dt){
   const f = fit($('world')); if(!f || !G.lv) return; const [c,w,h] = f; const lv = G.lv;
-  const u = h/400, gy = h*0.82, px0 = w*0.6;
+  const u = h/400, gy = h*0.82, na = Math.min(1, Math.max(0.7, (w/h)*0.95)), cu = u*na, px0 = w*(0.6 - (1 - na)*0.4);
   // ---------- update ----------
   const busy = G.open || G.locked || !$('look').classList.contains('hidden');
   let dir = 0;
@@ -3046,7 +3047,7 @@ function drawWorld(t, dt){
   else setHint('');
 
   // ---------- render ----------
-  if(WSTYLE[lv.key]){ drawWorldAlto(c,w,h,t,lv,WSTYLE[lv.key],{ u, gy, px0, moving, np, dt, sx:(wx, par = 1) => px0 - (wx - G.x)*u*par }); return; }
+  if(WSTYLE[lv.key]){ drawWorldAlto(c,w,h,t,lv,WSTYLE[lv.key],{ u, cu, gy, px0, moving, np, dt, sx:(wx, par = 1) => px0 - (wx - G.x)*u*par }); return; }
   const pal = PAL[lv.key];
   const dawn = lv.key === 'hijra' && lv.zone ? clamp((G.x - lv.zone[1] - 50)/800, 0, 1) : 0;
   let sky = pal.sky, dn = pal.dune, st = pal.stars;
@@ -3510,8 +3511,13 @@ if(TEACH.on){
 }
 
 /* ================= HEADER ================= */
-$('tl').innerHTML = TIMELINE.map((r,i) => `<div class="flex gap-3 items-stretch"><div class="w-28 shrink-0 text-left text-xs sm:text-sm font-black ${i===8?'text-yellow-200':'text-amber-300'} pt-2">${esc(r[0])}</div><div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full mt-2.5 ${i===8?'bg-yellow-200':'bg-amber-400'}"></span><span class="flex-1 w-0.5 bg-amber-400/30"></span></div><div class="flex-1 p-2.5 rounded-xl ${i===8?'bg-yellow-300/15 border border-yellow-300/50':'bg-slate-900/70 border border-slate-700'} text-sm text-slate-100">${esc(r[1])}</div></div>`).join('');
-const openG = () => { $('guide').classList.remove('hidden'); G.hold.f = G.hold.b = false; }, closeG = () => $('guide').classList.add('hidden');
+const TL_ST = [[0,1,2,3],[4,5,6,7],[8],[9,10,11,12],[13,14,15]];
+function renderTL(){
+  const si = (G.lv && !$('game').classList.contains('hidden')) ? G.lv.si : -1, hot = i => si >= 0 && TL_ST[si] && TL_ST[si].includes(i);
+  $('tl').innerHTML = TIMELINE.map((r,i) => `<div class="flex gap-3 items-stretch"><div class="w-28 shrink-0 text-left text-xs sm:text-sm font-black ${hot(i)?'text-yellow-200':'text-amber-300'} pt-2">${esc(r[0])}</div><div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full mt-2.5 ${hot(i)?'bg-yellow-200':'bg-amber-400'}"></span><span class="flex-1 w-0.5 bg-amber-400/30"></span></div><div class="flex-1 p-2.5 rounded-xl ${hot(i)?'bg-yellow-300/15 border border-yellow-300/50':'bg-slate-900/70 border border-slate-700'} text-sm text-slate-100">${esc(r[1])}</div></div>`).join('');
+}
+renderTL();
+const openG = () => { renderTL(); $('guide').classList.remove('hidden'); G.hold.f = G.hold.b = false; }, closeG = () => $('guide').classList.add('hidden');
 $('guideBtn').addEventListener('click', openG); $('guideX').addEventListener('click', closeG);
 $('guide').addEventListener('click', e => { if(e.target.id === 'guide') closeG(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeG(); });

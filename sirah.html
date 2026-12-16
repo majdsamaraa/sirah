@@ -667,7 +667,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 17:45</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-16 · 18:00</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -1174,10 +1174,10 @@ function ambStart(){
     const src = ac.createBufferSource(); src.buffer = noiseBuf(); src.loop = true;
     const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 620; f.Q.value = 0.5;
     const g = ac.createGain(); g.gain.value = 0.0001;
-    const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.08; lg.gain.value = 0.026;
+    const lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.06; lg.gain.value = 0.0018;
     lfo.connect(lg); lg.connect(g.gain);
     src.connect(f); f.connect(g); g.connect(ambOut()); src.start(); lfo.start();
-    g.gain.setTargetAtTime(0.06, ac.currentTime, 1.2);
+    g.gain.setTargetAtTime(0.012, ac.currentTime, 1.2);
     Object.assign(Amb, { on:true, wind:src, windGain:g, windFilt:f, lfo, key:'' });
   } catch(e){}
 }
@@ -1196,7 +1196,7 @@ function ambStep(dt, moving, lv, night){
   if(Amb.key !== lv.key + (night ? 'n' : 'd')){
     Amb.key = lv.key + (night ? 'n' : 'd');
     Amb.windFilt.frequency.setTargetAtTime(night ? 320 : 620, n, 1.5);
-    Amb.windGain.gain.setTargetAtTime(night ? 0.026 : 0.02, n, 1.5);
+    Amb.windGain.gain.setTargetAtTime(night ? 0.012 : 0.01, n, 1.5);
   }
   // steps on sand
   if(moving){ Amb.stepT -= dt; if(Amb.stepT <= 0){ Amb.stepT = 0.34; sandStep(); } } else Amb.stepT = 0.05;
@@ -2999,7 +2999,7 @@ function drawWorld(t, dt){
   if(dir !== 0 && G.hidden) G.hidden = false;
   if(dir !== 0) G.face = dir > 0 ? 1 : -1;
   const free = TEACH.on && TEACH.free;   // teacher: walk freely past the questions, twice as fast
-  let nx = G.x + dir * 103 * dt;   // a calm caravan pace (teacher preview walks at the same speed)
+  let nx = G.x + dir * 118 * dt;   // a calm caravan pace (teacher preview walks at the same speed)
   const block = free ? Infinity : lv.pois.filter(p => !p.done).reduce((m,p) => Math.min(m, p.x - STOP), Infinity);
   nx = clamp(nx, 0, Math.min(block, lv.len));
   const moving = Math.abs(nx - G.x) > 0.01;
@@ -3514,7 +3514,7 @@ if(TEACH.on){
 const TL_ST = [[0,1,2,3],[4,5,6,7],[8],[9,10,11,12],[13,14,15]];
 function renderTL(){
   const si = (G.lv && !$('game').classList.contains('hidden')) ? G.lv.si : -1, hot = i => si >= 0 && TL_ST[si] && TL_ST[si].includes(i);
-  $('tl').innerHTML = TIMELINE.map((r,i) => `<div class="flex gap-3 items-stretch"><div class="w-28 shrink-0 text-left text-xs sm:text-sm font-black ${hot(i)?'text-yellow-200':'text-amber-300'} pt-2">${esc(r[0])}</div><div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full mt-2.5 ${hot(i)?'bg-yellow-200':'bg-amber-400'}"></span><span class="flex-1 w-0.5 bg-amber-400/30"></span></div><div class="flex-1 p-2.5 rounded-xl ${hot(i)?'bg-yellow-300/15 border border-yellow-300/50':'bg-slate-900/70 border border-slate-700'} text-sm text-slate-100">${esc(r[1])}</div></div>`).join('');
+  $('tl').innerHTML = TIMELINE.map((r,i) => `<div class="flex gap-3 items-stretch"><div class="w-28 shrink-0 text-left text-xs sm:text-sm font-black ${hot(i)?'text-yellow-200':'text-slate-500'} pt-2">${esc(r[0])}</div><div class="flex flex-col items-center"><span class="w-3 h-3 rounded-full mt-2.5" style="${hot(i)?'background:#fef08a;box-shadow:0 0 10px rgba(253,230,138,.7)':'background:#475569'}"></span><span class="flex-1 w-0.5" style="background:${hot(i)?'rgba(254,240,138,.5)':'#334155'}"></span></div><div class="flex-1 p-2.5 rounded-xl ${hot(i)?'bg-yellow-300/15 border border-yellow-300/50 text-slate-100':'bg-slate-900/70 border border-slate-800 text-slate-400'} text-sm">${esc(r[1])}</div></div>`).join('');
 }
 renderTL();
 const openG = () => { renderTL(); $('guide').classList.remove('hidden'); G.hold.f = G.hold.b = false; }, closeG = () => $('guide').classList.add('hidden');

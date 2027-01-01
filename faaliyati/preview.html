@@ -72,6 +72,62 @@ html[data-theme=light] .deck{background:rgba(255,255,255,.62);box-shadow:inset 0
   -webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(transparent,#000 7%,#000 88%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent) intersect,linear-gradient(transparent,#000 7%,#000 88%,transparent)}
 .art,.la{mix-blend-mode:screen}.art img,.la img{width:100%;height:100%;display:block}.art video,.la video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}.art video.on,.la video.on{opacity:1}
 
+
+/* ---- stage: three looks, chosen from the menu ---- */
+.stage{--R:max(130vw,750px);--et:68%;position:relative;height:min(760px,84vh);min-height:640px;overflow:hidden}
+.stage .bg,.stage .bg>*,.stage .t{position:absolute;inset:0}.stage .bg{overflow:hidden}
+.studio,.skyb{opacity:0;transition:opacity .7s}.stage[data-v="1"] .studio,.stage:not([data-v="1"]) .skyb{opacity:1}
+.studio{background:radial-gradient(46% 50% at 50% 42%,rgba(64,92,214,.5),transparent 75%),radial-gradient(30% 40% at 34% 50%,rgba(36,164,214,.3),transparent 75%),radial-gradient(30% 40% at 67% 50%,rgba(140,76,232,.32),transparent 75%),linear-gradient(#070b1e,#0d163f 60%,#090e28 72%,#0c1338)}
+.studio::after{content:"";position:absolute;inset:48% 0 20%;background:radial-gradient(46% 30% at 50% 50%,rgba(112,150,255,.38),transparent 100%)}
+.skyb{-webkit-mask-image:radial-gradient(circle var(--R) at 50% calc(var(--et) + var(--R)),transparent calc(100% - 1px),#000 100%);mask-image:radial-gradient(circle var(--R) at 50% calc(var(--et) + var(--R)),transparent calc(100% - 1px),#000 100%)}
+.stage .t{opacity:0;transition:opacity 1.4s}.stage[data-t=fajr] .fajr,.stage[data-t=noon] .noon,.stage[data-t=dusk] .dusk,.stage[data-t=night] .night{opacity:1}
+.t.fajr{background:radial-gradient(46% 44% at 74% 76%,rgba(255,196,140,.95),rgba(255,150,120,.4) 45%,transparent 75%),linear-gradient(#0a1438,#1b2f6c 36%,#4b5fa2 56%,#c98f9c 70%,#f3b58d 80%)}
+.t.noon{background:radial-gradient(70% 50% at 60% 84%,rgba(190,232,255,.75),transparent 75%),linear-gradient(#071f4d,#0d3a80 36%,#1f6bb8 60%,#6db7e8 80%)}
+.t.dusk{background:radial-gradient(50% 40% at 30% 78%,rgba(255,142,92,.95),rgba(232,82,130,.45) 48%,transparent 78%),linear-gradient(#0c0c33,#2a1a61 36%,#5f2f86 56%,#b54f86 70%,#ef8660 82%)}
+.t.night{background:radial-gradient(46% 50% at 22% 50%,rgba(38,140,210,.34),transparent 74%),radial-gradient(40% 50% at 46% 62%,rgba(116,66,226,.4),transparent 74%),linear-gradient(#050818,#0b1133 50%,#141c52 80%)}
+.stars{position:absolute;inset:0;width:100%;height:100%;transition:opacity 1.4s}.stage[data-t=noon] .stars{opacity:0}.stage:is([data-t=dusk],[data-t=fajr]) .stars{opacity:.35}
+.stage{--chi:#a9b8ff;--clo:#2a3380;--co:.2;--rim:rgba(127,212,255,.8);--rim2:rgba(92,112,255,.5)}
+.stage[data-t=fajr]{--chi:#ffe2c6;--clo:#7c5a8e;--co:.8;--rim:#ffd9b0;--rim2:rgba(255,180,130,.6)}.stage[data-t=noon]{--chi:#fff;--clo:#6a9fd0;--co:.9;--rim:#dff4ff;--rim2:rgba(190,232,255,.6)}.stage[data-t=dusk]{--chi:#ffb68c;--clo:#6b2c70;--co:.8;--rim:#ffc08f;--rim2:rgba(255,120,110,.6)}
+.cl{position:absolute;left:0;bottom:9%;height:58%;width:200%;opacity:var(--co);transition:opacity 1.4s;animation:dr 190s linear infinite;-webkit-mask-size:50% 100%;mask-size:50% 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x}
+.cl.hi{background:var(--chi);-webkit-mask-image:url(assets/cloud-hi.webp);mask-image:url(assets/cloud-hi.webp)}.cl.lo{background:var(--clo);-webkit-mask-image:url(assets/cloud-lo.webp);mask-image:url(assets/cloud-lo.webp)}
+@keyframes dr{to{transform:translateX(-50%)}}
+.veil{background:radial-gradient(34% 50% at var(--vx,50%) 42%,rgba(5,9,34,.74),transparent 100%),linear-gradient(rgba(5,9,34,.55),transparent 24%)}
+.stage .rimc{inset:var(--et) auto auto 50%;width:calc(var(--R)*2);height:calc(var(--R)*2);translate:-50% 0;border-radius:50%;box-shadow:0 -1px 0 var(--rim),0 -4px 26px var(--rim),0 -20px 90px var(--rim2);transition:box-shadow 1.4s}.stage[data-v="1"] .rimc{display:none}
+.stage .top{z-index:6}.stage .ib,.stage .btn:not(.main){background:rgba(16,26,76,.42)}.stage .ib:hover,.stage .btn:not(.main):hover{background:rgba(60,84,190,.5)}
+.stage .art{top:54px;inset-inline:auto;left:50%;translate:-50% 0;transform:none;width:min(35vw,500px,56vh)}
+.stage .say{position:absolute;z-index:4;left:var(--gut);right:var(--gut);bottom:34px;text-align:center}
+.stage h1{font-size:clamp(27px,3.3vw,50px);font-weight:800;line-height:1.5}
+.stage .n{display:flex;justify-content:center;align-items:center;gap:6px 14px;flex-wrap:wrap;color:#d3dcf8;font-size:17px;font-weight:500;min-height:34px}
+.tod{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 13px 0 15px;border-radius:12px;color:#ffe2a6;background:rgba(255,196,92,.14);box-shadow:inset 0 0 0 1px rgba(255,205,110,.5);font-weight:600}.tod .i{width:18px;height:18px}
+.tools{display:flex;justify-content:center;gap:10px;margin-top:14px}.tools .btn{min-height:54px;padding:0 22px;border-radius:17px;white-space:nowrap}
+.look{display:flex;align-items:center;gap:10px;height:54px;width:min(380px,50vw);min-width:0;padding:0 17px;border-radius:17px;color:var(--soft);background:rgba(7,12,42,.66);box-shadow:inset 0 0 0 1px var(--line);cursor:text}.look:focus-within{box-shadow:inset 0 0 0 1.5px var(--cy)}
+.look input{flex:1;width:100%;min-width:0;border:0;background:none;outline:0;color:var(--ink);font-size:16px}.look input::placeholder{color:#a9b5de}
+.stage[data-v="2"]{--et:calc(100% - 10.2vw);--vx:24%}.stage[data-v="2"] .wall{display:none}
+.stage[data-v="2"] .art{left:calc(var(--gut) - 10px);translate:0 0;width:min(45vw,600px,72vh);top:62px}
+.stage[data-v="2"] .say{left:auto;bottom:auto;top:31%;text-align:start}.stage[data-v="2"] .n,.stage[data-v="2"] .tools{justify-content:flex-start}
+/* activity screens on a curved wall around the logo */
+.wall{position:absolute;inset:0;perspective:1250px;perspective-origin:50% 40%;z-index:2;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}.wall:active{cursor:grabbing}
+.scr{position:absolute;left:50%;top:36%;width:var(--w);aspect-ratio:16/10.4;margin:calc(var(--w)*-.325) calc(var(--w)*-.5);will-change:transform;-webkit-box-reflect:below 12px linear-gradient(transparent 62%,rgba(0,0,0,.22))}
+.scr>span{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:#0c1338;transition:transform .45s var(--ease);text-align:start}
+.scr .pc{position:absolute;inset:0}.scr .pc>img{width:100%;height:100%;object-fit:cover;display:block}.scr .pc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 44%,rgba(5,9,32,.92))}
+.scr>span::after{content:"";position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 1.5px rgba(190,215,255,.5),inset 0 1.5px 0 rgba(255,255,255,.75),inset 0 0 26px rgba(130,170,255,.28);background:linear-gradient(118deg,rgba(255,255,255,.26),rgba(255,255,255,.04) 30%,transparent 31%)}
+.scr b{position:absolute;inset:auto 16px 11px;font:700 17px/1.5 var(--head);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr:focus-visible{outline:0}.scr:focus-visible>span{transform:scale(1.07)}.scr:focus-visible>span::after{box-shadow:inset 0 0 0 3px var(--cy)}
+@media(hover:hover){.scr:hover>span{transform:scale(1.07)}.scr:hover>span::after{box-shadow:inset 0 0 0 2.5px var(--cy),inset 0 0 30px rgba(111,220,255,.4)}}
+.scr.td>span::after{box-shadow:inset 0 0 0 2.5px #ffd27a,inset 0 0 34px rgba(255,205,110,.45)}
+/* menu choices, results, links */
+.pk{padding:8px 13px 4px}.pk h3{font:600 15px/1.6 var(--head);margin:0 0 8px}.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.looks button{display:grid;gap:5px;justify-items:center;font-weight:500;font-size:15px;border-radius:15px;padding-bottom:3px}.looks svg{width:100%;border-radius:13px;box-shadow:0 0 0 1px var(--line);display:block}.looks [aria-pressed=true] svg{box-shadow:0 0 0 2.5px var(--cy)}
+.seg{display:flex;gap:3px;padding:4px;border-radius:15px;background:rgba(4,8,30,.34);box-shadow:inset 0 0 0 1px var(--line)}.seg button{flex:1;min-height:42px;padding:0 4px;border-radius:11px;font-weight:500;font-size:15px;white-space:nowrap}.seg [aria-pressed=true]{background:#e9efff;color:#0c1236}
+#pop.res{width:min(470px,calc(100vw - 24px))}#pop.cfg{max-height:min(740px,calc(100dvh - 96px))}.rs{width:78px;height:50px;border-radius:11px;overflow:hidden;position:relative;flex:none}.rs>img{width:100%;height:100%;object-fit:cover;display:block}#pop .rs{margin-inline-end:0}
+.faces{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 8px;margin-inline:-4px;scrollbar-width:thin}.faces button{flex:none;width:84px;font-size:14px;line-height:1.45;border-radius:18px}.faces .orb{width:72px;height:72px;margin-bottom:7px}.faces [aria-pressed=true] .orb{box-shadow:0 0 0 3px var(--cy)}.faces span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ck{width:30px;height:30px;border-radius:10px;flex:none;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--dim)}.ck .i{opacity:0}.shr[aria-pressed=true] .ck{background:linear-gradient(100deg,#27bfe6,#8a77ff);box-shadow:none;color:#fff}.shr[aria-pressed=true] .ck .i{opacity:1}
+button.shr{display:flex;align-items:center;gap:14px;width:100%;text-align:start;border-top:1px solid var(--line);padding:15px 0}
+.selbar{position:sticky;bottom:0;display:flex;gap:8px;padding:12px 0 4px;background:inherit}.selbar .btn{flex:1}.selbar .bad{background:#c93a4b;color:#fff!important}.selbar .bad:disabled{opacity:.45;cursor:default}
+.undone{display:flex;align-items:center;gap:12px;padding:9px 16px;border-radius:15px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}.undone span{margin-inline-end:auto}.undone button{min-height:40px;color:var(--cy);font-weight:600}
+.asbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) var(--gut) 10px;background:#101a4c;color:#eef2ff;box-shadow:0 1px 0 rgba(160,182,255,.3)}.asbar span{margin-inline-end:auto;font-weight:500}.asbar .btn{min-height:42px;background:#e9efff;color:#0c1236}
+.guest .scene{height:max(860px,100dvh)}.asbar~#app .hero{margin-top:54px}.scene.low{height:100dvh}.scene.low::after{top:calc(100% - 44px)}
+
 /* ---- folders: glass worlds, each with its own general sign ---- */
 .shelf{display:flex;gap:30px;overflow-x:auto;padding:22px var(--gut) 34px;scrollbar-width:none;position:relative}
 .shelf::-webkit-scrollbar{display:none}
@@ -205,6 +261,10 @@ html[data-theme=light]{background:radial-gradient(60vw 60vh at 0 75%,rgba(70,190
 html[data-theme=light] #sky{display:none}
 html[data-theme=light] .hero .art{width:min(43vw,540px);top:50%}
 html[data-theme=light] .hero{--ink:#eef2ff;--soft:#b3bee4;--cy:#5fe0ff;--line:rgba(160,182,255,.22);--glass:rgba(126,150,255,.13);color:var(--ink);margin:8px var(--gut) 0;padding-inline:clamp(20px,3.4vw,50px);border-radius:34px;overflow:clip;background:radial-gradient(70% 90% at 12% 80%,#0c3a5a,transparent 70%),radial-gradient(60% 90% at 40% 100%,#33195f,transparent 75%),#080c22;box-shadow:0 30px 60px -34px #1d2763}
+html[data-theme=light] .stage{--ink:#eef2ff;--soft:#b9c4e8;--cy:#6fdcff;--line:rgba(170,190,255,.26);--glass:rgba(126,150,255,.13);color:var(--ink)}html[data-theme=light] .stage[data-v="1"]{border-radius:0 0 44px 44px}
+html[data-theme=light] .stage[data-v="3"] .say{--ink:#12183a;--soft:#485282;color:#12183a}html[data-theme=light] .stage[data-v="3"] .n{color:#3d4778}html[data-theme=light] .stage[data-v="3"] .tod{color:#6d4300;background:rgba(255,190,80,.3);box-shadow:inset 0 0 0 1px rgba(190,120,10,.5)}
+html[data-theme=light] .stage[data-v="3"] .look{background:#fff;box-shadow:inset 0 0 0 1px rgba(48,66,150,.3)}html[data-theme=light] .stage[data-v="3"] .look input::placeholder{color:#5c6698}
+html[data-theme=light] .seg{background:rgba(72,92,190,.1)}html[data-theme=light] .seg [aria-pressed=true]{background:#1b2763;color:#fff}
 html[data-theme=light] .act{color:#fff}html[data-theme=light] .act .rim{background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 40%,rgba(255,255,255,.35))}
 html[data-theme=light] .pick b,html[data-theme=light] .cover .ib{color:#fff}
 html[data-theme=light] dialog{background:#f6f7ff}html[data-theme=light] dialog::backdrop{background:rgba(28,36,84,.42)}
@@ -225,6 +285,10 @@ html[data-theme=light] #toast{background:#12183a;color:#fff}html[data-theme=ligh
   .brand span{display:none}
   .shelf{gap:16px}.book{width:102px}.orb{width:90px;height:90px}.signs .orb{width:60px;height:60px}.auto .orb{width:auto;height:54%}.deck{border-radius:32px 32px 0 0;padding-top:18px}
   .scene::after{top:585px}
+  .stage{height:690px;min-height:0;--et:66%!important}.stage .art,.stage[data-v="2"] .art{left:50%;translate:-50% 0;width:min(70vw,280px);top:60px}.stage[data-v="2"] .art{width:min(88vw,370px);top:58px}.stage[data-v="2"]{--vx:50%;--et:60%!important}
+  .stage .say,.stage[data-v="2"] .say{left:var(--gut);right:var(--gut);top:auto;bottom:34px;text-align:center}.stage[data-v="2"] .say{bottom:76px}.stage[data-v="2"] .n,.stage[data-v="2"] .tools{justify-content:center}.stage h1{font-size:30px}.stage .n{font-size:16px}.look{flex:1;width:auto}.tools .btn{padding:0 16px}
+  .scr{top:55%;-webkit-box-reflect:unset}.wall{perspective-origin:50% 55%}
+  html[data-theme=light] .stage[data-v="1"]{border-radius:0 0 32px 32px}html[data-theme=light] .stage[data-v="2"] .say{--ink:#12183a;--soft:#485282;color:#12183a}html[data-theme=light] .stage[data-v="2"] .n{color:#3d4778}html[data-theme=light] .stage[data-v="2"] .look{background:#fff;box-shadow:inset 0 0 0 1px rgba(48,66,150,.3)}html[data-theme=light] .stage[data-v="2"] .look input::placeholder{color:#5c6698}html[data-theme=light] .stage[data-v="2"] .tod{color:#6d4300;background:rgba(255,190,80,.3)}
   .grid{gap:18px}.bar h2{font-size:21px}
   .side{width:100vw;height:auto;max-height:93dvh;margin:auto 0 0;border-radius:28px 28px 0 0}
   @keyframes slide{from{transform:translateY(90px);opacity:0}}
@@ -256,7 +320,7 @@ const I = {
   pen:'<path d="m5 19 .9-4L16 5l3 3L9 18z"/><path d="m14 7 3 3"/>', sort:'<path d="M8 5v14m0 0-3-3m3 3 3-3M16 19V5m0 0-3 3m3-3 3 3"/>', file:'<path d="M7 3.500h7l4 4V20.500H7z"/><path d="M14 3.500v4h4M10 12.500h5M10 16h5"/>',
   img:'<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="m5 17 4.500-4 3 2.500L16 12l4 4"/>', play:'<path d="M8.500 5.500v13l10-6.500z" fill="currentColor"/>', back:'<path d="M9 6H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6zM12 10l4 4M16 10l-4 4"/>',
   chat:'<path d="M5 18.500 4 21l4-1.500a9 8 0 1 0-3-2.600z"/><path d="M8.500 11.500h7M8.500 14.500h4"/>', sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>', moon:'<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>', menu:'<path d="M5 7.500h14M5 12h14M5 16.500h14"/>', pin:'<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>', down:'<path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19.500h14"/>', up:'<path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 19.500h14"/>',
-  link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>'
+  win:'<path d="M13 4.500h6.500V11M19.500 4.500 11 13"/><path d="M17.500 14v4a1.800 1.800 0 0 1-1.800 1.800H6.300A1.800 1.800 0 0 1 4.500 18V8.500a1.800 1.800 0 0 1 1.800-1.800H10"/>', link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>'
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -284,13 +348,13 @@ const SIGN = {
   star:['مميز',`<path d="m32 7 7.600 15.700 17.200 2.400L44.300 37.200l3 17.200L32 46.200l-15.300 8.200 3-17.200L7.200 25.100l17.200-2.400z" fill="${L}" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>`]
 };
 const sign = k => `<svg class="sg" viewBox="0 0 64 64" aria-hidden="true">${(SIGN[k] || SIGN.book)[1]}</svg>`;
-const orb = (o, c) => `<span class="orb${src(o.img) && o.fit ? ' whole' : ''}" style="--c:${c}">${src(o.img) ? `<img src="${esc(src(o.img))}" alt="" draggable="false">` : sign(o.s)}</span>`;
+const orb = (o, c) => { const act = o.a && S.acts.find(x => x.id === o.a), i = act ? src(act.img) : src(o.img); return `<span class="orb${i && !act && o.fit ? ' whole' : ''}" style="--c:${c}">${i ? `<img src="${esc(i)}" alt="" draggable="false">` : sign(act?.s || o.s)}</span>`; };
 /* an activity without a picture gets a cover from its folder's color and sign */
 const cover = a => { if(src(a.img)) return `<img src="${esc(src(a.img))}" alt="" loading="lazy" draggable="false">`; const f = S.folders.find(x => x.id === a.f), o = a.s ? {s:a.s} : f || {s:'book'}; return `<span class="auto" style="--c:${COLORS[a.c ?? f?.c] || COLORS[0]}">${orb(o, COLORS[a.c ?? f?.c] || COLORS[0])}</span>`; };
 const COLORS = ['95,224,255','181,123,255','255,186,92','94,226,168','255,128,150'];
 const GH = 'https://majdsamaraa.github.io/';
 
-const SEED = { v:1, chat:'', last:'a1', imgs:{}, today:null, by:'mine', use:{}, hist:[], shares:[],
+const SEED = { v:1, chat:'', last:'a1', imgs:{}, today:null, by:'mine', use:{}, hist:[], shares:[], ui:{v:'3', sky:'auto', nw:false},
   folders:[ {id:'f1',name:'لغة عربية',c:0,s:'dad'}, {id:'f2',name:'الجمعية',c:3,s:'mosque',img:'assets/jamiya.png',fit:true}, {id:'f3',name:'دراستي',c:1,s:'cap'} ],
   acts:[
     {id:'a1',at:Date.parse('2026-12-13'),t:'رحلة في السيرة النبوية',d:'خمس محطات من مكة إلى الفتح',u:GH+'sirah/sirah.html',img:'assets/sirah.webp',f:'f2',fav:true,n:'',h:[]},
@@ -334,17 +398,28 @@ const isLight = () => document.documentElement.dataset.theme === 'light';
 function paintTheme(force){ const t = force || pref() || (mq.matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t; $('meta[name=theme-color]').content = t === 'light' ? '#eceffb' : '#070b1e'; }
 function setTheme(t){ try { localStorage.setItem(TK, t); } catch {} paintTheme(t); }
 mq.addEventListener('change', () => { if(!pref() && !$('#lock')){ paintTheme(); if(!guest) render(); } });
+const MINI = {
+  1:['الجدار', '<rect width="90" height="58" fill="#0b1236"/><path d="M4 15l20 3v17L4 38zM86 15l-20 3v17l20 3z" fill="#4f6fe0"/><circle cx="45" cy="26" r="10" fill="#8f9dff"/><path d="M30 47h30" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>'],
+  2:['السما', '<rect width="90" height="58" fill="#3a2270"/><rect y="28" width="90" height="30" fill="#ef8660"/><path d="M0 58c20-13 70-13 90 0z" fill="#0c1338"/><circle cx="26" cy="27" r="11" fill="#b9c2ff"/><path d="M52 22h28" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>'],
+  3:['الاثنان معًا', '<rect width="90" height="58" fill="#3a2270"/><rect y="25" width="90" height="33" fill="#ef8660"/><path d="M0 50c22-15 68-15 90 0v8H0z" fill="#0c1338"/><path d="M4 11l18 2v14L4 30zM86 11l-18 2v14l18 3z" fill="#8fa6ff"/><circle cx="45" cy="21" r="10" fill="#d3d8ff"/><path d="M31 48h28" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/>']
+};
+const SKY = {auto:'مع الوقت', fajr:'صبح', noon:'ظهر', dusk:'غروب', night:'ليل'};
 function menu(){
   if(pop.by === at && Date.now() - shutAt < 250) return;
+  const pr = x => `aria-pressed="${x}"`;
   if(!drop_(`
+   <div class="pk"><h3>شكل الواجهة</h3><div class="looks">${Object.entries(MINI).map(([k, [t, g]]) => `<button data-lv="${k}" ${pr(S.ui.v === k)}><svg viewBox="0 0 90 58" aria-hidden="true">${g}</svg>${t}</button>`).join('')}</div></div>
+   <div class="pk" id="skr" ${S.ui.v === '1' ? 'hidden' : ''}><h3>السما</h3><div class="seg">${Object.entries(SKY).map(([k, t]) => `<button data-sk="${k}" ${pr(S.ui.sky === k)}>${t}</button>`).join('')}</div></div>
+   <div class="pk"><h3>فتح الفعاليات</h3><div class="seg"><button data-nw="" ${pr(!S.ui.nw)}>بنفس الصفحة</button><button data-nw="1" ${pr(S.ui.nw)}>بصفحة جديدة</button></div></div><hr>
    <button class="ln" id="m1">${ic('clock')}<span>سجل التعديلات<small>ارجع لأي نسخة من آخر 20 تغييرًا</small></span></button>
    <button class="ln" id="m2">${ic('down')}<span>نزّل نسخة احتياطية<small>كل ما في مكتبك في ملف واحد</small></span></button>
    <button class="ln" id="m3">${ic('up')}<span>استرجع من نسخة احتياطية<small>يستبدل محتوى المكتب، ويمكنك التراجع</small></span></button>
    <hr><button class="ln" id="m4">${ic('lock')}<span>اقفل المكتب<small>يطلب الرمز في المرة القادمة</small></span></button><input type="file" id="bf" accept=".json,application/json" hidden>`)) return;
+  pop.className = 'cfg'; pop.onclick = e => { const b = e.target.closest('[data-lv],[data-sk],[data-nw]'); if(!b) return; const d = b.dataset; if(d.lv) S.ui.v = d.lv; if(d.sk) S.ui.sky = d.sk; if('nw' in d) S.ui.nw = !!d.nw; Store.save(S); [...b.parentNode.children].forEach(x => x.setAttribute('aria-pressed', x === b)); $('#skr').hidden = S.ui.v === '1'; const g = $('.stage'); g.dataset.v = S.ui.v; g.dataset.t = phase(); lay(); };
   $('#m1').onclick = () => { shut(); hist(); }; $('#m4').onclick = () => { shut(); Store.setLock(false); lockScreen(); };
-  $('#m2').onclick = () => { const a = document.createElement('a'), d = new Date(), p = n => String(n).padStart(2,'0'); a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'faaliyati', v:1, folders:S.folders, acts:S.acts, shares:S.shares, imgs:S.imgs})], {type:'application/json'})); a.download = `faaliyati-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); shut(); toast('نزلت النسخة الاحتياطية'); };
+  $('#m2').onclick = () => { const a = document.createElement('a'), d = new Date(), p = n => String(n).padStart(2,'0'); a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'faaliyati', v:1, folders:S.folders, acts:S.acts, shares:S.shares, imgs:S.imgs, ui:S.ui})], {type:'application/json'})); a.download = `faaliyati-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); shut(); toast('نزلت النسخة الاحتياطية'); };
   $('#m3').onclick = () => $('#bf').click();
-  $('#bf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; let b = null; try { b = clean(JSON.parse(await f.text())); } catch {} shut(); if(!b) return toast('هذا الملف ليس نسخة احتياطية من فعالياتي'); view.f = 'all'; change('استُرجعت النسخة الاحتياطية', () => { Object.assign(S.imgs, b.imgs); S.folders = b.folders; S.acts = b.acts; S.shares = b.shares; }); };
+  $('#bf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; let b = null; try { b = clean(JSON.parse(await f.text())); } catch {} shut(); if(!b) return toast('هذا الملف ليس نسخة احتياطية من فعالياتي'); view.f = 'all'; change('استُرجعت النسخة الاحتياطية', () => { Object.assign(S.imgs, b.imgs); S.folders = b.folders; S.acts = b.acts; S.shares = b.shares; S.ui = b.ui; }); };
 }
 /* only known fields of the right type get in */
 function clean(b){
@@ -352,7 +427,8 @@ function clean(b){
   const t = (x, n=200) => typeof x === 'string' ? x.slice(0, n) : '', id = x => /^\w{1,20}$/.test(x) ? x : uid();
   const imgs = Object.fromEntries(Object.entries(b.imgs || {}).filter(([k, v]) => /^i:\w+$/.test(k) && DATA.test(v))), im = u => imgs[u] || okImg(u) ? u : '';
   const acts = b.acts.filter(a => okUrl(a?.u)).map(a => ({id:id(a.id), t:t(a.t,70), d:t(a.d,110), u:a.u, img:im(a.img), s:SIGN[a.s] ? a.s : '', f:t(a.f,20), fav:!!a.fav, at:+a.at || Date.now(), n:t(a.n,20000), h:(Array.isArray(a.h) ? a.h : []).filter(h => okUrl(h?.u)).map(h => ({t:t(h.t), u:h.u}))}));
-  return {imgs, acts, folders:b.folders.map(f => ({id:id(f?.id), name:t(f?.name,28), c:COLORS[f?.c] ? f.c : 0, s:SIGN[f?.s] ? f.s : 'book', fit:!!f?.fit, img:im(f?.img)})), shares:b.shares.map(s => ({id:id(s?.id), code:id(s?.code), name:t(s?.name,40), on:!!s?.on, ids:(Array.isArray(s?.ids) ? s.ids : []).filter(x => acts.some(a => a.id === x))}))};
+  const ui = {v:MINI[b.ui?.v] ? String(b.ui.v) : '3', sky:SKY[b.ui?.sky] ? b.ui.sky : 'auto', nw:!!b.ui?.nw};
+  return {imgs, ui, acts, folders:b.folders.map(f => ({id:id(f?.id), name:t(f?.name,28), c:COLORS[f?.c] ? f.c : 0, s:SIGN[f?.s] ? f.s : 'book', fit:!!f?.fit, img:im(f?.img), a:acts.some(a => a.id === f?.a) ? f.a : ''})), shares:b.shares.map(s => ({id:id(s?.id), code:id(s?.code), name:t(s?.name,40), on:!!s?.on, ids:(Array.isArray(s?.ids) ? s.ids : []).filter(x => acts.some(a => a.id === x))}))};
 }
 
 /* ---------- toast & dialog ---------- */
@@ -365,7 +441,7 @@ function toast(msg, act, fn){
   tt = setTimeout(off, act ? 6000 : 2800);
 }
 const dlg = $('#dlg'); let onShut = null;
-function open(cls, html, shut){ const was = dlg.open; if(was){ onShut && onShut(); onShut = null; dlg.close(); } dlg.className = cls; dlg.innerHTML = html; onShut = shut || null; dlg.showModal(); dlg.focus(); dlg.scrollTop = 0; $$('[data-x]', dlg).forEach(b => b.onclick = closeDlg); }
+function panel(cls, html, shut){ const was = dlg.open; if(was){ onShut && onShut(); onShut = null; dlg.close(); } dlg.className = cls; dlg.innerHTML = html; onShut = shut || null; dlg.showModal(); dlg.focus(); dlg.scrollTop = 0; $$('[data-x]', dlg).forEach(b => b.onclick = closeDlg); }
 function closeDlg(){ if(dlg.open) dlg.close(); }
 dlg.addEventListener('close', () => { if(!dlg.open && onShut){ const f = onShut; onShut = null; f(); } });
 dlg.addEventListener('click', e => { if(e.target === dlg){ const r = dlg.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDlg(); } });
@@ -373,13 +449,13 @@ dlg.addEventListener('click', e => { if(e.target === dlg){ const r = dlg.getBoun
 const pop = $('#pop'); let at = null;
 function drop_(html){
   const b = at, was = pop.matches(':popover-open'); if(was) pop.hidePopover(); if(was && pop.by === b) { pop.by = null; return false; }
-  pop.by = b; pop.innerHTML = html; pop.y = scrollY; pop.showPopover(); const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.by = b; pop.className = ''; pop.innerHTML = html; pop.y = scrollY; pop.showPopover(); const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
   pop.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width/2 - w/2)) + 'px';
   pop.style.top = (r.bottom + 10 + h > innerHeight - 10 && r.top > h + 20 ? r.top - h - 10 : r.bottom + 10) + 'px'; return true;
 }
 const shut = () => { try { pop.hidePopover(); } catch {} pop.by = null; };
 let shutAt = 0; pop.addEventListener('beforetoggle', e => { if(e.newState === 'closed') { shutAt = Date.now(); setTimeout(() => { if(!pop.matches(':popover-open')) pop.by = null; }, 250); } });
-addEventListener('scroll', () => { if(pop.matches(':popover-open') && Math.abs(scrollY - pop.y) > 40) shut(); }, {passive:true});
+addEventListener('scroll', () => { if(pop.matches(':popover-open') && pop.by === $('#q')) return lookup.place(); if(pop.matches(':popover-open') && Math.abs(scrollY - pop.y) > 40) shut(); }, {passive:true});
 async function copy(text){
   try { await navigator.clipboard.writeText(text); return true; } catch {}
   const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; (dlg.open ? dlg : document.body).append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok;
@@ -404,8 +480,49 @@ function sortMenu(){
   $$('[data-by]', pop).forEach(b => b.onclick = () => { shut(); S.by = b.dataset.by; Store.save(S); render(); });
   $('#dg').onclick = () => { shut(); S.by = 'mine'; Store.save(S); sorting = true; view.q = ''; render(); };
 }
-function launch(a){ S.last = a.id; S.use[a.id] = {n:u(a).n + 1, at:Date.now()}; Store.save(S); location.href = a.u; }
+function launch(a, nw = S.ui.nw){ S.last = a.id; S.use[a.id] = {n:u(a).n + 1, at:Date.now()}; Store.save(S); go(a.u, nw); }
+/* some windows cannot open new pages; then the same page is used instead of leaving him stuck */
+function go(url, nw){
+  if(!nw) return void (location.href = url);
+  const w = window.open(url, '_blank'); if(!w) return void (location.href = url);
+  try { w.opener = null; } catch {}
+  setTimeout(() => { if(!document.hidden && document.hasFocus()){ closeDlg(); toast('لم تُفتح صفحة جديدة؟', 'افتحها هنا', () => location.href = url); } }, 1100);
+}
 
+const nFol = n => n === 1 ? 'مجلد واحد' : n === 2 ? 'مجلدان' : n <= 10 ? n + ' مجلدات' : n + ' مجلدًا';
+/* sky follows the clock unless he fixed it */
+const phase = () => { if(S.ui.sky !== 'auto') return S.ui.sky; const h = new Date().getHours(); return h >= 5 && h < 10 ? 'fajr' : h >= 10 && h < 16 ? 'noon' : h >= 16 && h < 19 ? 'dusk' : 'night'; };
+setInterval(() => { const g = $('.stage'); if(g) g.dataset.t = phase(); }, 60000);
+const starC = Object.assign(document.createElement('canvas'), {className:'stars'});
+function stars(){ const r = Math.min(2, devicePixelRatio || 1), c = starC, g = c.getContext('2d'); c.width = innerWidth*r; c.height = 760*r; let s = 7; const q = () => (s = s*16807 % 2147483647) / 2147483647; for(let i = 0; i < innerWidth/9; i++){ g.fillStyle = `rgba(225,234,255,${.2 + q()*.7})`; g.beginPath(); g.arc(q()*c.width, q()*c.height*.8, (.4 + q()*q()*1.3)*r, 0, 7); g.fill(); } }
+stars();
+/* the wall: screens sit on a wide arc; the gap in the middle belongs to the logo */
+let scr = [], wp = innerWidth <= 760 ? 0 : .5, wv = 0, goal = null, wd = null, moved = 0, still = false, wl = 0;
+const wallHTML = td => { const n = S.acts.length; if(!n) return ''; const k = Math.ceil(10 / n); return Array.from({length:n*k}, (_, i) => { const a = S.acts[i % n]; return `<button class="scr${td?.id === a.id ? ' td' : ''}" data-go="${a.id}" ${i >= n ? 'tabindex="-1" aria-hidden="true"' : ''}><span><i class="pc">${cover(a)}</i><b>${esc(a.t)}</b></span></button>`; }).join(''); };
+function lay(){ const N = scr.length; if(!N) return; const m = innerWidth <= 760, R = m ? 820 : Math.min(1500, Math.max(620, innerWidth*.78)), w = m ? 210 : R*.2, step = m ? 17 : 12, gap = m ? 0 : 12.5; $('.wall').style.setProperty('--w', w + 'px');
+  scr.forEach((e, i) => { let x = ((i + wp) % N + N) % N; if(x > N/2) x -= N; const ab = Math.abs(x), a = x*step + Math.max(-1, Math.min(1, x*2))*gap, o = Math.min(1, Math.max(0, (m ? 3.2 : 4.2) - ab)) * (m ? 1 : Math.min(1, Math.max(0, (ab - .3)/.25)));
+    e.style.transform = `translateZ(${R*.96}px) rotateY(${-a}deg) translateZ(${-R}px)`; e.style.opacity = o; e.style.visibility = o < .02 ? 'hidden' : 'visible'; e.style.pointerEvents = o < .6 ? 'none' : 'auto'; }); }
+requestAnimationFrame(function tick(t){ const d = Math.min(50, t - wl); wl = t; const on = scr[0]?.isConnected && S.ui.v !== '2' && scrollY < 760 && !document.hidden;
+  if(on){ const was = wp; if(goal !== null){ wp += (goal - wp)*.14; if(Math.abs(goal - wp) < .002) goal = null; } else if(wd === null){ wp += wv; wv = Math.abs(wv) < .0004 ? 0 : wv*.94; if(!still && !calm && !dlg.open) wp += d*.000045; } if(was !== wp) lay(); } requestAnimationFrame(tick); });
+addEventListener('resize', () => { stars(); lay(); });
+$('#app').addEventListener('pointerdown', e => { moved = 0; if(!e.button && e.target.closest('.wall')){ wd = e.clientX; wv = 0; goal = null; } });
+addEventListener('pointermove', e => { if(wd === null) return; const k = (e.clientX - wd)/(innerWidth <= 760 ? 235 : innerWidth*.19); moved += Math.abs(e.clientX - wd); wp += k; wv = k*.6; wd = e.clientX; lay(); });
+['pointerup','pointercancel'].forEach(k => addEventListener(k, () => wd = null));
+$('#app').addEventListener('click', e => { if(moved > 8 && e.target.closest('.wall')){ e.stopImmediatePropagation(); e.preventDefault(); } moved = 0; }, true);
+$('#app').addEventListener('pointerover', e => { still = e.pointerType === 'mouse' && !!e.target.closest('.scr'); });
+$('#app').addEventListener('focusin', e => { const c = e.target.closest('.scr'); if(!c || !c.matches(':focus-visible')){ return; } still = true; const N = scr.length, g = .9 - scr.indexOf(c); goal = g + Math.round((wp - g)/N)*N; $('.wall').scrollLeft = 0; });
+$('#app').addEventListener('focusout', () => still = false);
+/* search: results drop right under the field */
+function lookup(){
+  const q = $('#q'); let L = [];
+  const place = () => { const r = q.parentNode.getBoundingClientRect(); pop.style.left = Math.max(12, Math.min(innerWidth - pop.offsetWidth - 12, r.right - pop.offsetWidth)) + 'px'; pop.style.top = r.bottom + 10 + 'px'; };
+  const show = () => { const k = norm(q.value.trim()); if(!k) return shut(); L = S.acts.filter(a => norm([a.t, a.d, a.n].join(' ')).includes(k));
+    pop.className = 'res'; pop.innerHTML = L.map(a => `<button class="ln" data-r="${a.id}"><span class="rs">${cover(a)}</span><span>${esc(a.t)}<small>${esc(a.d)}</small></span></button>`).join('') || '<p style="margin:0;padding:12px 14px">لا توجد فعالية بهذا الاسم. جرّب كلمة أقصر.</p>';
+    if(!pop.matches(':popover-open')) pop.showPopover(); pop.by = q; pop.y = scrollY; place(); $$('[data-r]', pop).forEach(b => b.onclick = () => { shut(); launch(find(b.dataset.r)); }); };
+  q.oninput = show; q.onfocus = () => { if(innerWidth <= 760) scrollTo({top:Math.max(0, q.getBoundingClientRect().top + scrollY - 110), behavior:'instant'}); if(q.value) setTimeout(show, 60); };
+  q.onkeydown = e => { if(e.key === 'Enter' && L[0] && q.value.trim()){ e.preventDefault(); shut(); launch(L[0]); } if(e.key === 'ArrowDown' && pop.matches(':popover-open')){ e.preventDefault(); $('[data-r]', pop)?.focus(); } };
+  lookup.place = place;
+}
 const artHTML = '<div class="art"><img src="assets/logo-glow.webp" alt=""></div>';
 /* one video element, moved between screens so the motion never restarts */
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData;
@@ -418,25 +535,25 @@ const dayKey = () => new Date().toDateString();
 const today = () => S.today?.d === dayKey() ? find(S.today.id) : null;
 function desk(){
   document.body.className = sorting ? 'sorting' : '';
-  const td = today(), last = td || S.acts.find(a => a.id === S.last) || S.acts[0];
+  const td = today();
   const cnt = f => S.acts.filter(a => a.f === f).length, nf = S.acts.filter(a => a.fav).length;
   const book = (id, name, n, c, o) => `<button class="book" data-f="${id}" aria-pressed="${view.f === id && !view.q}" style="--c:${c}">${orb(o, c)}<b>${esc(name)}</b><small>${nAct(n)}</small></button>`;
   const fo = S.folders.find(f => f.id === view.f);
   $('#app').innerHTML = `
-  <div class="scene" aria-hidden="true"></div><header class="top"><div class="brand"><img src="assets/icon-180.png" alt=""><span>فعالياتي</span></div>
-    <label class="find ${view.q ? 'on' : ''}">${ic('search')}<input id="q" type="search" placeholder="ابحث باسم أو ملاحظة" aria-label="بحث" value="${esc(view.q)}"></label>
+  <section class="stage" data-v="${S.ui.v}" data-t="${phase()}"><div class="bg" aria-hidden="true"><div class="studio"></div><div class="skyb"><i class="t fajr"></i><i class="t noon"></i><i class="t dusk"></i><i class="t night"></i><i class="cl lo" style="animation-delay:-${performance.now()/1000 + 20}s"></i><i class="cl hi" style="animation-delay:-${performance.now()/1000 + 20}s"></i><i class="t veil" style="opacity:1"></i></div><i class="rimc"></i></div>
+  <header class="top"><div class="brand"><img src="assets/icon-180.png" alt=""><span>فعالياتي</span></div>
     <button class="ib" data-do="theme" aria-label="${isLight() ? 'الوضع الليلي' : 'الوضع العادي'}" title="${isLight() ? 'الوضع الليلي' : 'الوضع العادي'}">${ic(isLight() ? 'moon' : 'sun')}</button>
     <button class="ib" data-do="menu" aria-label="القائمة" title="القائمة">${ic('menu')}</button>
     <button class="btn wide" data-do="shares" aria-label="المشاركات">${ic('share')}<span>المشاركات</span></button></header>
-  ${last ? `<section class="hero">${artHTML}<div class="say"><p class="was">${td ? 'حصة اليوم' : S.opened ? 'آخر ما فتحته' : 'جاهزة للعرض'}</p><h1>${esc(last.t)}</h1><p class="d">${esc(last.d)}</p>
-    <div class="row"><button class="btn main" data-go="${last.id}">${ic('play')}افتح الفعالية</button><button class="btn" data-info="${last.id}">التفاصيل</button></div></div></section>` : `<section class="hero">${artHTML}<div class="say"><h1>مكتبك جاهز</h1><p class="d">أضف أول فعالية لتبدأ.</p></div></section>`}
+  <div class="wall" aria-label="شاشات الفعاليات">${wallHTML(td)}</div>${artHTML}
+  <div class="say"><h1>الفعاليات والمشاريع</h1><p class="n"><span>${nAct(S.acts.length)}${S.folders.length ? ' · ' + nFol(S.folders.length) : ''}</span>${td ? `<button class="tod" data-go="${td.id}">${ic('pin')}حصة اليوم: ${esc(td.t)}</button>` : ''}</p>
+   <div class="tools"><label class="look">${ic('search')}<input id="q" type="search" autocomplete="off" enterkeyhint="go" placeholder="ابحث عن فعالية" aria-label="بحث"></label><button class="btn main" data-do="add">${ic('plus')}فعالية جديدة</button></div></div></section>
   <nav class="shelf" aria-label="المجلدات">${book('all','كل الفعاليات',S.acts.length,'126,150,255',{img:'assets/logo.webp'})}${nf ? book('fav','المفضلة',nf,'255,205,96',{s:'star'}) : ''}${S.folders.map(f => book(f.id,f.name,cnt(f.id),COLORS[f.c] || COLORS[0],f)).join('')}
     <button class="book new" data-do="folder"><span class="orb">${ic('plus')}</span><b>مجلد جديد</b></button></nav>
   <section class="deck"><div class="bar"><h2 id="ttl"></h2>${fo ? `<button class="btn" data-do="efolder">${ic('pen')}المجلد</button>` : ''}
     <button class="btn" data-do="sort" aria-pressed="${sorting}">${ic(sorting ? 'check' : 'sort')}${sorting ? 'انتهيت' : S.by === 'mine' ? 'الترتيب' : SORT[S.by][0]}</button>
     <button class="btn" data-do="add">${ic('plus')}فعالية</button></div><div class="grid" id="grid"></div></section>`;
-  grid(); alive();
-  $('#q').oninput = e => { view.q = e.target.value; e.target.closest('.find').classList.toggle('on', !!view.q); grid(); };
+  grid(); alive(); $('.skyb').insertBefore(starC, $('.cl')); scr = $$('.scr'); lay(); lookup();
 }
 function grid(){
   const fo = S.folders.find(f => f.id === view.f), L = shown();
@@ -451,7 +568,7 @@ const find = id => S.acts.find(a => a.id === id);
 $('#app').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b || b.closest('#lock')) return; const d = b.dataset; at = b;
   if(guest) { if(d.go) location.href = guest.acts.find(a => a.id === d.go).u; return; }
-  if(d.go){ S.opened = true; return launch(find(d.go)); }
+  if(d.go) return launch(find(d.go), S.ui.nw || e.metaKey || e.ctrlKey);
   if(d.info) return info(d.info);
   if(d.fav) return change(find(d.fav).fav ? 'أزيلت من المفضلة' : 'أضيفت إلى المفضلة', () => { const a = find(d.fav); a.fav = !a.fav; if(view.f === 'fav' && !S.acts.some(x => x.fav)) view.f = 'all'; });
   if(d.f){ view.f = d.f === view.f && !view.q ? 'all' : d.f; view.q = ''; return render(); }
@@ -490,21 +607,21 @@ addEventListener('pointerup', () => drop()); addEventListener('pointercancel', (
 /* ---------- details ---------- */
 function info(id){
   const a = find(id), f = S.folders.find(x => x.id === a.f);
-  open('side', `<div class="cover"><span class="cw">${cover(a)}</span><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button><div><h2>${esc(a.t)}</h2><p>${esc(a.d)}${f ? ' · ' + esc(f.name) : ''}</p></div></div>
-  <div class="in"><button class="btn main" id="o">${ic('play')}افتح الفعالية</button>
-   ${a.h.length ? `<section class="sec"><h3>الملفات المساعدة</h3><div>${a.h.map(h => `<a class="ln" href="${esc(okUrl(h.u) ? h.u : '#')}" target="_blank" rel="noopener">${ic('file')}<span>${esc(h.t)}</span></a>`).join('')}</div></section>` : ''}
+  panel('side', `<div class="cover"><span class="cw">${cover(a)}</span><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button><div><h2>${esc(a.t)}</h2><p>${esc(a.d)}${f ? ' · ' + esc(f.name) : ''}</p></div></div>
+  <div class="in"><div class="chips"><button class="btn main" id="o" style="flex:2">${ic('play')}افتح الفعالية</button><button class="btn" id="o2" style="flex:1">${ic(S.ui.nw ? 'play' : 'win')}${S.ui.nw ? 'بنفس الصفحة' : 'بصفحة جديدة'}</button></div>
+   ${a.h.length ? `<section class="sec"><h3>الملفات المساعدة</h3><div>${a.h.map((h, i) => `<button class="ln" data-hu="${i}">${ic('file')}<span>${esc(h.t)}</span></button>`).join('')}</div></section>` : ''}
    <section class="sec"><h3><label for="nt">ملاحظاتي</label></h3><textarea id="nt" placeholder="لأي صف عرضتها؟ ماذا أغيّر المرة القادمة؟">${esc(a.n)}</textarea></section>
    <div><button class="ln" id="td">${ic('pin')}<span>${today()?.id === id ? 'أزلها من حصة اليوم' : 'ثبّتها لحصة اليوم'}<small>${today()?.id === id ? 'مثبّتة الآن في أعلى المكتب' : 'تظهر في أعلى المكتب حتى نهاية اليوم'}</small></span></button>
     <button class="ln" id="cl">${ic('chat')}<span>عدّلها مع Claude<small>يفتح محادثة برسالة جاهزة عن هذه الفعالية</small></span></button>
     <button class="ln" id="sh">${ic('share')}<span>شاركها<small>رابط لهذه الفعالية وحدها</small></span></button>
     <button class="ln" id="ed">${ic('pen')}<span>تعديل البيانات<small>الاسم والوصف والصورة والمجلد والملفات المساعدة</small></span></button></div></div>`,
   () => { const v = $('#nt', dlg)?.value; if(v != null && find(id) && v !== find(id).n) change('حُفظت الملاحظة', () => { find(id).n = v; }); });
-  $('#o').onclick = () => { closeDlg(); S.opened = true; setTimeout(() => launch(a), 30); };
+  $('#o').onclick = () => { closeDlg(); setTimeout(() => launch(a), 30); }; $('#o2').onclick = () => { const nw = !S.ui.nw; closeDlg(); launch(a, nw); }; $$('[data-hu]', dlg).forEach(b => b.onclick = () => { const h = a.h[b.dataset.hu]; closeDlg(); if(okUrl(h?.u)) go(h.u, S.ui.nw); });
   $('#td').onclick = () => { const on = today()?.id === id; closeDlg(); S.today = on ? null : {id, d:dayKey()}; Store.save(S); render(); scrollTo({top:0, behavior:'smooth'}); toast(on ? 'أزيلت من حصة اليوم' : 'ثُبّتت لحصة اليوم'); };
   $('#ed').onclick = () => form(id); $('#sh').onclick = () => shareForm(null, [id]);
   $('#cl').onclick = async () => {
     const n = $('#nt').value.trim(), m = `بدي أعدّل على فعالية «${a.t}».\nالرابط: ${a.u}\n${a.u.startsWith(GH) ? 'الملف في GitHub: majdsamaraa/' + a.u.slice(GH.length) + '\n' : ''}${n ? 'ملاحظاتي: ' + n + '\n' : ''}اقرأ الفعالية أولًا. التعديل المطلوب: `;
-    const w = window.open('https://claude.ai/new?q=' + encodeURIComponent(m), '_blank'); if(w) w.opener = null; toast(await copy(m) ? 'فُتحت المحادثة، والرسالة منسوخة احتياطًا' : 'فُتحت المحادثة');
+    const c = copy(m); go('https://claude.ai/new?q=' + encodeURIComponent(m), true); toast(await c ? 'فُتحت المحادثة، والرسالة منسوخة احتياطًا' : 'فُتحت المحادثة');
   };
 }
 function shrink(file, max=1000){ return new Promise((ok, no) => { const u = URL.createObjectURL(file), m = new Image(); m.onload = () => {
@@ -516,7 +633,7 @@ function shrink(file, max=1000){ return new Promise((ok, no) => { const u = URL.
 const signs = (cur, c) => `<div class="signs" style="--c:${c}">${Object.entries(SIGN).map(([k, [t]]) => `<button type="button" data-sg="${k}" aria-pressed="${k === cur}" aria-label="${t}" title="${t}">${orb({s:k}, c)}</button>`).join('')}</div>`;
 function form(id){
   const a = id ? clone(find(id)) : {t:'',d:'',u:'',img:'',f:S.folders.some(f => f.id === view.f) ? view.f : '',h:[],n:'',fav:false};
-  open('side', `<form class="in" novalidate><div class="hd"><h2>${id ? 'تعديل البيانات' : 'فعالية جديدة'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div>
+  panel('side', `<form class="in" novalidate><div class="hd"><h2>${id ? 'تعديل البيانات' : 'فعالية جديدة'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div>
   <label class="f">الاسم<input type="text" name="t" value="${esc(a.t)}" maxlength="70"></label><label class="f">وصف قصير<input type="text" name="d" value="${esc(a.d)}" maxlength="110"></label>
   <label class="f">الرابط<input type="url" name="u" dir="ltr" value="${esc(a.u)}" placeholder="https://"></label>
   <label class="f">المجلد<select name="f"><option value="">بدون مجلد</option>${S.folders.map(f => `<option value="${f.id}" ${f.id === a.f ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label>
@@ -537,53 +654,71 @@ function form(id){
 }
 function folderForm(id){
   const f = id ? {...S.folders.find(x => x.id === id)} : {name:'', c:S.folders.length % COLORS.length, s:'book', img:'', fit:false};
-  open('side', `<form class="in"><div class="hd"><h2>${id ? 'تعديل المجلد' : 'مجلد جديد'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div>
+  panel('side', `<form class="in"><div class="hd"><h2>${id ? 'تعديل المجلد' : 'مجلد جديد'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div>
   <div class="now"><span id="ob"></span><label class="f" style="flex:1">الاسم<input type="text" name="n" value="${esc(f.name)}" maxlength="28"></label></div>
   <div class="sec"><h3>صورة أو شعار</h3><input type="file" id="im" accept="image/*" hidden><div class="chips"><button type="button" class="btn" id="ib">${ic('img')}من جهازي</button><button type="button" class="btn" id="jm">شعار المحمدية</button><button type="button" class="btn" id="ft"></button></div></div>
+  <div class="sec"><h3>أو صورة فعالية</h3><div class="faces" id="fc"></div></div>
   <div class="sec"><h3>أو رمز جاهز</h3><div id="sgs"></div></div>
   <div class="sec"><h3>اللون</h3><div class="cols" role="group" aria-label="اللون">${COLORS.map((c, i) => `<button type="button" data-c="${i}" style="--c:${c}" aria-label="لون ${i+1}"></button>`).join('')}</div></div>
   <p class="err" role="alert"></p><button class="btn main">${id ? 'حفظ' : 'أنشئ المجلد'}</button>${id ? `<button type="button" class="btn bad" id="del">${ic('trash')}احذف المجلد، وتبقى فعالياته</button>` : ''}</form>`);
-  const paint = () => { const c = COLORS[f.c] || COLORS[0], im = !!src(f.img); $('#ob').innerHTML = orb(f, c); $('#sgs').innerHTML = signs(im ? '' : f.s, c); $('#ft').hidden = !im; $('#ft').textContent = f.fit ? 'املأ الكرة' : 'أظهرها كاملة'; $$('.cols button', dlg).forEach(x => x.setAttribute('aria-pressed', +x.dataset.c === f.c)); }; paint();
+  const paint = () => { const c = COLORS[f.c] || COLORS[0], fa = f.a && find(f.a), im = !fa && !!src(f.img); $('#ob').innerHTML = orb(f, c); $('#sgs').innerHTML = signs(im || fa ? '' : f.s, c); $('#fc').innerHTML = [...S.acts].sort((a, b) => (b.f === id) - (a.f === id)).map(a => `<button type="button" data-fa="${a.id}" aria-pressed="${f.a === a.id}">${orb({a:a.id}, c)}<span>${esc(a.t)}</span></button>`).join(''); $('#ft').hidden = !im; $('#ft').textContent = f.fit ? 'املأ الكرة' : 'أظهرها كاملة'; $$('.cols button', dlg).forEach(x => x.setAttribute('aria-pressed', +x.dataset.c === f.c)); }; paint();
   $('.cols', dlg).onclick = e => { const b = e.target.closest('button'); if(b){ f.c = +b.dataset.c; paint(); } };
-  $('#sgs').onclick = e => { const b = e.target.closest('[data-sg]'); if(b){ f.s = b.dataset.sg; f.img = ''; paint(); } };
-  $('#ib').onclick = () => $('#im').click(); $('#jm').onclick = () => { f.img = 'assets/jamiya.png'; f.fit = true; paint(); }; $('#ft').onclick = () => { f.fit = !f.fit; paint(); };
-  $('#im').onchange = async e => { if(!e.target.files[0]) return; try { const o = await shrink(e.target.files[0], 420); f.img = o.data; f.fit = o.logo; paint(); } catch { $('.err', dlg).textContent = 'هذا الملف ليس صورة مدعومة. جرّب JPG أو PNG.'; } };
+  $('#sgs').onclick = e => { const b = e.target.closest('[data-sg]'); if(b){ f.s = b.dataset.sg; f.img = ''; f.a = ''; paint(); } };
+  $('#ib').onclick = () => $('#im').click(); $('#jm').onclick = () => { f.img = 'assets/jamiya.png'; f.fit = true; f.a = ''; paint(); }; $('#ft').onclick = () => { f.fit = !f.fit; paint(); };
+  $('#im').onchange = async e => { if(!e.target.files[0]) return; try { const o = await shrink(e.target.files[0], 420); f.img = o.data; f.fit = o.logo; f.a = ''; paint(); } catch { $('.err', dlg).textContent = 'هذا الملف ليس صورة مدعومة. جرّب JPG أو PNG.'; } };
+  $('#fc').onclick = e => { const b = e.target.closest('[data-fa]'); if(b){ f.a = f.a === b.dataset.fa ? '' : b.dataset.fa; const x = $('#fc').scrollLeft; paint(); $('#fc').scrollLeft = x; } };
   $('form', dlg).onsubmit = e => { e.preventDefault(); f.name = e.target.n.value.trim(); if(!f.name) return $('.err', dlg).textContent = 'اكتب اسم المجلد.'; f.img = keep(f.img); closeDlg(); change(id ? 'حُفظ المجلد' : 'أُنشئ المجلد', () => { if(id) S.folders = S.folders.map(x => x.id === id ? f : x); else S.folders.push({...f, id:uid()}); }); };
   if(id) $('#del').onclick = () => { closeDlg(); change('حُذف المجلد', () => { S.folders = S.folders.filter(x => x.id !== id); S.acts.forEach(a => { if(a.f === id) a.f = ''; }); view.f = 'all'; }); };
 }
 
 /* ---------- shares ---------- */
 const shareUrl = s => location.href.split(/[?#]/)[0] + '?s=' + s.code;
-function shares(){
-  open('side', `<div class="in"><div class="hd"><h2>المشاركات</h2><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><p style="color:var(--soft)">كل رابط يفتح الفعاليات التي اخترتها فقط، بدون أدوات ولا ملاحظات.</p><button class="btn main" id="ns">${ic('plus')}مشاركة جديدة</button>
-  ${S.shares.map(s => `<section class="sec" data-s="${s.id}" style="border-top:1px solid var(--line);padding-top:16px"><div class="hd"><span style="margin-inline-end:auto"><b style="font:700 18px var(--head)">${esc(s.name)}</b><br><small style="color:var(--soft);font-size:14px">${s.on ? 'شغّال' : 'موقوف'} · ${nAct(s.ids.length)}</small></span><button class="sw" role="switch" aria-checked="${s.on}" aria-label="تشغيل رابط ${esc(s.name)}"></button></div>
-   <div class="chips"><button class="btn" data-k="copy">${ic('copy')}انسخ الرابط</button><button class="btn" data-k="see">${ic('eye')}كما يرونها</button><button class="btn" data-k="edit">${ic('pen')}تعديل</button></div></section>`).join('') || '<p>لا توجد روابط بعد. أنشئ رابطًا للزملاء أو للجمعية.</p>'}</div>`);
-  $('#ns').onclick = () => shareForm();
+const nLink = n => n === 1 ? 'رابط واحد' : n === 2 ? 'رابطان' : n <= 10 ? n + ' روابط' : n + ' رابطًا';
+/* stays in the panel after deleting, with undo inside it */
+function drops(ids){ const n = ids.length; change(n === 1 ? 'حُذف الرابط' : 'حُذفت روابط', () => { S.shares = S.shares.filter(x => !ids.includes(x.id)); }, true); shares({undo:S.hist[0].id, msg:n === 1 ? 'حُذف الرابط' : 'حُذف ' + nLink(n)}); }
+function shares(o = {}){
+  const many = S.shares.length > 1, hd = s => `<span style="margin-inline-end:auto;min-width:0"><b style="font:700 18px/1.5 var(--head)">${esc(s.name)}</b><br><small style="color:var(--soft);font-size:14px">${s.on ? 'شغّال' : 'موقوف'} · ${nAct(s.ids.length)}</small></span>`;
+  const sel = new Set();
+  panel('side', `<div class="in"><div class="hd"><h2>${o.pick ? 'اختر ما تحذفه' : 'المشاركات'}</h2>${many && !o.pick ? '<button class="btn" id="pk">تحديد</button>' : ''}<button class="ib" ${o.pick ? 'id="px"' : 'data-x'} aria-label="${o.pick ? 'إلغاء التحديد' : 'إغلاق'}">${ic('x')}</button></div>
+  ${o.undo ? `<div class="undone" role="status"><span>${o.msg}</span><button id="un">تراجع</button></div>` : ''}
+  ${o.pick ? `<div>${S.shares.map(s => `<button class="shr" data-c="${s.id}" aria-pressed="false"><i class="ck">${ic('check')}</i>${hd(s)}</button>`).join('')}</div><div class="selbar"><button class="btn" id="al">حدّد الكل</button><button class="btn bad" id="dl" disabled>${ic('trash')}<span>احذف</span></button></div>`
+  : `<p style="color:var(--soft);margin:0">كل رابط له عنوان خاص به، ويفتح ما اخترته فقط.</p><button class="btn main" id="ns">${ic('plus')}مشاركة جديدة</button>
+  ${S.shares.map(s => `<section class="sec" data-s="${s.id}" style="border-top:1px solid var(--line);padding-top:16px"><div class="hd">${hd(s)}<button class="sw" role="switch" aria-checked="${s.on}" aria-label="تشغيل رابط ${esc(s.name)}"></button></div>
+   <div class="chips"><button class="btn" data-k="copy">${ic('copy')}انسخ الرابط</button><button class="btn" data-k="see">${ic('eye')}كما يرونها</button><button class="btn" data-k="edit">${ic('pen')}تعديل</button><button class="ib" data-k="del" aria-label="احذف رابط ${esc(s.name)}" title="حذف">${ic('trash')}</button></div></section>`).join('') || '<p>لا توجد روابط بعد. أنشئ رابطًا للزملاء أو للجمعية.</p>'}`}</div>`);
+  if(o.undo) $('#un').onclick = () => { restore(o.undo); shares(); };
+  if(o.pick){
+    const paint = () => { $$('[data-c]', dlg).forEach(b => b.setAttribute('aria-pressed', sel.has(b.dataset.c))); $('#dl').disabled = !sel.size; $('#dl span').textContent = sel.size ? 'احذف ' + (sel.size === 2 ? 'رابطين' : nLink(sel.size)) : 'احذف'; $('#al').textContent = sel.size === S.shares.length ? 'ألغِ التحديد' : 'حدّد الكل'; };
+    $$('[data-c]', dlg).forEach(b => b.onclick = () => { sel.has(b.dataset.c) ? sel.delete(b.dataset.c) : sel.add(b.dataset.c); paint(); });
+    $('#al').onclick = () => { const all = sel.size === S.shares.length; S.shares.forEach(s => all ? sel.delete(s.id) : sel.add(s.id)); paint(); };
+    $('#dl').onclick = () => drops([...sel]); $('#px').onclick = () => shares(); return;
+  }
+  $('#ns').onclick = () => shareForm(); if(many) $('#pk').onclick = () => shares({pick:true});
   $$('[data-s]', dlg).forEach(el => { const s = S.shares.find(x => x.id === el.dataset.s);
-    $('.sw', el).onclick = () => { change(s.on ? 'أُوقف الرابط' : 'عاد الرابط للعمل', () => { S.shares.find(x => x.id === s.id).on = !s.on; }); shares(); };
-    $('[data-k=copy]', el).onclick = async () => toast(await copy(shareUrl(s)) ? 'انتسخ الرابط' : 'تعذّر النسخ'); $('[data-k=see]', el).onclick = () => window.open(shareUrl(s), '_blank'); $('[data-k=edit]', el).onclick = () => shareForm(s.id); });
+    $('.sw', el).onclick = () => { const y = dlg.scrollTop; change(s.on ? 'أُوقف الرابط' : 'عاد الرابط للعمل', () => { S.shares.find(x => x.id === s.id).on = !s.on; }, true); shares(); dlg.scrollTop = y; };
+    $('[data-k=copy]', el).onclick = async () => toast(await copy(shareUrl(s)) ? 'انتسخ الرابط' : 'تعذّر النسخ');
+    $('[data-k=see]', el).onclick = () => location.href = shareUrl(s) + '&p=1'; $('[data-k=edit]', el).onclick = () => shareForm(s.id); $('[data-k=del]', el).onclick = () => drops([s.id]); });
 }
 function shareForm(id, ids){
   const s = id ? clone(S.shares.find(x => x.id === id)) : {name: ids ? find(ids[0]).t : '', ids: ids || [], on:true}; const sel = new Set(s.ids);
-  open('side', `<form class="in"><div class="hd"><h2>${id ? 'تعديل المشاركة' : 'مشاركة جديدة'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><label class="f">لمن هذا الرابط؟<input type="text" name="n" value="${esc(s.name)}" placeholder="زملاء العربي" maxlength="40"></label>
+  panel('side', `<form class="in"><div class="hd"><h2>${id ? 'تعديل المشاركة' : 'مشاركة جديدة'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><label class="f">لمن هذا الرابط؟<input type="text" name="n" value="${esc(s.name)}" placeholder="زملاء العربي" maxlength="40"></label>
   <div class="sec"><h3>ماذا يرون؟</h3><div class="chips"><button type="button" class="btn" data-all="*">الكل</button>${S.folders.map(f => `<button type="button" class="btn" data-all="${f.id}">${esc(f.name)}</button>`).join('')}</div><div class="picks">${S.acts.map(a => `<button type="button" class="pick" data-p="${a.id}">${cover(a)}<i>${ic('check')}</i><b>${esc(a.t)}</b></button>`).join('')}</div></div>
   <p class="err" role="alert"></p><button class="btn main">${id ? 'حفظ' : 'أنشئ الرابط وانسخه'}</button>${id ? `<button type="button" class="btn bad" id="del">${ic('trash')}احذف الرابط نهائيًا</button>` : ''}</form>`);
   const paint = () => $$('.pick', dlg).forEach(p => p.setAttribute('aria-pressed', sel.has(p.dataset.p))); paint();
   dlg.firstElementChild.onclick = e => { const p = e.target.closest('[data-p]'), g = e.target.closest('[data-all]'); if(p){ sel.has(p.dataset.p) ? sel.delete(p.dataset.p) : sel.add(p.dataset.p); paint(); } if(g){ const L = S.acts.filter(a => g.dataset.all === '*' || a.f === g.dataset.all).map(a => a.id), all = L.every(x => sel.has(x)); L.forEach(x => all ? sel.delete(x) : sel.add(x)); paint(); } };
   $('form', dlg).onsubmit = async e => { e.preventDefault(); s.name = e.target.n.value.trim(); s.ids = S.acts.map(a => a.id).filter(x => sel.has(x)); if(!s.name) return $('.err', dlg).textContent = 'اكتب اسمًا تعرف به الرابط.'; if(!s.ids.length) return $('.err', dlg).textContent = 'اختر فعالية واحدة على الأقل.';
     if(!id){ s.id = uid(); s.code = uid() + uid().slice(0,3); } const cp = !id && await copy(shareUrl(s)); closeDlg(); change(id ? 'حُفظت المشاركة' : 'أُنشئ الرابط', () => { if(id) S.shares = S.shares.map(x => x.id === id ? s : x); else S.shares.unshift(s); }, true); shares(); toast(id ? 'حُفظت المشاركة' : cp ? 'أُنشئ الرابط وانتسخ' : 'أُنشئ الرابط'); };
-  if(id) $('#del').onclick = () => { closeDlg(); change('حُذف الرابط', () => { S.shares = S.shares.filter(x => x.id !== id); }); };
+  if(id) $('#del').onclick = () => drops([id]);
 }
 function hist(){
   const when = t => new Intl.DateTimeFormat('ar-u-nu-latn', {weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit'}).format(t);
-  open('side', `<div class="in"><div class="hd"><h2>سجل التعديلات</h2><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><p style="color:var(--soft)">آخر 20 تغييرًا. اضغط لترجع إلى ما قبل التغيير.</p><div>${S.hist.map(h => `<button class="ln" data-h="${h.id}">${ic('clock')}<span>${esc(h.label)}<small>${when(h.at)}</small></span></button>`).join('') || '<p>لم تغيّر شيئًا بعد.</p>'}</div></div>`);
+  panel('side', `<div class="in"><div class="hd"><h2>سجل التعديلات</h2><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><p style="color:var(--soft)">آخر 20 تغييرًا. اضغط لترجع إلى ما قبل التغيير.</p><div>${S.hist.map(h => `<button class="ln" data-h="${h.id}">${ic('clock')}<span>${esc(h.label)}<small>${when(h.at)}</small></span></button>`).join('') || '<p>لم تغيّر شيئًا بعد.</p>'}</div></div>`);
   $$('[data-h]', dlg).forEach(b => b.onclick = () => restore(b.dataset.h));
 }
 
 /* ---------- lock ---------- */
 function lockScreen(){
   document.body.className = ''; paintTheme('dark'); let pin = ''; const C = ['95,224,255','112,204,255','134,182,255','152,160,255','168,140,255','181,123,255'];
-  $('#app').innerHTML = `<div class="scene" aria-hidden="true"></div><main id="lock"><div class="la"><img src="assets/logo-glow.webp" alt=""></div><h1>فعالياتي</h1><p id="lm" aria-live="polite">${DEMO ? 'معاينة: اكتب أي 6 أرقام' : 'اكتب رمزك'}</p><div class="nodes">${C.map((c, i) => `<i style="--c:${c}"></i>${i < 5 ? `<u style="--c:${c}"></u>` : ''}`).join('')}</div>
+  $('#app').innerHTML = `<div class="scene low" aria-hidden="true"></div><main id="lock"><div class="la"><img src="assets/logo-glow.webp" alt=""></div><h1>فعالياتي</h1><p id="lm" aria-live="polite">${DEMO ? 'معاينة: اكتب أي 6 أرقام' : 'اكتب رمزك'}</p><div class="nodes">${C.map((c, i) => `<i style="--c:${c}"></i>${i < 5 ? `<u style="--c:${c}"></u>` : ''}`).join('')}</div>
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<span></span><button data-n="0">0</button><button class="nx" data-n="<" aria-label="حذف رقم">${ic('back')}</button></div></main>`;
   alive();
   const put = k => { if(k === '<') pin = pin.slice(0,-1); else if(pin.length < 6) pin += k; $$('.nodes i').forEach((x, i) => x.classList.toggle('on', i < pin.length)); if(pin.length === 6) setTimeout(() => { Store.setLock(true); removeEventListener('keydown', key); paintTheme(); render(); scrollTo(0,0); }, 320); };
@@ -595,11 +730,13 @@ function lockScreen(){
 let guest = null;
 function visitor(code){
   const s = S.shares.find(x => x.code === code); document.body.className = 'guest';
-  if(!s || !s.on) { guest = {acts:[]}; $('#app').innerHTML = `<section class="hero" style="min-height:100dvh">${artHTML}<div class="say"><h1>هذا الرابط لم يعد متاحًا</h1><p class="d">اطلب رابطًا جديدًا ممن أرسله إليك.</p></div></section>`; alive(); return; }
+  if(!s || !s.on) { guest = {acts:[]}; $('#app').innerHTML = `<section class="hero" style="min-height:100dvh">${artHTML}<div class="say"><h1>هذا الرابط لم يعد متاحًا</h1><p class="d">اطلب رابطًا جديدًا ممن أرسله إليك.</p></div></section>`; alive(); asBar(); return; }
   guest = {acts:s.ids.map(find).filter(Boolean)};
   $('#app').innerHTML = `<div class="scene" aria-hidden="true"></div><section class="hero">${artHTML}<div class="say"><h1>فعاليات مجد سمارة</h1><p class="d">اختر فعالية، وتبدأ مباشرة.</p></div></section><div class="grid">${guest.acts.map(a => `<article class="act"><div class="pic">${cover(a)}</div><div class="rim"></div><button class="go" data-go="${a.id}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></button></article>`).join('')}</div>`;
-  alive();
+  alive(); asBar();
 }
+/* only on his own unlocked device, when he came from the links panel */
+function asBar(){ if(!new URLSearchParams(location.search).get('p') || !Store.unlocked()) return; const b = document.createElement('div'); b.className = 'asbar'; b.innerHTML = `<span>هكذا يرونها</span><button class="btn">ارجع لمكتبي</button>`; $('button', b).onclick = () => location.href = location.pathname + '#shares'; $('#app').before(b); }
 
 /* ---------- sky ---------- */
 (() => { const c = $('#sky'), x = c.getContext('2d'); let st = [];
@@ -610,6 +747,7 @@ function render(){ const y = scrollY, sx = $('.shelf')?.scrollLeft; desk(); if(s
 const code = new URLSearchParams(location.search).get('s');
 paintTheme();
 code ? visitor(code) : Store.unlocked() ? render() : lockScreen();
+if(!code && location.hash === '#shares' && Store.unlocked()){ history.replaceState(null, '', location.pathname); shares(); }
 addEventListener('pageshow', e => { if(e.persisted && !code && Store.unlocked()) render(); });
 </script>
 </body>

@@ -75,6 +75,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .book .cv{display:flex;flex-direction:column;justify-content:flex-end;padding:12px 22px 11px 12px;transform-origin:100% 50%;transition:transform .45s var(--ease),box-shadow .3s;
   background:linear-gradient(270deg,rgba(255,255,255,.3) 0 2px,rgba(var(--c),.5) 3px 11px,rgba(5,9,30,.55) 12px 14px,transparent 15px),linear-gradient(215deg,rgba(var(--c),.52),rgba(var(--c),.17) 64%),#121a44;
   box-shadow:inset 0 0 0 1px rgba(var(--c),.45),inset 0 1px 0 rgba(255,255,255,.35),0 12px 22px -10px #000}
+.book .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:-1}
+.book.has .cv{isolation:isolate;text-shadow:0 1px 6px #000;background:linear-gradient(270deg,rgba(255,255,255,.34) 0 2px,rgba(var(--c),.62) 3px 11px,rgba(5,9,30,.6) 12px 14px,transparent 15px),linear-gradient(to top,rgba(5,8,26,.9),rgba(5,8,26,.12) 80%)}
 .book b{font:700 15.5px/1.35 var(--head);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .book small{color:rgba(238,242,255,.78);font-size:13px;line-height:1.4}
 .book:hover .cv{transform:rotateY(16deg)}
@@ -150,10 +152,10 @@ a.ln{color:inherit;text-decoration:none}
 .pick i svg{width:16px;height:16px;stroke-width:3}
 .pick[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2.5px var(--cy)}.pick[aria-pressed=true] i{background:var(--cy);color:#06102a}
 .cols{display:flex;gap:12px}.cols button{width:42px;height:42px;border-radius:50%;background:rgb(var(--c));box-shadow:inset 0 2px 5px rgba(255,255,255,.5)}
-.cols button[aria-pressed=true]{outline:2.5px solid #fff;outline-offset:3px}
+.cols button[aria-pressed=true]{outline:2.5px solid var(--ink);outline-offset:3px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips .btn{min-height:40px;padding:0 14px;font-size:14.5px;border-radius:12px}
 
-#toast{position:fixed;z-index:99;top:auto;right:auto;bottom:max(22px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 28px);background:#eef2ff;color:#0b1130;border-radius:17px;padding:12px 20px;font-weight:500;box-shadow:0 20px 50px #000a;border:0;margin:0;overflow:visible}
+#toast{position:fixed;z-index:99;top:auto;right:auto;bottom:max(22px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 28px);background:#eef2ff;color:#0b1130;border-radius:17px;padding:12px 20px;font-weight:500;box-shadow:0 20px 50px #000a;border:0;margin:0;overflow:visible}
 #toast:not([hidden]){animation:rise .35s var(--ease)}
 #toast button{font-weight:600;color:#4a3bd6}
 
@@ -178,7 +180,25 @@ a.ln{color:inherit;text-decoration:none}
 .guest .hero{min-height:min(44vh,400px)}
 footer{padding:0 var(--gut) 34px;color:var(--dim);font-size:14px}
 
+/* ---- day mode: bright desk, night window for the hero ---- */
+html[data-theme=light]{--void:#eceffb;--deep:#dfe4f7;--ink:#12183a;--soft:#485282;--dim:#626c9c;--cy:#0b7ca5;--line:rgba(48,66,150,.2);--glass:rgba(72,92,190,.09);color-scheme:light}
+html[data-theme=light] body{background:radial-gradient(60vw 60vh at 0 75%,rgba(70,190,232,.24),transparent 70%),radial-gradient(60vw 70vh at 100% 95%,rgba(160,110,245,.2),transparent 70%),var(--void);background-attachment:fixed}
+html[data-theme=light] #sky{display:none}
+html[data-theme=light] .hero{--ink:#eef2ff;--soft:#b3bee4;--cy:#5fe0ff;--line:rgba(160,182,255,.22);--glass:rgba(126,150,255,.13);color:var(--ink);margin:8px var(--gut) 0;padding-inline:clamp(20px,3.4vw,50px);border-radius:34px;overflow:clip;background:radial-gradient(70% 90% at 12% 80%,#0c3a5a,transparent 70%),radial-gradient(60% 90% at 40% 100%,#33195f,transparent 75%),#080c22;box-shadow:0 30px 60px -34px #1d2763}
+html[data-theme=light] .book{color:#fff}html[data-theme=light] .book .pg{background:repeating-linear-gradient(90deg,#fff 0 1px,rgba(var(--c),.55) 1px 3px);opacity:1}
+html[data-theme=light] .book.new{color:var(--soft)}
+html[data-theme=light] .act{color:#fff}html[data-theme=light] .act .rim{background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 40%,rgba(255,255,255,.35))}
+html[data-theme=light] .pick b,html[data-theme=light] .cover .ib{color:#fff}
+html[data-theme=light] dialog{background:#f6f7ff}html[data-theme=light] dialog::backdrop{background:rgba(28,36,84,.42)}
+html[data-theme=light] .in input,html[data-theme=light] .in textarea,html[data-theme=light] .in select{background:#fff}html[data-theme=light] .in select option{background:#fff}
+html[data-theme=light] .btn:hover{background:rgba(72,92,190,.17)}
+html[data-theme=light] .btn.bad,html[data-theme=light] .err{color:#b3212f}
+html[data-theme=light] .sw{background:rgba(48,66,150,.28)}html[data-theme=light] .sw[aria-checked=true]{background:linear-gradient(100deg,#149cc4,#6f5bf0)}
+html[data-theme=light] #toast{background:#12183a;color:#fff}html[data-theme=light] #toast button{color:#7fe3ff}
+
 @media(max-width:760px){
+  html[data-theme=light] .hero{border-radius:28px;padding-bottom:8px}
+  .top .wide span{display:none}.top .wide{width:46px;padding:0}
   .hero{grid-template-columns:1fr;min-height:0;padding-top:min(76vw,372px)}
   .guest .hero{padding-top:min(84vw,410px)}.guest .art{top:-6px}
   .art{top:-22px;transform:none;width:min(98vw,480px);inset-inline-end:auto;left:50%;translate:-50% 0}
@@ -214,7 +234,8 @@ const I = {
   eye:'<path d="M2.800 12S6 5.800 12 5.800 21.200 12 21.200 12 18 18.200 12 18.200 2.800 12 2.800 12z"/><circle cx="12" cy="12" r="2.800"/>', trash:'<path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 11v5M13.500 11v5"/>',
   pen:'<path d="m5 19 .9-4L16 5l3 3L9 18z"/><path d="m14 7 3 3"/>', sort:'<path d="M8 5v14m0 0-3-3m3 3 3-3M16 19V5m0 0-3 3m3-3 3 3"/>', file:'<path d="M7 3.500h7l4 4V20.500H7z"/><path d="M14 3.500v4h4M10 12.500h5M10 16h5"/>',
   img:'<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="m5 17 4.500-4 3 2.500L16 12l4 4"/>', play:'<path d="M8.500 5.500v13l10-6.500z" fill="currentColor"/>', back:'<path d="M9 6H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6zM12 10l4 4M16 10l-4 4"/>',
-  chat:'<path d="M5 18.500 4 21l4-1.500a9 8 0 1 0-3-2.600z"/><path d="M8.500 11.500h7M8.500 14.500h4"/>', link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>'
+  chat:'<path d="M5 18.500 4 21l4-1.500a9 8 0 1 0-3-2.600z"/><path d="M8.500 11.500h7M8.500 14.500h4"/>', sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>', moon:'<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>', menu:'<path d="M5 7.500h14M5 12h14M5 16.500h14"/>', pin:'<path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/>', down:'<path d="M12 4v11m0 0-4-4m4 4 4-4"/><path d="M5 19.500h14"/>', up:'<path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 19.500h14"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>'
 };
 const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -222,13 +243,16 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const uid = () => Math.random().toString(36).slice(2, 9);
 const clone = o => JSON.parse(JSON.stringify(o));
 const okUrl = u => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
-const okImg = u => /^(https?:\/\/|assets\/[\w.-]+$|data:image\/(jpeg|png|webp);base64,)/.test(u || '');
-const pic = a => okImg(a.img) ? a.img : 'assets/logo.webp';
+const DATA = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const okImg = u => /^(https?:\/\/|assets\/[\w.-]+$)/.test(u || '');
+const src = u => u?.startsWith('i:') ? S.imgs[u] : okImg(u) || DATA.test(u || '') ? u : '';
+const pic = a => src(a.img) || 'assets/logo.webp';
+const keep = d => { if(!DATA.test(d || '')) return d || ''; const id = 'i:' + uid(); S.imgs[id] = d; return id; };
 const nAct = n => n === 0 ? 'فارغ' : n === 1 ? 'فعالية واحدة' : n === 2 ? 'فعاليتان' : n <= 10 ? n + ' فعاليات' : n + ' فعالية';
 const COLORS = ['95,224,255','181,123,255','255,186,92','94,226,168','255,128,150'];
 const GH = 'https://majdsamaraa.github.io/';
 
-const SEED = { v:1, chat:'', last:'a1', hist:[], shares:[],
+const SEED = { v:1, chat:'', last:'a1', imgs:{}, today:null, hist:[], shares:[],
   folders:[ {id:'f1',name:'لغة عربية',c:0}, {id:'f2',name:'سيرة وإيمان',c:2}, {id:'f3',name:'دراستي',c:3} ],
   acts:[
     {id:'a1',t:'رحلة في السيرة النبوية',d:'خمس محطات من مكة إلى الفتح',u:GH+'sirah/sirah.html',img:'assets/sirah.webp',f:'f2',fav:true,n:'',h:[]},
@@ -243,7 +267,7 @@ const SEED = { v:1, chat:'', last:'a1', hist:[], shares:[],
 const KEY = 'faaliyati.preview.v1';
 let mem = null;
 const Store = {
-  load(){ try { mem = JSON.parse(localStorage.getItem(KEY)) || mem; } catch {} return mem || clone(SEED); },
+  load(){ try { mem = JSON.parse(localStorage.getItem(KEY)) || mem; } catch {} return {...clone(SEED), ...mem}; },
   save(s){ mem = s; try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; } },
   unlocked(){ try { return localStorage.getItem(KEY+'.open') === '1'; } catch { return false; } },
   setLock(open){ try { open ? localStorage.setItem(KEY+'.open','1') : localStorage.removeItem(KEY+'.open'); } catch {} }
@@ -254,6 +278,7 @@ const core = () => clone({folders:S.folders, acts:S.acts, shares:S.shares});
 function change(label, fn, quiet){
   const before = core(); fn();
   S.hist.unshift({id:uid(), at:Date.now(), label, data:before}); S.hist = S.hist.slice(0, 20);
+  const used = JSON.stringify({...S, imgs:0}); Object.keys(S.imgs).forEach(k => used.includes(k) || delete S.imgs[k]);
   const ok = Store.save(S); render();
   if(!ok) toast('لم يُحفظ: مساحة المتصفح ممتلئة'); else if(!quiet) toast(label, 'تراجع', () => restore(S.hist[0].id));
 }
@@ -262,6 +287,33 @@ function restore(id){
   const now = core(); Object.assign(S, clone(h.data));
   S.hist.unshift({id:uid(), at:Date.now(), label:'قبل الرجوع', data:now}); S.hist = S.hist.slice(0, 20);
   Store.save(S); closeDlg(); render(); toast('رجعت النسخة السابقة');
+}
+
+/* ---------- day / night ---------- */
+const TK = KEY + '.theme', mq = matchMedia('(prefers-color-scheme: light)');
+const pref = () => { try { return localStorage.getItem(TK); } catch { return null; } };
+const isLight = () => document.documentElement.dataset.theme === 'light';
+function paintTheme(force){ const t = force || pref() || (mq.matches ? 'light' : 'dark'); document.documentElement.dataset.theme = t; $('meta[name=theme-color]').content = t === 'light' ? '#eceffb' : '#070b1e'; }
+function setTheme(t){ try { localStorage.setItem(TK, t); } catch {} paintTheme(t); }
+mq.addEventListener('change', () => { if(!pref() && !$('#lock')){ paintTheme(); if(!guest) render(); } });
+function menu(){
+  open('mid', `<div class="in"><div class="hd"><h2>القائمة</h2><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><div>
+   <button class="ln" id="m1">${ic('clock')}<span>سجل التعديلات<small>ارجع لأي نسخة من آخر 20 تغييرًا</small></span></button>
+   <button class="ln" id="m2">${ic('down')}<span>نزّل نسخة احتياطية<small>كل ما في مكتبك في ملف واحد</small></span></button>
+   <button class="ln" id="m3">${ic('up')}<span>استرجع من نسخة احتياطية<small>يستبدل محتوى المكتب، ويمكنك التراجع</small></span></button>
+   <button class="ln" id="m4">${ic('lock')}<span>اقفل المكتب<small>يطلب الرمز في المرة القادمة</small></span></button></div><input type="file" id="bf" accept=".json,application/json" hidden><p class="err" role="alert"></p></div>`);
+  $('#m1').onclick = hist; $('#m4').onclick = () => { closeDlg(); Store.setLock(false); lockScreen(); };
+  $('#m2').onclick = () => { const a = document.createElement('a'), d = new Date(), p = n => String(n).padStart(2,'0'); a.href = URL.createObjectURL(new Blob([JSON.stringify({app:'faaliyati', v:1, folders:S.folders, acts:S.acts, shares:S.shares, imgs:S.imgs})], {type:'application/json'})); a.download = `faaliyati-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); closeDlg(); toast('نزلت النسخة الاحتياطية'); };
+  $('#m3').onclick = () => $('#bf').click();
+  $('#bf').onchange = async e => { const f = e.target.files[0]; e.target.value = ''; if(!f) return; let b = null; try { b = clean(JSON.parse(await f.text())); } catch {} if(!b) return $('.err', dlg).textContent = 'هذا الملف ليس نسخة احتياطية من فعالياتي.'; closeDlg(); view.f = 'all'; change('استُرجعت النسخة الاحتياطية', () => { Object.assign(S.imgs, b.imgs); S.folders = b.folders; S.acts = b.acts; S.shares = b.shares; }); };
+}
+/* only known fields of the right type get in */
+function clean(b){
+  if(b?.app !== 'faaliyati' || !['folders','acts','shares'].every(k => Array.isArray(b[k]))) return null;
+  const t = (x, n=200) => typeof x === 'string' ? x.slice(0, n) : '', id = x => /^\w{1,20}$/.test(x) ? x : uid();
+  const imgs = Object.fromEntries(Object.entries(b.imgs || {}).filter(([k, v]) => /^i:\w+$/.test(k) && DATA.test(v))), im = u => imgs[u] || okImg(u) ? u : '';
+  const acts = b.acts.filter(a => okUrl(a?.u)).map(a => ({id:id(a.id), t:t(a.t,70), d:t(a.d,110), u:a.u, img:im(a.img), f:t(a.f,20), fav:!!a.fav, n:t(a.n,20000), h:(Array.isArray(a.h) ? a.h : []).filter(h => okUrl(h?.u)).map(h => ({t:t(h.t), u:h.u}))}));
+  return {imgs, acts, folders:b.folders.map(f => ({id:id(f?.id), name:t(f?.name,28), c:COLORS[f?.c] ? f.c : 0, img:im(f?.img)})), shares:b.shares.map(s => ({id:id(s?.id), code:id(s?.code), name:t(s?.name,40), on:!!s?.on, ids:(Array.isArray(s?.ids) ? s.ids : []).filter(x => acts.some(a => a.id === x))}))};
 }
 
 /* ---------- toast & dialog ---------- */
@@ -290,21 +342,23 @@ function shown(){ const q = norm(view.q.trim()); return q ? S.acts.filter(a => n
 function launch(a){ S.last = a.id; Store.save(S); location.href = a.u; }
 
 const artHTML = '<div class="art"><img src="assets/logo.webp" alt=""></div>';
+const dayKey = () => new Date().toDateString();
+const today = () => S.today?.d === dayKey() ? find(S.today.id) : null;
 function desk(){
   document.body.className = sorting ? 'sorting' : '';
-  const last = S.acts.find(a => a.id === S.last) || S.acts[0];
+  const td = today(), last = td || S.acts.find(a => a.id === S.last) || S.acts[0];
   const cnt = f => S.acts.filter(a => a.f === f).length, nf = S.acts.filter(a => a.fav).length;
-  const book = (id, name, n, c) => `<button class="book" data-f="${id}" aria-pressed="${view.f === id && !view.q}" style="--c:${c}"><span class="pg"></span><span class="cv"><b>${esc(name)}</b><small>${nAct(n)}</small></span></button>`;
+  const book = (id, name, n, c, im) => `<button class="book${im ? ' has' : ''}" data-f="${id}" aria-pressed="${view.f === id && !view.q}" style="--c:${c}"><span class="pg"></span><span class="cv">${im ? `<img class="ph" src="${esc(im)}" alt="">` : ''}<b>${esc(name)}</b><small>${nAct(n)}</small></span></button>`;
   const fo = S.folders.find(f => f.id === view.f);
   $('#app').innerHTML = `
   <header class="top"><div class="brand"><img src="assets/icon-180.png" alt=""><span>فعالياتي</span></div>
     <label class="find ${view.q ? 'on' : ''}">${ic('search')}<input id="q" type="search" placeholder="ابحث باسم أو ملاحظة" aria-label="بحث" value="${esc(view.q)}"></label>
-    <button class="ib" data-do="hist" aria-label="سجل التعديلات" title="سجل التعديلات">${ic('clock')}</button>
-    <button class="ib" data-do="lock" aria-label="قفل" title="قفل">${ic('lock')}</button>
-    <button class="btn" data-do="shares">${ic('share')}<span>المشاركات</span></button></header>
-  ${last ? `<section class="hero">${artHTML}<div class="say"><p class="was">${S.last && S.opened ? 'آخر ما فتحته' : 'جاهزة للعرض'}</p><h1>${esc(last.t)}</h1><p class="d">${esc(last.d)}</p>
+    <button class="ib" data-do="theme" aria-label="${isLight() ? 'الوضع الليلي' : 'الوضع العادي'}" title="${isLight() ? 'الوضع الليلي' : 'الوضع العادي'}">${ic(isLight() ? 'moon' : 'sun')}</button>
+    <button class="ib" data-do="menu" aria-label="القائمة" title="القائمة">${ic('menu')}</button>
+    <button class="btn wide" data-do="shares" aria-label="المشاركات">${ic('share')}<span>المشاركات</span></button></header>
+  ${last ? `<section class="hero">${artHTML}<div class="say"><p class="was">${td ? 'حصة اليوم' : S.opened ? 'آخر ما فتحته' : 'جاهزة للعرض'}</p><h1>${esc(last.t)}</h1><p class="d">${esc(last.d)}</p>
     <div class="row"><button class="btn main" data-go="${last.id}">${ic('play')}افتح الفعالية</button><button class="btn" data-info="${last.id}">التفاصيل</button></div></div></section>` : `<section class="hero">${artHTML}<div class="say"><h1>مكتبك جاهز</h1><p class="d">أضف أول فعالية لتبدأ.</p></div></section>`}
-  <nav class="shelf" aria-label="المجلدات">${book('all','كل الفعاليات',S.acts.length,'150,170,255')}${nf ? book('fav','المفضلة',nf,'255,212,112') : ''}${S.folders.map(f => book(f.id,f.name,cnt(f.id),COLORS[f.c] || COLORS[0])).join('')}
+  <nav class="shelf" aria-label="المجلدات">${book('all','كل الفعاليات',S.acts.length,'150,170,255')}${nf ? book('fav','المفضلة',nf,'255,212,112') : ''}${S.folders.map(f => book(f.id,f.name,cnt(f.id),COLORS[f.c] || COLORS[0],src(f.img))).join('')}
     <button class="book new" data-do="folder"><span class="cv">${ic('plus')}مجلد جديد</span></button></nav>
   <section><div class="bar"><h2 id="ttl"></h2>${fo ? `<button class="btn" data-do="efolder">${ic('pen')}المجلد</button>` : ''}
     <button class="btn" data-do="sort" aria-pressed="${sorting}">${ic(sorting ? 'check' : 'sort')}${sorting ? 'انتهيت' : 'ترتيب'}</button>
@@ -329,7 +383,7 @@ $('#app').addEventListener('click', e => {
   if(d.info) return info(d.info);
   if(d.fav) return change(find(d.fav).fav ? 'أزيلت من المفضلة' : 'أضيفت إلى المفضلة', () => { const a = find(d.fav); a.fav = !a.fav; if(view.f === 'fav' && !S.acts.some(x => x.fav)) view.f = 'all'; });
   if(d.f){ view.f = d.f; view.q = ''; return render(); }
-  ({hist, lock:() => { Store.setLock(false); lockScreen(); }, shares, folder:() => folderForm(), efolder:() => folderForm(view.f), sort:() => { sorting = !sorting; view.q = ''; render(); }, add:() => form()})[d.do]?.();
+  ({theme:() => { setTheme(isLight() ? 'dark' : 'light'); render(); }, menu, shares, folder:() => folderForm(), efolder:() => folderForm(view.f), sort:() => { sorting = !sorting; view.q = ''; render(); }, add:() => form()})[d.do]?.();
 });
 /* gentle tilt with the pointer */
 $('#app').addEventListener('pointermove', e => { if(e.pointerType !== 'mouse' || sorting || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const c = e.target.closest('.act'); if(!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 7 + 'deg'); c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 6 + 'deg'); });
@@ -368,25 +422,20 @@ function info(id){
   <div class="in"><button class="btn main" id="o">${ic('play')}افتح الفعالية</button>
    ${a.h.length ? `<section class="sec"><h3>الملفات المساعدة</h3><div>${a.h.map(h => `<a class="ln" href="${esc(okUrl(h.u) ? h.u : '#')}" target="_blank" rel="noopener">${ic('file')}<span>${esc(h.t)}</span></a>`).join('')}</div></section>` : ''}
    <section class="sec"><h3><label for="nt">ملاحظاتي</label></h3><textarea id="nt" placeholder="لأي صف عرضتها؟ ماذا أغيّر المرة القادمة؟">${esc(a.n)}</textarea></section>
-   <div><button class="ln" id="cl">${ic('chat')}<span>عدّلها مع Claude<small>ينسخ رسالة جاهزة عن الفعالية ويفتح محادثتك الثابتة</small></span></button>
+   <div><button class="ln" id="td">${ic('pin')}<span>${today()?.id === id ? 'أزلها من حصة اليوم' : 'ثبّتها لحصة اليوم'}<small>${today()?.id === id ? 'مثبّتة الآن في أعلى المكتب' : 'تظهر في أعلى المكتب حتى نهاية اليوم'}</small></span></button>
+    <button class="ln" id="cl">${ic('chat')}<span>عدّلها مع Claude<small>يفتح محادثة برسالة جاهزة عن هذه الفعالية</small></span></button>
     <button class="ln" id="sh">${ic('share')}<span>شاركها<small>رابط لهذه الفعالية وحدها</small></span></button>
     <button class="ln" id="ed">${ic('pen')}<span>تعديل البيانات<small>الاسم والوصف والصورة والمجلد والملفات المساعدة</small></span></button></div></div>`,
   () => { const v = $('#nt', dlg)?.value; if(v != null && find(id) && v !== find(id).n) change('حُفظت الملاحظة', () => { find(id).n = v; }); });
   $('#o').onclick = () => { closeDlg(); S.opened = true; setTimeout(() => launch(a), 30); };
+  $('#td').onclick = () => { const on = today()?.id === id; closeDlg(); S.today = on ? null : {id, d:dayKey()}; Store.save(S); render(); scrollTo({top:0, behavior:'smooth'}); toast(on ? 'أزيلت من حصة اليوم' : 'ثُبّتت لحصة اليوم'); };
   $('#ed').onclick = () => form(id); $('#sh').onclick = () => shareForm(null, [id]);
   $('#cl').onclick = async () => {
-    const n = $('#nt').value.trim(), ok = await copy(`بدي أعدّل على فعالية «${a.t}».\nالرابط: ${a.u}\n${n ? 'ملاحظاتي: ' + n + '\n' : ''}التعديل المطلوب: `);
-    if(!S.chat) return chatForm(ok); toast(ok ? 'انتسخت الرسالة، الصقها في المحادثة' : 'تعذّر النسخ'); window.open(S.chat, '_blank', 'noopener');
+    const n = $('#nt').value.trim(), m = `بدي أعدّل على فعالية «${a.t}».\nالرابط: ${a.u}\n${a.u.startsWith(GH) ? 'الملف في GitHub: majdsamaraa/' + a.u.slice(GH.length) + '\n' : ''}${n ? 'ملاحظاتي: ' + n + '\n' : ''}اقرأ الفعالية أولًا. التعديل المطلوب: `;
+    const w = window.open('https://claude.ai/new?q=' + encodeURIComponent(m), '_blank'); if(w) w.opener = null; toast(await copy(m) ? 'فُتحت المحادثة، والرسالة منسوخة احتياطًا' : 'فُتحت المحادثة');
   };
 }
-function chatForm(copied){
-  open('mid', `<form class="in"><div class="hd"><h2>محادثتك الثابتة مع Claude</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div>
-  <p>${copied ? 'انتسخت الرسالة. ' : ''}افتح محادثة واحدة للتعديلات، ثم الصق رابطها هنا. بعدها يأخذك الزر إليها دائمًا.</p>
-  <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">${ic('chat')}افتح محادثة جديدة</a>
-  <label class="f">رابط المحادثة<input type="url" id="cu" dir="ltr" placeholder="https://claude.ai/chat/..."></label><p class="err"></p><button class="btn main">حفظ الرابط</button></form>`);
-  $('form', dlg).onsubmit = e => { e.preventDefault(); const v = $('#cu').value.trim(); if(!/^https:\/\/claude\.ai\/(chat|new|code|cowork|task)/.test(v)) return $('.err', dlg).textContent = 'الرابط يجب أن يبدأ بـ claude.ai/chat'; S.chat = v; Store.save(S); closeDlg(); toast('حُفظ رابط المحادثة'); };
-}
-function shrink(file){ return new Promise((ok, no) => { const u = URL.createObjectURL(file), m = new Image(); m.onload = () => { const k = Math.min(1, 1000 / m.width), c = document.createElement('canvas'); c.width = m.width*k; c.height = m.height*k; c.getContext('2d').drawImage(m,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .8)); }; m.onerror = () => { URL.revokeObjectURL(u); no(); }; m.src = u; }); }
+function shrink(file, max=1000){ return new Promise((ok, no) => { const u = URL.createObjectURL(file), m = new Image(); m.onload = () => { const k = Math.min(1, max / m.width), c = document.createElement('canvas'); c.width = m.width*k; c.height = m.height*k; c.getContext('2d').drawImage(m,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .8)); }; m.onerror = () => { URL.revokeObjectURL(u); no(); }; m.src = u; }); }
 function form(id){
   const a = id ? clone(find(id)) : {t:'',d:'',u:'',img:'',f:S.folders.some(f => f.id === view.f) ? view.f : '',h:[],n:'',fav:false};
   open('side', `<form class="in" novalidate><div class="hd"><h2>${id ? 'تعديل البيانات' : 'فعالية جديدة'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div>
@@ -403,15 +452,18 @@ function form(id){
   F.onsubmit = e => { e.preventDefault(); const er = m => { $('.err', dlg).textContent = m; $('.err', dlg).scrollIntoView({block:'center'}); };
     a.t = F.t.value.trim(); a.d = F.d.value.trim(); a.u = F.u.value.trim(); a.f = F.f.value; a.h = a.h.map(h => ({t:h.t.trim(),u:h.u.trim()})).filter(h => h.t || h.u);
     if(!a.t) return er('اكتب اسم الفعالية.'); if(!okUrl(a.u)) return er('رابط الفعالية يجب أن يبدأ بـ https://'); if(a.h.some(h => !h.t || !okUrl(h.u))) return er('كل ملف مساعد يحتاج اسمًا ورابطًا يبدأ بـ https://');
-    onShut = null; closeDlg(); change(id ? 'حُفظ التعديل' : 'أضيفت الفعالية', () => { if(id) S.acts = S.acts.map(x => x.id === id ? a : x); else { a.id = uid(); S.acts.unshift(a); } }); };
+    a.img = keep(a.img); onShut = null; closeDlg(); change(id ? 'حُفظ التعديل' : 'أضيفت الفعالية', () => { if(id) S.acts = S.acts.map(x => x.id === id ? a : x); else { a.id = uid(); S.acts.unshift(a); } }); };
   if(id) $('#del').onclick = () => { closeDlg(); change('حُذفت من مكتبك', () => { S.acts = S.acts.filter(x => x.id !== id); S.shares.forEach(s => s.ids = s.ids.filter(x => x !== id)); }); };
 }
 function folderForm(id){
-  const f = id ? {...S.folders.find(x => x.id === id)} : {name:'', c:S.folders.length % COLORS.length};
+  const f = id ? {...S.folders.find(x => x.id === id)} : {name:'', c:S.folders.length % COLORS.length, img:''};
   open('mid', `<form class="in"><div class="hd"><h2>${id ? 'تعديل المجلد' : 'مجلد جديد'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><label class="f">الاسم<input type="text" name="n" value="${esc(f.name)}" maxlength="28"></label>
-  <div class="cols" role="group" aria-label="اللون">${COLORS.map((c, i) => `<button type="button" data-c="${i}" style="--c:${c}" aria-pressed="${i === f.c}" aria-label="لون ${i+1}"></button>`).join('')}</div><p class="err" role="alert"></p><button class="btn main">${id ? 'حفظ' : 'أنشئ المجلد'}</button>${id ? `<button type="button" class="btn bad" id="del">${ic('trash')}احذف المجلد، وتبقى فعالياته</button>` : ''}</form>`);
+  <div class="cols" role="group" aria-label="اللون">${COLORS.map((c, i) => `<button type="button" data-c="${i}" style="--c:${c}" aria-pressed="${i === f.c}" aria-label="لون ${i+1}"></button>`).join('')}</div>
+  <div class="sec"><h3>غلاف المجلد</h3><div id="fp" class="pick" aria-pressed="true" style="aspect-ratio:136/96;width:190px;box-shadow:none"><img alt=""></div><input type="file" id="im" accept="image/*" hidden><div class="chips"><button type="button" class="btn" id="ib">${ic('img')}اختر صورة</button><button type="button" class="btn" id="nx">لون فقط</button></div></div><p class="err" role="alert"></p><button class="btn main">${id ? 'حفظ' : 'أنشئ المجلد'}</button>${id ? `<button type="button" class="btn bad" id="del">${ic('trash')}احذف المجلد، وتبقى فعالياته</button>` : ''}</form>`);
   $('.cols', dlg).onclick = e => { const b = e.target.closest('button'); if(b){ f.c = +b.dataset.c; $$('.cols button', dlg).forEach(x => x.setAttribute('aria-pressed', x === b)); } };
-  $('form', dlg).onsubmit = e => { e.preventDefault(); f.name = e.target.n.value.trim(); if(!f.name) return $('.err', dlg).textContent = 'اكتب اسم المجلد.'; closeDlg(); change(id ? 'حُفظ المجلد' : 'أُنشئ المجلد', () => { if(id) S.folders = S.folders.map(x => x.id === id ? f : x); else S.folders.push({...f, id:uid()}); }); };
+  const fp = () => { const u = src(f.img); $('#fp').hidden = $('#nx').hidden = !u; if(u) $('#fp img').src = u; }; fp();
+  $('#ib').onclick = () => $('#im').click(); $('#nx').onclick = () => { f.img = ''; fp(); }; $('#im').onchange = async e => { if(!e.target.files[0]) return; try { f.img = await shrink(e.target.files[0], 480); fp(); } catch { $('.err', dlg).textContent = 'هذا الملف ليس صورة مدعومة. جرّب JPG أو PNG.'; } };
+  $('form', dlg).onsubmit = e => { e.preventDefault(); f.name = e.target.n.value.trim(); if(!f.name) return $('.err', dlg).textContent = 'اكتب اسم المجلد.'; f.img = keep(f.img); closeDlg(); change(id ? 'حُفظ المجلد' : 'أُنشئ المجلد', () => { if(id) S.folders = S.folders.map(x => x.id === id ? f : x); else S.folders.push({...f, id:uid()}); }); };
   if(id) $('#del').onclick = () => { closeDlg(); change('حُذف المجلد', () => { S.folders = S.folders.filter(x => x.id !== id); S.acts.forEach(a => { if(a.f === id) a.f = ''; }); view.f = 'all'; }); };
 }
 
@@ -445,10 +497,10 @@ function hist(){
 
 /* ---------- lock ---------- */
 function lockScreen(){
-  document.body.className = ''; let pin = ''; const C = ['95,224,255','112,204,255','134,182,255','152,160,255','168,140,255','181,123,255'];
+  document.body.className = ''; paintTheme('dark'); let pin = ''; const C = ['95,224,255','112,204,255','134,182,255','152,160,255','168,140,255','181,123,255'];
   $('#app').innerHTML = `<main id="lock"><div class="la"><img src="assets/logo.webp" alt=""></div><h1>فعالياتي</h1><p id="lm" aria-live="polite">${DEMO ? 'معاينة: اكتب أي 6 أرقام' : 'اكتب رمزك'}</p><div class="nodes">${C.map((c, i) => `<i style="--c:${c}"></i>${i < 5 ? `<u style="--c:${c}"></u>` : ''}`).join('')}</div>
   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<span></span><button data-n="0">0</button><button class="nx" data-n="<" aria-label="حذف رقم">${ic('back')}</button></div></main>`;
-  const put = k => { if(k === '<') pin = pin.slice(0,-1); else if(pin.length < 6) pin += k; $$('.nodes i').forEach((x, i) => x.classList.toggle('on', i < pin.length)); if(pin.length === 6) setTimeout(() => { Store.setLock(true); removeEventListener('keydown', key); render(); scrollTo(0,0); }, 320); };
+  const put = k => { if(k === '<') pin = pin.slice(0,-1); else if(pin.length < 6) pin += k; $$('.nodes i').forEach((x, i) => x.classList.toggle('on', i < pin.length)); if(pin.length === 6) setTimeout(() => { Store.setLock(true); removeEventListener('keydown', key); paintTheme(); render(); scrollTo(0,0); }, 320); };
   const key = e => { if(!$('#lock')) return removeEventListener('keydown', key); if(/^\d$/.test(e.key)) put(e.key); else if(e.key === 'Backspace') put('<'); };
   addEventListener('keydown', key); $('.pad').onclick = e => { const b = e.target.closest('button'); if(b) put(b.dataset.n); };
 }
@@ -469,6 +521,7 @@ function visitor(code){
 
 function render(){ const y = scrollY, sx = $('.shelf')?.scrollLeft; desk(); if(sx) $('.shelf').scrollLeft = sx; scrollTo(0, y); }
 const code = new URLSearchParams(location.search).get('s');
+paintTheme();
 code ? visitor(code) : Store.unlocked() ? render() : lockScreen();
 addEventListener('pageshow', e => { if(e.persisted && !code && Store.unlocked()) render(); });
 </script>

@@ -20,6 +20,7 @@ window.FIREBASE_CONFIG = {
   appId: "1:295825008555:web:4fa4be2dc92e4be8ebd4ee"
 };
 </script>
+<script src="https://majdsamaraa.github.io/faaliyati/teacher.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -226,6 +227,9 @@ button .ei,.tchip .ei,.hchip .ei{margin-inline:.1em}
 #reciteX{width:30px;height:30px;border-radius:9px;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.5);color:#e2e8f0;font-weight:900;cursor:pointer;flex-shrink:0}
 body:not(.teacher) .t-only{display:none!important}
 #tpanel{position:fixed;inset:0;z-index:89;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(2,6,23,.75)}
+#tpanel{align-items:stretch;justify-content:flex-end;padding:0;background:rgba(2,6,23,.45)}
+#tpIn{max-width:600px!important;max-height:none!important;height:100dvh;border-radius:0 26px 26px 0!important;padding-bottom:84px!important;animation:tpIn .35s cubic-bezier(.2,.8,.2,1)}@keyframes tpIn{from{transform:translateX(-60px);opacity:0}}
+@media(max-width:640px){#tpanel{align-items:flex-end;justify-content:center}#tpIn{height:auto;max-height:90dvh!important;border-radius:26px 26px 0 0!important}@keyframes tpIn{from{transform:translateY(70px);opacity:0}}}
 #tpanel.hidden{display:none}
 .tchip{padding:6px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.5);background:rgba(30,41,59,.8);font-weight:900;font-size:13px;cursor:pointer}
 .tchip.on{background:rgba(242,195,91,.25);border-color:#f2c35b;color:#fff3c4}
@@ -712,7 +716,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2026-12-17 · 08:00</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2027-01-01 · 16:00</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -723,7 +727,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
 <div id="tpanel" class="hidden">
   <div id="tpIn" class="glass rounded-3xl max-w-3xl w-full p-4 sm:p-6 rise max-h-[92vh] overflow-y-auto">
     <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700">
-      <h3 class="text-lg sm:text-2xl font-black text-sky-200">🔧 وضع المعلم للمعاينة</h3>
+      <h3 class="text-lg sm:text-2xl font-black text-sky-200">🔧 أدوات المعلم</h3>
       <button id="tpX" type="button" class="w-11 h-11 rounded-xl bg-slate-800 hover:bg-slate-700 font-bold cursor-pointer">✕</button>
     </div>
     <div class="flex flex-wrap gap-2 mb-3">
@@ -763,8 +767,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const isAyah = s => (String(s).match(/[ً-ْ]/g) || []).length >= 6;
 
-/* ================= TEACHER PREVIEW (open with ?teacher) ================= */
-const TEACH = { on: /[?&]teacher\b/.test(location.search), skipCine:false, free:true, reveal:true, mode:'learn', tab:'stations', st:-1 };
+/* ================= TEACHER TOOLS (shared file: faaliyati/teacher.js) ================= */
+const KIT = window.Teacher || null;
+const TEACH = { on:false, own:false, skipCine:false, free:true, reveal:true, mode:'learn', tab:'stations', st:-1 };
 
 /* ================= DATA ================= */
 /* ---- station icons: thin gold line drawings, one style everywhere (HUD, book, teacher tools, report, films) ---- */
@@ -1095,17 +1100,27 @@ const QDRAFT_KEY = 'seerah_qbank_v1';
 const qbClean = arr => arr.map(q => { const o = Object.assign({}, q); delete o.id; return o; });
 const QBASE = JSON.stringify([qbClean(Q), qbClean(BONUS), qbClean(EXTRA)]);
 let QDIRTY = false;
-(() => {
-  // teacher preview, or a local test room on this same device (split view): both see the draft
-  if(!/[?&](teacher|local)\b/.test(location.search)) return;
-  try {
-    const d = JSON.parse(localStorage.getItem(QDRAFT_KEY) || 'null');
-    if(d && d.base === QBASE && d.Q && d.BONUS && d.EXTRA){ Q.splice(0, Q.length, ...d.Q); BONUS.splice(0, BONUS.length, ...d.BONUS); EXTRA.splice(0, EXTRA.length, ...d.EXTRA); QDIRTY = true; }
-    else if(d) localStorage.removeItem(QDRAFT_KEY);   // a draft for an older version of the file
-  } catch(e){}
-})();
+const bankOf = () => JSON.parse(JSON.stringify({ Q: qbClean(Q), BONUS: qbClean(BONUS).map(q => { delete q.st; return q; }), EXTRA: qbClean(EXTRA) }));
+const bankValid = d => { const ok = q => q && typeof q.prompt === 'string' && ['mcq','fix','order','hunt'].includes(q.type) && (q.type === 'order' ? Array.isArray(q.tokens) && q.tokens.length > 1 : Number.isInteger(q.a)) && (!/mcq|fix/.test(q.type) || Array.isArray(q.options) && q.a < q.options.length);
+  return Array.isArray(d.Q) && Array.isArray(d.EXTRA) && Array.isArray(d.BONUS) && d.BONUS.length === 5 && [...d.Q, ...d.BONUS, ...d.EXTRA].every(ok) && [...d.Q, ...d.EXTRA].every(q => q.st >= 0 && q.st < 5) && [0,1,2,3,4].every(st => d.Q.some(q => q.st === st)); };
+const BASE_BANK = bankOf();
+let BANKV = 0;   // version of the questions in use (0 = the ones inside this file)
+function bankUse(d, v){ const c = JSON.parse(JSON.stringify(d || BASE_BANK)); Q.splice(0, Q.length, ...c.Q); BONUS.splice(0, BONUS.length, ...c.BONUS); EXTRA.splice(0, EXTRA.length, ...c.EXTRA); BANKV = v || 0; qbRebuild(); }
+const LOCAL_ROOM = /[?&]local\b/.test(location.search);   // test room on this device: both windows see the draft
 const QB = [];
-function qbRebuild(){ QB.splice(0, QB.length, ...[].concat(Q, BONUS.map((q,si) => Object.assign(q, { st:si })), EXTRA)); QB.forEach((q,i) => q.id = i); }
+// a question keeps its answer and its place on the road when the list around it changes
+const qKey = q => [q.type, q.prompt, q.wrong || '', (q.options || q.tokens || []).join('|')].join('¦');
+let qbGroups = [];
+function qbRebuild(){
+  const old = QB.slice(), oldKey = old.map(qKey), oldSt = old.map(q => q.st), oldG = qbGroups, all = [].concat(Q, BONUS.map((q,si) => Object.assign(q, { st:si })), EXTRA);
+  qbGroups = all.map((q,i) => i < Q.length ? 'Q' : i < Q.length + BONUS.length ? 'B' : 'E');
+  QB.splice(0, QB.length, ...all); QB.forEach((q,i) => q.id = i);
+  if(!old.length) return;
+  const map = {}, used = new Set(), claim = f => old.forEach((q,i) => { if(i in map) return; const j = QB.findIndex((x,k) => !used.has(k) && f(x, k, q, i)); if(j >= 0){ map[i] = j; used.add(j); } });
+  claim((x,k,q) => x === q); claim((x,k,q,i) => qKey(x) === oldKey[i]); claim((x,k,q,i) => k === i && x.st === oldSt[i] && qbGroups[k] === oldG[i]); claim((x,k,q,i) => x.st === oldSt[i] && qbGroups[k] === oldG[i] && old.length === QB.length);
+  const res = {}; Object.keys(RES).forEach(k => { const i = +k.slice(1); if(i in map) res['q' + map[i]] = RES[k]; }); RES = res;
+  if(G.lv){ G.lv.pois = G.lv.pois.filter(p => p.kind !== 'q' || p.qid in map); G.lv.pois.forEach(p => { if(p.kind === 'q') p.qid = map[p.qid]; }); tmapSig = ''; updBag(); }
+}
 qbRebuild();
 
 const TIMELINE = [
@@ -3326,7 +3341,7 @@ function drawWorld(t, dt){
 /* ================= SOLO (learning journey) ================= */
 $('goSolo').addEventListener('click', () => { role = 'solo'; show('soloSetup'); setTimeout(() => $('soloName').focus(), 50); });
 $('soloStart').addEventListener('click', () => {
-  audio(); role = 'solo'; setMode('learn');
+  audio(); role = 'solo'; setMode('learn'); bankFresh();
   myName = $('soloName').value.trim() || 'بطل الصف الثامن';
   resetPlayer();
   show('home'); $('home').classList.add('hidden'); $('exitBtn').classList.remove('hidden');
@@ -3336,6 +3351,7 @@ function goHome(){
   Cine.cb = null; if(Cine.on) cineEnd();
   stopRecite(); ambStop(); closeSheet(); QA = null;
   G.lv = null; G.hold.f = G.hold.b = G.keys.f = G.keys.b = false;
+  setTimeout(bankFresh, 0);
   $('look').classList.add('hidden'); $('exitBtn').classList.add('hidden');
   document.body.classList.remove('host-mode'); role = 'solo'; setMode('learn');
   resetPlayer(); show('home');
@@ -3445,12 +3461,12 @@ const TNOTES_DEFAULT = [
   'ناقش المؤاخاة: كيف نطبّقها في صفنا ومدرستنا؟\nاسأل: ما أول عمل قام به النبي ﷺ في المدينة؟ ولماذا المسجد أولًا؟',
   'ناقش العفو يوم الفتح: لماذا عفا ﷺ عن أهل مكة؟ متى نعفو نحن؟\nختام الرحلة: اطلب من كل طالب فائدة واحدة سيطبّقها هذا الأسبوع.'
 ];
-function tNotes(){ try { const v = JSON.parse(localStorage.getItem('seerah_tnotes') || 'null'); if(Array.isArray(v) && v.length === 5) return v; } catch(e){} return TNOTES_DEFAULT.slice(); }
-function tNotesSave(i, txt){ const n = tNotes(); n[i] = txt; try { localStorage.setItem('seerah_tnotes', JSON.stringify(n)); } catch(e){} }
+function tNotes(){ const ok = v => Array.isArray(v) && v.length === 5; if(KIT && ok(KIT.notes)) return KIT.notes.slice(); try { const v = JSON.parse(localStorage.getItem('seerah_tnotes') || 'null'); if(ok(v)) return v; } catch(e){} return TNOTES_DEFAULT.slice(); }
+function tNotesSave(i, txt){ const n = tNotes(); n[i] = txt; if(KIT) KIT.saveNotes(n); }
 
 
 /* ---- the question editor (teacher) ---- */
-function confirmTwice(id){ const b = $(id); if(b.dataset.sure){ return true; } b.dataset.sure = 1; b.textContent = '⚠️ اضغط مرة ثانية للتأكيد'; setTimeout(() => { if(b.isConnected){ delete b.dataset.sure; b.textContent = '↺ إلغاء كل التعديلات'; } }, 3000); return false; }
+function confirmTwice(id){ const b = $(id); if(b.dataset.sure){ return true; } b.dataset.sure = 1; b.textContent = '⚠️ اضغط مرة ثانية للتأكيد'; setTimeout(() => { if(b.isConnected){ delete b.dataset.sure; b.textContent = '↺ إلغاء المسودة'; } }, 3000); return false; }
 function qeGroup(q){ return q.id < Q.length ? 'Q' : q.id < Q.length + BONUS.length ? 'BONUS' : 'EXTRA'; }
 const qeArr = g => g === 'EXTRA' ? EXTRA : Q;
 const qeIdx = q => qeGroup(q) === 'Q' ? q.id : q.id - Q.length - BONUS.length;
@@ -3464,7 +3480,7 @@ function qeMove(q, dir){
 }
 function qeSaveDraft(){
   QDIRTY = true; qbRebuild();
-  try { localStorage.setItem(QDRAFT_KEY, JSON.stringify({ base: QBASE, Q: qbClean(Q), BONUS: qbClean(BONUS).map(q => { delete q.st; return q; }), EXTRA: qbClean(EXTRA) })); } catch(e){ toast('تعذّر الحفظ على هذا الجهاز'); }
+  KIT.saveDraft(bankOf());
 }
 function qeOpen(q, st){
   const isNew = !q, grp = q ? qeGroup(q) : 'Q';
@@ -3570,7 +3586,7 @@ function qeOpen(q, st){
         const at = k < same.length ? same[k][1] : (same.length ? same[same.length - 1][1] + 1 : arr.length);
         arr.splice(at, 0, o);
       }
-      qeSaveDraft(); closeSheet(); toast('💾 تم الحفظ على هذا الجهاز'); TEACH.tab = 'bank'; TEACH.st = o.st; backToPanel();
+      qeSaveDraft(); closeSheet(); toast('💾 حُفظ في المسودة. لن يراه الطلاب حتى تنشر'); TEACH.tab = 'bank'; TEACH.st = o.st; backToPanel();
     });
     if($('qeDel')) $('qeDel').addEventListener('click', () => {
       const b = $('qeDel'); if(!b.dataset.sure){ b.dataset.sure = 1; b.textContent = '⚠️ اضغط مرة ثانية للحذف'; return; }
@@ -3580,21 +3596,19 @@ function qeOpen(q, st){
   };
   render();
 }
-async function qeDownload(){
-  if(!QDIRTY) return;
-  let src;
-  try { const r = await fetch(location.href.split('#')[0].split('?')[0], { cache:'no-store' }); if(!r.ok) throw 0; src = await r.text(); }
-  catch(e){ toast('التنزيل يعمل من رابط اللعبة على الإنترنت (GitHub)، لا من ملف على الجهاز'); return; }
-  const ser = (name, arr) => `/*QB:${name}:BEGIN*/const ${name} = ${JSON.stringify(arr, null, 1)};/*QB:${name}:END*/`;
-  const parts = { Q: qbClean(Q), BONUS: qbClean(BONUS).map(q => { delete q.st; return q; }), EXTRA: qbClean(EXTRA) };
-  for(const n of ['Q','BONUS','EXTRA']){
-    const re = new RegExp(`/\\*QB:${n}:BEGIN\\*/[\\s\\S]*?/\\*QB:${n}:END\\*/`);
-    if(!re.test(src)){ toast('تعذّر تجهيز الملف'); return; }
-    src = src.replace(re, () => ser(n, parts[n]));
-  }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([src], { type:'text/html' })); a.download = 'sirah.html';
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
-  toast('⬇️ نزلت النسخة الجديدة: ارفع sirah.html على GitHub مكان القديم');
+async function qePublish(){
+  const b = $('qePub'); if(!QDIRTY || b.disabled) return; b.disabled = true; b.textContent = 'جارٍ النشر…';
+  try { const v = await KIT.publish(bankOf()); BANKV = v; QDIRTY = false; toast('✅ نُشرت الأسئلة. الرحلة القادمة بها، والرحلات الجارية لا تتغيّر'); }
+  catch(e){ if(e.code !== 'stop') toast('⚠️ لم يُنشر: ' + (e.code === 'bad' ? 'يجب أن يبقى سؤال واحد على الأقل في كل محطة' : KIT.why(e))); }
+  tRender();
+}
+async function qeVersions(){
+  const box = $('qeVers'); if(box.dataset.open){ delete box.dataset.open; box.innerHTML = ''; return; } box.dataset.open = 1; box.innerHTML = '<p class="text-sm text-slate-300 mt-3">لحظة…</p>';
+  try { const r = await KIT.versions(), when = t => new Intl.DateTimeFormat('ar-u-nu-latn', { day:'numeric', month:'long', hour:'numeric', minute:'2-digit' }).format(t);
+    const row = (v, t) => `<div class="flex items-center justify-between gap-2 py-2 border-t border-slate-700"><span class="font-bold text-sm">${t}</span>${r.live === v ? '<span class="text-xs font-black text-emerald-300">منشورة الآن</span>' : `<button type="button" data-ver="${v}" class="tchip">ارجع إليها</button>`}</div>`;
+    box.innerHTML = `<div class="mt-3">${r.list.map(x => row(x.v, when(x.at))).join('')}${row(0, 'النسخة الأصلية')}</div>`;
+    box.querySelectorAll('[data-ver]').forEach(b => b.addEventListener('click', async () => { b.disabled = true; b.textContent = 'لحظة…'; try { await KIT.use(+b.dataset.ver); if(!QDIRTY) bankLive(); toast('✅ رجعت النسخة، وهي المنشورة الآن'); } catch(e){ if(e.code !== 'stop') toast('⚠️ ' + KIT.why(e)); } tRender(); }));
+  } catch(e){ box.innerHTML = `<p class="text-sm text-amber-200 mt-3">${e.code === 'stop' ? 'تحتاج إلى رمزك لعرض النسخ.' : KIT.why(e)}</p>`; }
 }
 
 /* ---- teacher: class screen + a student's phone side by side (local test room, no internet needed) ---- */
@@ -3633,9 +3647,9 @@ function tRender(){
       <div class="grid gap-2">${STATIONS.map((S,si) => `<div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-slate-900/70 border border-slate-700">
         <span class="text-2xl">${S.icon}</span><div class="flex-1 min-w-[140px]"><div class="font-black">${esc(S.name)}</div><div class="text-xs text-slate-400">${quiz ? QB.filter(q => q.st === si).length + ' أسئلة' : Q.filter(q => q.st === si).length + ' تحديات + قصتان + سؤال مخيّم'}</div></div>
         <button type="button" data-go="${si}" class="tchip on">🚶 ادخل المحطة</button><button type="button" data-camp="${si}" class="tchip">⛺ المخيّم</button>
-        <details class="w-full mt-1"><summary class="text-xs font-black text-amber-200 cursor-pointer">📝 ملاحظاتي لهذه المحطة</summary>
+        ${!TEACH.own ? '' : `<details class="w-full mt-1"><summary class="text-xs font-black text-amber-200 cursor-pointer">📝 ملاحظاتي لهذه المحطة</summary>
           <textarea data-note="${si}" rows="4" class="w-full mt-2 p-2 rounded-lg bg-slate-950/70 border border-slate-600 text-sm text-slate-100 leading-7">${esc(tNotes()[si])}</textarea>
-          <p class="text-[11px] text-slate-500">تُحفظ تلقائيًا على هذا الجهاز فقط.</p></details></div>`).join('')}</div>`;
+          <p class="text-[11px] text-slate-500">تُحفظ تلقائيًا على كل أجهزتك، ولا يراها غيرك.</p></details>`}</div>`).join('')}</div>`;
     body.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => tStart(+b.dataset.go)));
     body.querySelectorAll('[data-note]').forEach(t => t.addEventListener('input', () => tNotesSave(+t.dataset.note, t.value)));
     body.querySelectorAll('[data-camp]').forEach(b => b.addEventListener('click', () => { tStart(+b.dataset.camp); tCamp(); }));
@@ -3644,17 +3658,17 @@ function tRender(){
     const chips = `<div class="flex flex-wrap gap-1.5 mb-3"><button type="button" data-tf="-1" class="tchip ${f < 0 ? 'on' : ''}">الكل</button>${STATIONS.map((S,i) => `<button type="button" data-tf="${i}" class="tchip ${f === i ? 'on' : ''}">${S.icon} ${esc(S.short)}</button>`).join('')}</div>`;
     const where = q => q.id < Q.length ? '🧭 التعلّم + 📝 الاختبار' : q.id < Q.length + 5 ? '⛺ سؤال المخيّم بالتعلّم + 📝 الاختبار' : '📝 الاختبار فقط';
     const qCard = q => `<div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-sky-300">${STATIONS[q.st].icon} ${esc(q.tf ? 'صح أو خطأ' : TYPE_NAME[q.type])} · ${where(q)}</span><span class="flex gap-1.5">${qeGroup(q) !== 'BONUS' ? `<button type="button" data-qm="${q.id}:-1" class="tchip" title="انقل للأعلى">⬆️</button><button type="button" data-qm="${q.id}:1" class="tchip" title="انقل للأسفل">⬇️</button>` : ''}<button type="button" data-qe="${q.id}" class="tchip">✏️ تعديل</button><button type="button" data-try="${q.id}" class="tchip">▶ جرّبه</button></span></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-sky-300">${STATIONS[q.st].icon} ${esc(q.tf ? 'صح أو خطأ' : TYPE_NAME[q.type])} · ${where(q)}</span><span class="flex gap-1.5">${edit && qeGroup(q) !== 'BONUS' ? `<button type="button" data-qm="${q.id}:-1" class="tchip" title="انقل للأعلى">⬆️</button><button type="button" data-qm="${q.id}:1" class="tchip" title="انقل للأسفل">⬇️</button>` : ''}${edit ? `<button type="button" data-qe="${q.id}" class="tchip">✏️ تعديل</button>` : ''}<button type="button" data-try="${q.id}" class="tchip">▶ جرّبه</button></span></div>
       <div class="font-bold mb-1">${esc(q.type === 'fix' ? 'صحّح: ' + q.wrong : cleanPrompt(q.prompt))}</div>
       ${q.options ? `<div class="text-sm mb-1">${q.options.map((o,i) => `<span class="inline-block mx-1 ${i === q.a ? 'text-emerald-300 font-black' : 'text-slate-400'} ${isAyah(o) ? 'ayah' : ''}">${i === q.a ? '✅ ' : '• '}${esc(o)}</span>`).join('')}</div>` : `<div class="text-sm text-emerald-300 font-black mb-1">✅ ${esc(correctText(q))}</div>`}
       <div class="text-xs text-slate-300">💡 ${esc(q.hint)}</div><div class="text-xs text-amber-100 mt-1">🌿 ${esc(q.lesson)}</div></div>`;
     const sCard = (S,si,k) => `<div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-amber-300">${STATIONS[si].icon} قصة اكتشاف · 🧭 التعلّم</span><button type="button" data-story="${si}-${k}" class="tchip">▶ اعرضها</button></div><div class="font-bold">${S.icon} ${esc(S.title)}</div><div class="text-xs text-slate-300 mt-1">${esc(S.text)}</div></div>`;
     const sts = f < 0 ? [0,1,2,3,4] : [f];
-    const tools = `<div class="p-3 mb-3 rounded-xl border ${QDIRTY ? 'border-amber-400/60 bg-amber-950/30' : 'border-slate-700 bg-slate-900/60'}">
-      <div class="flex flex-wrap gap-2 items-center"><button type="button" id="qeNew" class="tchip on">➕ سؤال جديد</button>
-      <button type="button" id="qeDl" class="tchip ${QDIRTY ? 'on' : ''}" ${QDIRTY ? '' : 'disabled style="opacity:.45"'}>⬇️ تنزيل النسخة الجديدة</button>
-      ${QDIRTY ? '<button type="button" id="qeReset" class="tchip">↺ إلغاء كل التعديلات</button>' : ''}</div>
-      <p class="text-xs mt-2 ${QDIRTY ? 'text-amber-200 font-bold' : 'text-slate-400'}">${QDIRTY ? '✏️ عندك تعديلات محفوظة على هذا الجهاز فقط. نزّل النسخة الجديدة وارفعها على GitHub لتصل إلى الطلاب.' : 'عدّل أي سؤال أو أضف سؤالًا جديدًا. التعديلات تُحفظ على هذا الجهاز حتى تنزّل نسخة جديدة من اللعبة.'}</p></div>`;
+    const inRoom = role === 'host' && !LOCAL_ROOM, edit = TEACH.own && !inRoom;
+    const tools = !TEACH.own ? '' : inRoom ? '<div class="p-3 mb-3 rounded-xl border border-amber-400/60 bg-amber-950/30 text-sm font-bold text-amber-100">هناك رحلة صف مفتوحة الآن، فأسئلتها ثابتة حتى تنتهي. التعديل متاح بعد الخروج منها.</div>' : `<div class="p-3 mb-3 rounded-xl border ${QDIRTY ? 'border-amber-400/60 bg-amber-950/30' : 'border-slate-700 bg-slate-900/60'}">
+      <div class="flex flex-wrap gap-2 items-center"><button type="button" id="qeNew" class="tchip ${QDIRTY ? '' : 'on'}">➕ سؤال جديد</button>
+      ${QDIRTY ? '<button type="button" id="qePub" class="tchip on">🚀 انشر للطلاب</button><button type="button" id="qeReset" class="tchip">↺ إلغاء المسودة</button>' : ''}<button type="button" id="qeHist" class="tchip">🕘 النسخ السابقة</button></div>
+      <p class="text-xs mt-2 ${QDIRTY ? 'text-amber-200 font-bold' : 'text-slate-400'}">${QDIRTY ? 'عندك مسودة لم تُنشر. الطلاب يرون الأسئلة المنشورة حتى تضغط «انشر للطلاب».' : 'عدّل أي سؤال أو أضف سؤالًا. التعديل يبقى مسودة حتى تنشره.'}</p><div id="qeVers"></div></div>`;
     body.innerHTML = tools + chips + sts.map(si => `<h4 class="font-black text-amber-200 mt-3 mb-2">${STATIONS[si].icon} ${esc(STATIONS[si].name)}</h4><div class="grid gap-2">` +
       STORIES[si].map((S,k) => sCard(S,si,k)).join('') + QB.filter(q => q.st === si).map(qCard).join('') +
       `<div class="p-3 rounded-xl bg-sky-950/40 border border-sky-500/30"><div class="text-xs font-black text-sky-300 mb-1">⛺ المخيّم: سؤال التأمل</div><div class="font-bold text-sm">${esc(CAMP[si].poll.q)}</div><div class="text-xs text-slate-300">${CAMP[si].poll.o.map(esc).join(' · ')}</div><div class="text-xs text-amber-100 mt-1">💬 للنقاش: ${esc(CAMP[si].talk)}</div></div></div>`).join('');
@@ -3663,9 +3677,9 @@ function tRender(){
     body.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => { closeTP(); const [si,k] = b.dataset.story.split('-').map(Number); showStory(STORIES[si][k], backToPanel); }));
     body.querySelectorAll('[data-qe]').forEach(b => b.addEventListener('click', () => { closeTP(); qeOpen(QB[+b.dataset.qe]); }));
     body.querySelectorAll('[data-qm]').forEach(b => b.addEventListener('click', () => { const [id, dir] = b.dataset.qm.split(':').map(Number); const sc = $('tpIn').scrollTop; if(qeMove(QB[id], dir)){ tRender(); $('tpIn').scrollTop = sc; } }));
-    $('qeNew').addEventListener('click', () => { closeTP(); qeOpen(null, f < 0 ? 0 : f); });
-    $('qeDl').addEventListener('click', qeDownload);
-    if($('qeReset')) $('qeReset').addEventListener('click', () => { if(!confirmTwice('qeReset')) return; try { localStorage.removeItem(QDRAFT_KEY); } catch(e){} location.reload(); });
+    if($('qeNew')) $('qeNew').addEventListener('click', () => { closeTP(); qeOpen(null, f < 0 ? 0 : f); });
+    if($('qePub')) $('qePub').addEventListener('click', qePublish); if($('qeHist')) $('qeHist').addEventListener('click', qeVersions);
+    if($('qeReset')) $('qeReset').addEventListener('click', () => { if(!confirmTwice('qeReset')) return; KIT.dropDraft(); QDIRTY = false; bankLive(); toast('أُلغيت المسودة'); tRender(); });
   } else if(TEACH.tab === 'scenes'){
     const names = { makkah:'البداية + مكة المكرمة', hira:'غار حراء', hijra:'الهجرة (المشهد الطويل)', madinah:'المدينة المنورة', fath:'الفتح', finale:'الختام' };
     body.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${Object.keys(names).map(k => `<button type="button" data-cine="${k}" class="tchip text-right">🎬 ${names[k]}</button>`).join('')}
@@ -3681,8 +3695,7 @@ function tRender(){
     $('tHome').addEventListener('click', () => { closeTP(); goHome(); });
   }
 }
-if(TEACH.on){
-  document.body.classList.add('teacher');
+{
   $('teachBtn').addEventListener('click', openTP);
   $('tpX').addEventListener('click', closeTP);
   $('tpanel').addEventListener('click', e => { if(e.target.id === 'tpanel') closeTP(); });
@@ -3770,24 +3783,22 @@ const Live = (() => {
   async function createRoom(mode){
     if(sound){ try { audio(); } catch(e){} }   // the teacher's own click wakes the class screen's sound
     const note = $('setupNote'); note.classList.remove('hidden'); note.textContent = 'جارٍ تجهيز القافلة…';
+    if(!LOCAL_ROOM){ if(KIT) try { await KIT.refresh(2500); } catch(e){} bankLive(); QDIRTY = false; }
     if(!(await ensureNet())){ note.textContent = 'تعذّر الاتصال بـFirebase. تأكد من الإنترنت. ' + (lastErr ? '[' + lastErr + ']' : ''); return false; }
     let c = null;
     try {
       for(let i=0;i<8;i++){ const k = String(1000 + Math.floor(Math.random()*9000)); if(!(await Net.get(`rooms/${k}/host`))){ c = k; break; } }
       if(!c) throw new Error('no code');
-      await Net.set(`rooms/${c}`, { host:uid, game:'seerah', mode, createdAt:Net.now(), state:{ phase:'lobby' } });
+      await Net.set(`rooms/${c}`, { host:uid, game:'seerah', mode, cv:BANKV, createdAt:Net.now(), state:{ phase:'lobby' } });
     } catch(e){ console.error(e); note.textContent = 'تعذّر إنشاء القافلة. [' + ((e && (e.code || e.message)) || '') + ']'; return false; }
     note.classList.add('hidden');
-    openRoomAsHost(c, { host:uid, game:'seerah', mode, state:{ phase:'lobby' } });
+    openRoomAsHost(c, { host:uid, game:'seerah', mode, cv:BANKV, state:{ phase:'lobby' } });
     showLobby();
     return true;
   }
   function openRoomAsHost(c, r){
     unsubs.forEach(u => u()); unsubs = [];
     code = c; room = r; st = r.state || null; players = {};
-    // a real class must use the questions the students' phones have: the uploaded file, not an unsaved draft
-    if(QDIRTY && !useLocal){ const b = JSON.parse(QBASE); Q.splice(0, Q.length, ...b[0]); BONUS.splice(0, BONUS.length, ...b[1]); EXTRA.splice(0, EXTRA.length, ...b[2]); QDIRTY = false; qbRebuild();
-      toast('⚠️ تعديلاتك على الأسئلة لم تُرفع بعد، فهذه الحصة بالأسئلة الحالية. نزّل النسخة الجديدة وارفعها على GitHub.'); }
     role = 'host'; document.body.classList.add('host-mode'); setMode(roomMode());
     unsubs.push(Net.on(R('players'), v => { players = v || {}; hostRender(); voteRender(); }));
   }
@@ -3811,6 +3822,7 @@ const Live = (() => {
     const r = await Net.get(`rooms/${c}`);
     if(!r || r.game !== 'seerah') return err('لا توجد قافلة بهذا الكود.');
     if(r.host !== uid) return err('هذه القافلة أُنشئت من جهاز أو متصفح آخر. افتحها من الجهاز الذي أنشأها.');
+    if(!(await bankPin(r.cv))) return err('تعذّر تحميل أسئلة هذه القافلة. تأكد من الإنترنت.');
     $('reErr').classList.add('hidden');
     openRoomAsHost(c, r);
     if(!r.state || r.state.phase === 'lobby') return showLobby();
@@ -4230,6 +4242,7 @@ const Live = (() => {
     if(!(await enterRoom(c, r, name))) return fail('تعذّر الدخول. حاول مرة أخرى.');
   }
   async function enterRoom(c, r, name){
+    if(!(await bankPin(r.cv))) return false;
     unsubs.forEach(u => u()); unsubs = [];
     code = c; room = r; myName = name; role = 'player'; setMode(r.mode || 'learn');
     resetPlayer(); G.lv = null; quizStarted = false;
@@ -4342,6 +4355,25 @@ const Live = (() => {
   return { init, save, arrived, finishQuiz, demo, state: () => st };
 })();
 
+/* ---- shared teacher tools: the small 🔧, the PIN, his draft and what is published ---- */
+const bankLive = () => bankUse(KIT && KIT.live ? KIT.live.d : null, KIT && KIT.live ? KIT.live.v : 0);
+const bankIdle = () => !G.lv && role === 'solo' && !TEACH.on;
+function bankFresh(){ if(LOCAL_ROOM || role !== 'solo') return; if(TEACH.on && TEACH.own && KIT.draft){ if(!QDIRTY){ bankUse(KIT.draft, BANKV); QDIRTY = true; } } else if(BANKV !== (KIT && KIT.live ? KIT.live.v : 0)) bankLive(); }
+async function bankPin(v){ if(LOCAL_ROOM || (v || 0) === BANKV) return true; if(!v){ bankUse(null, 0); return true; } try { bankUse(await KIT.version(v), v); return true; } catch(e){ return false; } }
+if(KIT){
+  KIT.init({ id:'sirah', logo:'.logo-head', z:93, valid: bankValid,
+    hidden: () => role === 'player' || !!$('pdfBusy') || (Cine.on && !TEACH.on),
+    changed: () => { if(LOCAL_ROOM) return; if(bankIdle()) bankLive(); },
+    toggle: (on, who) => {
+      TEACH.on = on; TEACH.own = who === 'owner'; document.body.classList.toggle('teacher', on); tmapSig = '';
+      if(role === 'solo' && who === 'owner' && !LOCAL_ROOM){ if(on && KIT.draft) { bankUse(KIT.draft, BANKV); QDIRTY = true; } else if(!on){ QDIRTY = false; bankLive(); } }
+      if(on){ if(QA && QA.q && !QA.answered && TEACH.reveal) revealAnswer(QA.q); if(!G.lv && role === 'solo' && !$('home').classList.contains('hidden')) openTP(); }
+      else { closeTP(); document.querySelectorAll('.reveal-ok').forEach(b => b.classList.remove('reveal-ok')); }
+    } });
+  // a draft he saved before the shared tools existed
+  try { const o = JSON.parse(localStorage.getItem(QDRAFT_KEY) || 'null'); if(o){ if(o.base === QBASE && !KIT.draft && bankValid(o)) KIT.saveDraft({ Q:o.Q, BONUS:o.BONUS, EXTRA:o.EXTRA }); localStorage.removeItem(QDRAFT_KEY); } } catch(e){}
+  const d0 = LOCAL_ROOM && KIT.draft || (KIT.live && KIT.live.d); if(d0) bankUse(d0, KIT.live ? KIT.live.v : 0);
+}
 Live.init();
 if(location.search.includes('debug')) window.__dbg = { G, loadLevel, Live };
 

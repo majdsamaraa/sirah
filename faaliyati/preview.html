@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070b1e">
+<meta name="apple-mobile-web-app-title" content="فعالياتي">
+<title>فعالياتي</title>
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#070b1e; --deep:#0d1334; --ink:#eef2ff; --soft:#b3bee4; --dim:#8693c4;
+  --cy:#5fe0ff; --vi:#b57bff; --line:rgba(160,182,255,.16); --glass:rgba(126,150,255,.09);
+  --head:"Alexandria","Geeza Pro",sans-serif; --body:"IBM Plex Sans Arabic","Geeza Pro","Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1); --gut:clamp(18px,4.4vw,64px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--void);color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:400 16px/1.65 var(--body);overflow-x:hidden;
+  background:radial-gradient(70vw 60vh at 4% 62%,rgba(32,150,196,.17),transparent 70%),radial-gradient(70vw 70vh at 100% 90%,rgba(126,62,214,.2),transparent 70%),var(--void);background-attachment:fixed}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--head);line-height:1.35}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* ---- buttons ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 20px;border-radius:15px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-weight:500;transition:background .2s,transform .2s var(--ease),box-shadow .2s;white-space:nowrap}
+.btn:hover{background:rgba(140,164,255,.17)}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(100deg,#27bfe6,#7f7bff 62%,#a867f2);color:#060a20;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -10px rgba(103,126,255,.75)}
+.btn.main:hover{filter:brightness(1.09)}
+.btn.bad{color:#ffb3b9}
+.ib{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--soft);transition:background .2s,color .2s}
+.ib:hover{background:var(--glass);color:var(--ink)}
+
+/* ---- top ---- */
+.top{display:flex;align-items:center;gap:6px;padding:max(14px,env(safe-area-inset-top)) var(--gut) 8px;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;font:700 20px/1 var(--head);margin-inline-end:auto}
+.brand img{width:44px;height:44px;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.find{display:flex;align-items:center;gap:8px;height:46px;border-radius:15px;padding:0 13px;color:var(--soft);transition:background .2s;cursor:text}
+.find input{width:0;min-width:0;border:0;background:none;outline:0}
+.find:hover{background:var(--glass)}
+.find:focus-within,.find.on{background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.find:focus-within input,.find.on input{width:min(210px,40vw)}
+.find input::placeholder{color:var(--dim)}
+
+/* ---- hero ---- */
+.hero{position:relative;overflow-x:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;min-height:min(56vh,520px);padding:0 var(--gut)}
+.hero .say{position:relative;z-index:2;padding-block:26px 34px}
+.hero .was{color:var(--cy);font-weight:500;margin-bottom:8px}
+.hero h1{font-size:clamp(33px,4.9vw,66px);font-weight:800;line-height:1.22;text-wrap:balance}
+.hero .d{color:var(--soft);font-size:18px;margin:12px 0 26px;max-width:42ch}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+.hero .row .btn{min-height:54px;padding:0 28px;font-size:17px;border-radius:17px}
+.art{position:absolute;inset-inline-end:0;top:calc(50% + 22px);width:min(50vw,680px);aspect-ratio:1;transform:translateY(-50%);pointer-events:none;
+  -webkit-mask:radial-gradient(closest-side,#000 62%,transparent 98%);mask:radial-gradient(closest-side,#000 62%,transparent 98%)}
+.art img{width:100%;height:100%;display:block;mix-blend-mode:screen;animation:float 9s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-9px)}}
+
+/* ---- folders = glass books ---- */
+.shelf{display:flex;gap:26px;overflow-x:auto;padding:22px var(--gut) 26px;scrollbar-width:none;perspective:900px}
+.shelf::-webkit-scrollbar{display:none}
+.book{--c:95,224,255;position:relative;flex:none;width:136px;height:96px;text-align:start;transform-style:preserve-3d;transition:transform .4s var(--ease)}
+.book .pg,.book .cv{position:absolute;inset:0;border-radius:6px 13px 13px 6px}
+.book .pg{inset:5px 4px 4px -7px;border-radius:9px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.42) 0 1px,rgba(var(--c),.2) 1px 3px);opacity:.55}
+.book .cv{display:flex;flex-direction:column;justify-content:flex-end;padding:12px 22px 11px 12px;transform-origin:100% 50%;transition:transform .45s var(--ease),box-shadow .3s;
+  background:linear-gradient(270deg,rgba(255,255,255,.3) 0 2px,rgba(var(--c),.5) 3px 11px,rgba(5,9,30,.55) 12px 14px,transparent 15px),linear-gradient(215deg,rgba(var(--c),.52),rgba(var(--c),.17) 64%),#121a44;
+  box-shadow:inset 0 0 0 1px rgba(var(--c),.45),inset 0 1px 0 rgba(255,255,255,.35),0 12px 22px -10px #000}
+.book b{font:700 15.5px/1.35 var(--head);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book small{color:rgba(238,242,255,.78);font-size:13px;line-height:1.4}
+.book:hover .cv{transform:rotateY(16deg)}
+.book[aria-pressed=true]{transform:translateY(-7px)}
+.book[aria-pressed=true] .cv{box-shadow:inset 0 0 0 1.5px rgba(var(--c),1),inset 0 1px 0 rgba(255,255,255,.5),0 16px 34px -8px rgba(var(--c),.55)}
+.book.hit .cv{transform:rotateY(34deg);box-shadow:0 0 0 2px #fff,0 16px 34px -8px rgba(var(--c),.9)}
+.book.new .cv{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);align-items:center;justify-content:center;gap:5px;color:var(--soft);padding:10px;font-size:14px}
+.book.new .pg{display:none}
+
+/* ---- activities ---- */
+.bar{display:flex;align-items:center;gap:8px;padding:6px var(--gut) 16px}
+.bar h2{font-size:24px;font-weight:700;margin-inline-end:auto}
+.bar .btn{min-height:42px;padding:0 15px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,322px),1fr));gap:26px;padding:0 var(--gut) 90px}
+.act{position:relative;aspect-ratio:16/10;border-radius:24px;isolation:isolate;transition:transform .45s var(--ease),box-shadow .45s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 22px 40px -24px #000}
+.act .pic{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--deep)}
+.act .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease)}
+.act .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,26,.95) 3%,rgba(5,8,26,.62) 30%,transparent 62%)}
+.act .rim{position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(150deg,rgba(190,235,255,.62),rgba(160,182,255,.1) 32%,rgba(160,182,255,.06) 66%,rgba(190,130,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.act .go{position:absolute;inset:0;border-radius:inherit;text-align:start;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 22px 19px}
+.act .go b{font:700 21px/1.4 var(--head)}
+.act .go span{color:#c9d2f2;font-size:15px;line-height:1.55;padding-inline-end:46px}
+.act .tl{position:absolute;top:11px;inset-inline-end:11px;display:flex;gap:6px}
+.act .tl button,.act .more{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(7,11,34,.58);color:#e7ecff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,color .2s}
+.act .tl button:hover,.act .more:hover{background:rgba(7,11,34,.9)}
+.act .fav[aria-pressed=true]{color:#ffd470}.act .fav[aria-pressed=true] svg{fill:currentColor}
+.act .more{position:absolute;bottom:14px;inset-inline-end:12px}
+@media(hover:hover){.act:hover{box-shadow:0 34px 60px -26px rgba(86,110,255,.6)}.act:hover img{transform:scale(1.05)}}
+.sorting .act{touch-action:none;cursor:grab}.sorting .act .go,.sorting .act .tl,.sorting .act .more{pointer-events:none}.sorting .act .tl,.sorting .act .more{opacity:0}
+.sorting .act:not(.drag){animation:wig 2.2s ease-in-out infinite}
+@keyframes wig{0%,100%{rotate:-.35deg}50%{rotate:.35deg}}
+.act.drag{z-index:20;pointer-events:none;transition:none;box-shadow:0 40px 70px -18px #000,0 0 0 2px var(--cy);scale:.72}
+.none{grid-column:1/-1;padding:40px 0;color:var(--soft);font-size:18px}
+
+/* ---- sheets ---- */
+dialog{border:0;padding:0;color:inherit;background:#0f1638;max-width:none;max-height:none;box-shadow:0 40px 120px #000,inset 0 0 0 1px var(--line);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(160,182,255,.3) transparent}
+dialog::backdrop{background:rgba(4,6,20,.66);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+.side{width:min(480px,100vw);height:100dvh;margin:0;margin-inline-start:auto;border-radius:0 30px 30px 0}
+.side[open]{animation:slide .45s var(--ease)}
+@keyframes slide{from{transform:translateX(-60px);opacity:0}}
+.mid{width:min(560px,calc(100vw - 28px));max-height:calc(100dvh - 40px);border-radius:28px;margin:auto}
+.mid[open]{animation:rise .4s var(--ease)}
+@keyframes rise{from{transform:translateY(26px);opacity:0}}
+.in{padding:24px 24px 30px;display:grid;gap:20px;align-content:start}
+.hd{display:flex;align-items:center;gap:8px}.hd h2{font-size:22px;margin-inline-end:auto}
+.cover{position:relative;height:250px}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask:linear-gradient(#000 45%,transparent);mask:linear-gradient(#000 45%,transparent)}
+.cover .ib{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:14px;background:rgba(7,11,34,.62);color:#fff;border-radius:50%}
+.cover div{position:absolute;bottom:0;inset-inline:24px}
+.cover h2{font-size:27px;font-weight:800}.cover p{color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{display:grid;gap:9px}.sec>h3{font-size:16px;font-weight:500;color:var(--soft)}
+label.f{display:grid;gap:6px;color:var(--soft);font-size:15px}
+.in input[type=text],.in input[type=url],.in textarea,.in select{width:100%;min-height:50px;border-radius:15px;border:0;padding:12px 15px;color:var(--ink);background:rgba(5,9,30,.62);box-shadow:inset 0 0 0 1px var(--line);font-size:16px;outline:0;transition:box-shadow .2s}
+.in textarea{resize:vertical;min-height:104px;line-height:1.7}
+.in input:focus,.in textarea:focus,.in select:focus{box-shadow:inset 0 0 0 1.5px var(--cy)}
+.in select option{background:#0f1638}
+.err{color:#ffb3b9;font-size:14px;min-height:0}.err:empty{display:none}
+.ln{display:flex;align-items:center;gap:13px;width:100%;min-height:54px;padding:9px 4px;text-align:start;border-top:1px solid var(--line)}
+.ln:first-of-type{border-top:0}
+button.ln:hover,a.ln:hover{color:var(--cy)}
+a.ln{color:inherit;text-decoration:none}
+.ln>span{margin-inline-end:auto;min-width:0}.ln small{display:block;color:var(--dim);font-size:14px;line-height:1.5}
+.sw{width:54px;height:32px;border-radius:99px;flex:none;position:relative;background:rgba(160,182,255,.2);transition:background .25s}
+.sw::after{content:"";position:absolute;top:4px;inset-inline-start:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .25s var(--ease)}
+.sw[aria-checked=true]{background:linear-gradient(100deg,#27bfe6,#8a77ff)}.sw[aria-checked=true]::after{inset-inline-start:26px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:11px}
+.pick{position:relative;aspect-ratio:16/11;border-radius:16px;overflow:hidden;text-align:start;opacity:.58;transition:opacity .2s,box-shadow .2s}
+.pick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pick::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,26,.94),transparent 75%)}
+.pick b{position:absolute;z-index:1;bottom:9px;inset-inline:11px;font:600 14px/1.4 var(--body)}
+.pick i{position:absolute;z-index:1;top:8px;inset-inline-start:8px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(7,11,34,.6);color:transparent}
+.pick i svg{width:16px;height:16px;stroke-width:3}
+.pick[aria-pressed=true]{opacity:1;box-shadow:0 0 0 2.5px var(--cy)}.pick[aria-pressed=true] i{background:var(--cy);color:#06102a}
+.cols{display:flex;gap:12px}.cols button{width:42px;height:42px;border-radius:50%;background:rgb(var(--c));box-shadow:inset 0 2px 5px rgba(255,255,255,.5)}
+.cols button[aria-pressed=true]{outline:2.5px solid #fff;outline-offset:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips .btn{min-height:40px;padding:0 14px;font-size:14.5px;border-radius:12px}
+
+#toast{position:fixed;z-index:99;top:auto;right:auto;bottom:max(22px,env(safe-area-inset-bottom));left:50%;translate:-50% 0;display:flex;align-items:center;gap:16px;max-width:calc(100vw - 28px);background:#eef2ff;color:#0b1130;border-radius:17px;padding:12px 20px;font-weight:500;box-shadow:0 20px 50px #000a;border:0;margin:0;overflow:visible}
+#toast:not([hidden]){animation:rise .35s var(--ease)}
+#toast button{font-weight:600;color:#4a3bd6}
+
+/* ---- lock ---- */
+#lock{min-height:100dvh;display:grid;place-items:center;align-content:center;gap:2px;text-align:center;padding:16px 20px max(20px,env(safe-area-inset-bottom));position:relative}
+#lock .la{width:min(74vw,44vh,400px);aspect-ratio:1;margin-bottom:-34px;-webkit-mask:radial-gradient(closest-side,#000 64%,transparent 98%);mask:radial-gradient(closest-side,#000 64%,transparent 98%)}
+#lock .la img{width:100%;mix-blend-mode:screen;animation:float 9s ease-in-out infinite}
+#lock h1{font-size:34px;font-weight:800}
+#lock p{color:var(--soft);min-height:27px}
+.nodes{display:flex;align-items:center;justify-content:center;margin:20px 0 22px;direction:ltr}
+.nodes i{width:17px;height:17px;border-radius:50%;box-shadow:inset 0 0 0 2px #6f7fc0;transition:.25s var(--ease)}
+.nodes u{width:22px;height:2px;background:rgba(111,127,192,.5);transition:.25s}
+.nodes i.on{background:#fff;box-shadow:0 0 0 4px rgba(var(--c),.35),0 0 20px rgba(var(--c),.95)}
+.nodes i.on+u{background:rgb(var(--c))}
+.nodes.no{animation:no .4s}@keyframes no{25%{transform:translateX(9px)}50%{transform:translateX(-9px)}75%{transform:translateX(5px)}}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px 18px;direction:ltr;justify-content:center}
+.pad button{height:60px;border-radius:21px;font:500 25px/1 var(--head);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 0 rgba(255,255,255,.14);display:grid;place-items:center;transition:background .15s,transform .15s}
+.pad button:hover{background:rgba(140,164,255,.19)}.pad button:active{transform:scale(.93);background:rgba(95,224,255,.34)}
+.pad .nx{background:none;box-shadow:none}
+
+/* ---- visitor ---- */
+.guest .hero{min-height:min(44vh,400px)}
+footer{padding:0 var(--gut) 34px;color:var(--dim);font-size:14px}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:min(76vw,372px)}
+  .guest .hero{padding-top:min(84vw,410px)}.guest .art{top:-6px}
+  .art{top:-22px;transform:none;width:min(98vw,480px);inset-inline-end:auto;left:50%;translate:-50% 0}
+  .hero .say{padding-block:0 12px}.hero .d{font-size:17px;margin:8px 0 18px}
+  .hero .row .btn{flex:1;padding:0 14px}
+  .brand span{display:none}
+  .shelf{gap:22px;padding-block:20px 22px}.book{width:124px;height:90px}
+  .grid{gap:18px}.bar h2{font-size:21px}
+  .side{width:100vw;height:auto;max-height:93dvh;margin:auto 0 0;border-radius:28px 28px 0 0}
+  @keyframes slide{from{transform:translateY(90px);opacity:0}}
+  .cover{height:210px}
+}
+@media(max-width:760px) and (max-height:700px){.pad button{height:52px}#lock .la{width:34vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="app"></div>
+<dialog id="dlg"></dialog>
+<div id="toast" popover="manual" role="status" hidden></div>
+
+<script>
+'use strict';
+/* نسخة معاينة: الحفظ على هذا الجهاز فقط. تُستبدل طبقة Store بـ Firebase عند الاعتماد. */
+const DEMO = true;
+const I = {
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>', share:'<path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', star:'<path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/>',
+  more:'<circle cx="5.5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="12" r="1.3" fill="currentColor"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>', clock:'<path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 18v-4h4M12 8v4.5l3 1.8"/>',
+  copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="3"/><path d="M15.500 5.500a2 2 0 0 0-2-1.500h-6a3 3 0 0 0-3 3v6a2 2 0 0 0 1.500 2"/>', check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  eye:'<path d="M2.800 12S6 5.800 12 5.800 21.200 12 21.200 12 18 18.200 12 18.200 2.800 12 2.800 12z"/><circle cx="12" cy="12" r="2.800"/>', trash:'<path d="M5 7h14M10 7V4.500h4V7M7 7l.8 12.500h8.400L17 7M10.500 11v5M13.500 11v5"/>',
+  pen:'<path d="m5 19 .9-4L16 5l3 3L9 18z"/><path d="m14 7 3 3"/>', sort:'<path d="M8 5v14m0 0-3-3m3 3 3-3M16 19V5m0 0-3 3m3-3 3 3"/>', file:'<path d="M7 3.500h7l4 4V20.500H7z"/><path d="M14 3.500v4h4M10 12.500h5M10 16h5"/>',
+  img:'<rect x="4" y="5" width="16" height="14" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="m5 17 4.500-4 3 2.500L16 12l4 4"/>', play:'<path d="M8.500 5.500v13l10-6.500z" fill="currentColor"/>', back:'<path d="M9 6H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-6-6zM12 10l4 4M16 10l-4 4"/>',
+  chat:'<path d="M5 18.500 4 21l4-1.500a9 8 0 1 0-3-2.600z"/><path d="M8.500 11.500h7M8.500 14.500h4"/>', link:'<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>'
+};
+const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const clone = o => JSON.parse(JSON.stringify(o));
+const okUrl = u => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
+const okImg = u => /^(https?:\/\/|assets\/[\w.-]+$|data:image\/(jpeg|png|webp);base64,)/.test(u || '');
+const pic = a => okImg(a.img) ? a.img : 'assets/logo.webp';
+const nAct = n => n === 0 ? 'فارغ' : n === 1 ? 'فعالية واحدة' : n === 2 ? 'فعاليتان' : n <= 10 ? n + ' فعاليات' : n + ' فعالية';
+const COLORS = ['95,224,255','181,123,255','255,186,92','94,226,168','255,128,150'];
+const GH = 'https://majdsamaraa.github.io/';
+
+const SEED = { v:1, chat:'', last:'a1', hist:[], shares:[],
+  folders:[ {id:'f1',name:'لغة عربية',c:0}, {id:'f2',name:'سيرة وإيمان',c:2}, {id:'f3',name:'دراستي',c:3} ],
+  acts:[
+    {id:'a1',t:'رحلة في السيرة النبوية',d:'خمس محطات من مكة إلى الفتح',u:GH+'sirah/sirah.html',img:'assets/sirah.webp',f:'f2',fav:true,n:'',h:[]},
+    {id:'a2',t:'عدسة اليقين',d:'رحلة في الإيمان بالله',u:GH+'imangod/iman.html',img:'assets/iman.webp',f:'f2',fav:false,n:'',h:[]},
+    {id:'a3',t:'وشاية ذئب',d:'قراءة وفهم: قبل النص وخلاله وبعده',u:GH+'wishaya/wishaya.html',img:'assets/wishaya.webp',f:'f1',fav:false,n:'',h:[]},
+    {id:'a4',t:'رحلة الفضاء النحوية',d:'الفعل المضارع المرفوع',u:GH+'sirah/space.html',img:'assets/space.webp',f:'f1',fav:false,n:'',h:[]},
+    {id:'a5',t:'ما قبل باب الصف',d:'متطلبات التعليم الفعّال',u:'https://claude.ai/artifact/91RLhwR7238Yjy3JxNhe1a',img:'assets/bab.webp',f:'f3',fav:false,n:'',h:[{t:'مدرّب العرض',u:'https://claude.ai/artifact/MEVG3fyqLrwn5pMywdkvXz'},{t:'نسخة المراجعة',u:'https://claude.ai/artifact/LRqhy2g39V9eyPWGsQYzb6'}]},
+    {id:'a6',t:'أسئلة السيرة على بلوكيت',d:'25 سؤالًا، للتشغيل من الماك',u:'https://play.blooket.com/host?id=6b376a11283d305b5080ec8c',img:'assets/blooket.webp',f:'f2',fav:false,n:'',h:[]}
+  ] };
+
+/* ---------- storage ---------- */
+const KEY = 'faaliyati.preview.v1';
+let mem = null;
+const Store = {
+  load(){ try { mem = JSON.parse(localStorage.getItem(KEY)) || mem; } catch {} return mem || clone(SEED); },
+  save(s){ mem = s; try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; } },
+  unlocked(){ try { return localStorage.getItem(KEY+'.open') === '1'; } catch { return false; } },
+  setLock(open){ try { open ? localStorage.setItem(KEY+'.open','1') : localStorage.removeItem(KEY+'.open'); } catch {} }
+};
+let S = Store.load(), view = {f:'all', q:''}, sorting = false;
+const core = () => clone({folders:S.folders, acts:S.acts, shares:S.shares});
+/* every change keeps the state before it, so it can be undone or restored later */
+function change(label, fn, quiet){
+  const before = core(); fn();
+  S.hist.unshift({id:uid(), at:Date.now(), label, data:before}); S.hist = S.hist.slice(0, 20);
+  const ok = Store.save(S); render();
+  if(!ok) toast('لم يُحفظ: مساحة المتصفح ممتلئة'); else if(!quiet) toast(label, 'تراجع', () => restore(S.hist[0].id));
+}
+function restore(id){
+  const h = S.hist.find(x => x.id === id); if(!h) return;
+  const now = core(); Object.assign(S, clone(h.data));
+  S.hist.unshift({id:uid(), at:Date.now(), label:'قبل الرجوع', data:now}); S.hist = S.hist.slice(0, 20);
+  Store.save(S); closeDlg(); render(); toast('رجعت النسخة السابقة');
+}
+
+/* ---------- toast & dialog ---------- */
+let tt;
+function toast(msg, act, fn){
+  const t = $('#toast'); clearTimeout(tt); try { t.hidePopover(); } catch {}
+  t.innerHTML = `<span>${esc(msg)}</span>${act ? `<button>${esc(act)}</button>` : ''}`; t.hidden = false; try { t.showPopover(); } catch {}
+  const off = () => { t.hidden = true; try { t.hidePopover(); } catch {} };
+  if(act) $('button', t).onclick = () => { off(); fn(); };
+  tt = setTimeout(off, act ? 6000 : 2800);
+}
+const dlg = $('#dlg'); let onShut = null;
+function open(cls, html, shut){ const was = dlg.open; if(was){ onShut && onShut(); onShut = null; dlg.close(); } dlg.className = cls; dlg.innerHTML = html; onShut = shut || null; dlg.showModal(); dlg.scrollTop = 0; $$('[data-x]', dlg).forEach(b => b.onclick = closeDlg); }
+function closeDlg(){ if(dlg.open) dlg.close(); }
+dlg.addEventListener('close', () => { if(!dlg.open && onShut){ const f = onShut; onShut = null; f(); } });
+dlg.addEventListener('click', e => { if(e.target === dlg){ const r = dlg.getBoundingClientRect(); if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDlg(); } });
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const a = document.createElement('textarea'); a.value = text; a.style.cssText = 'position:fixed;opacity:0'; (dlg.open ? dlg : document.body).append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} a.remove(); return ok;
+}
+
+/* ---------- desk ---------- */
+const inFolder = () => S.acts.filter(a => view.f === 'all' || (view.f === 'fav' ? a.fav : a.f === view.f));
+function norm(s){ return String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي'); }
+function shown(){ const q = norm(view.q.trim()); return q ? S.acts.filter(a => norm([a.t,a.d,a.n].join(' ')).includes(q)) : inFolder(); }
+function launch(a){ S.last = a.id; Store.save(S); location.href = a.u; }
+
+const artHTML = '<div class="art"><img src="assets/logo.webp" alt=""></div>';
+function desk(){
+  document.body.className = sorting ? 'sorting' : '';
+  const last = S.acts.find(a => a.id === S.last) || S.acts[0];
+  const cnt = f => S.acts.filter(a => a.f === f).length, nf = S.acts.filter(a => a.fav).length;
+  const book = (id, name, n, c) => `<button class="book" data-f="${id}" aria-pressed="${view.f === id && !view.q}" style="--c:${c}"><span class="pg"></span><span class="cv"><b>${esc(name)}</b><small>${nAct(n)}</small></span></button>`;
+  const fo = S.folders.find(f => f.id === view.f);
+  $('#app').innerHTML = `
+  <header class="top"><div class="brand"><img src="assets/icon-180.png" alt=""><span>فعالياتي</span></div>
+    <label class="find ${view.q ? 'on' : ''}">${ic('search')}<input id="q" type="search" placeholder="ابحث باسم أو ملاحظة" aria-label="بحث" value="${esc(view.q)}"></label>
+    <button class="ib" data-do="hist" aria-label="سجل التعديلات" title="سجل التعديلات">${ic('clock')}</button>
+    <button class="ib" data-do="lock" aria-label="قفل" title="قفل">${ic('lock')}</button>
+    <button class="btn" data-do="shares">${ic('share')}<span>المشاركات</span></button></header>
+  ${last ? `<section class="hero">${artHTML}<div class="say"><p class="was">${S.last && S.opened ? 'آخر ما فتحته' : 'جاهزة للعرض'}</p><h1>${esc(last.t)}</h1><p class="d">${esc(last.d)}</p>
+    <div class="row"><button class="btn main" data-go="${last.id}">${ic('play')}افتح الفعالية</button><button class="btn" data-info="${last.id}">التفاصيل</button></div></div></section>` : `<section class="hero">${artHTML}<div class="say"><h1>مكتبك جاهز</h1><p class="d">أضف أول فعالية لتبدأ.</p></div></section>`}
+  <nav class="shelf" aria-label="المجلدات">${book('all','كل الفعاليات',S.acts.length,'150,170,255')}${nf ? book('fav','المفضلة',nf,'255,212,112') : ''}${S.folders.map(f => book(f.id,f.name,cnt(f.id),COLORS[f.c] || COLORS[0])).join('')}
+    <button class="book new" data-do="folder"><span class="cv">${ic('plus')}مجلد جديد</span></button></nav>
+  <section><div class="bar"><h2 id="ttl"></h2>${fo ? `<button class="btn" data-do="efolder">${ic('pen')}المجلد</button>` : ''}
+    <button class="btn" data-do="sort" aria-pressed="${sorting}">${ic(sorting ? 'check' : 'sort')}${sorting ? 'انتهيت' : 'ترتيب'}</button>
+    <button class="btn" data-do="add">${ic('plus')}فعالية</button></div><div class="grid" id="grid"></div></section>`;
+  grid();
+  $('#q').oninput = e => { view.q = e.target.value; e.target.closest('.find').classList.toggle('on', !!view.q); grid(); };
+}
+function grid(){
+  const fo = S.folders.find(f => f.id === view.f), L = shown();
+  $('#ttl').textContent = sorting ? 'اسحب لترتّب، أو أفلت فوق مجلد' : view.q ? 'نتائج البحث' : fo ? fo.name : view.f === 'fav' ? 'المفضلة' : 'كل الفعاليات';
+  $('#grid').innerHTML = L.map(a => `<article class="act" data-id="${a.id}"><div class="pic"><img src="${esc(pic(a))}" alt="" loading="lazy" draggable="false"></div><div class="rim"></div>
+    <button class="go" data-go="${a.id}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></button>
+    <div class="tl"><button class="fav" data-fav="${a.id}" aria-pressed="${!!a.fav}" aria-label="مفضلة">${ic('star')}</button></div>
+    <button class="more" data-info="${a.id}" aria-label="تفاصيل ${esc(a.t)}">${ic('more')}</button></article>`).join('')
+    || `<p class="none">${view.q ? 'لا توجد فعالية بهذا الاسم. جرّب كلمة أقصر.' : 'المجلد فارغ. أضف فعالية، أو افتح «كل الفعاليات» واضغط «ترتيب» واسحب إليه.'}</p>`;
+}
+const find = id => S.acts.find(a => a.id === id);
+$('#app').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b || b.closest('#lock')) return; const d = b.dataset;
+  if(guest) { if(d.go) location.href = guest.acts.find(a => a.id === d.go).u; return; }
+  if(d.go){ S.opened = true; return launch(find(d.go)); }
+  if(d.info) return info(d.info);
+  if(d.fav) return change(find(d.fav).fav ? 'أزيلت من المفضلة' : 'أضيفت إلى المفضلة', () => { const a = find(d.fav); a.fav = !a.fav; if(view.f === 'fav' && !S.acts.some(x => x.fav)) view.f = 'all'; });
+  if(d.f){ view.f = d.f; view.q = ''; return render(); }
+  ({hist, lock:() => { Store.setLock(false); lockScreen(); }, shares, folder:() => folderForm(), efolder:() => folderForm(view.f), sort:() => { sorting = !sorting; view.q = ''; render(); }, add:() => form()})[d.do]?.();
+});
+/* gentle tilt with the pointer */
+$('#app').addEventListener('pointermove', e => { if(e.pointerType !== 'mouse' || sorting || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const c = e.target.closest('.act'); if(!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 7 + 'deg'); c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 6 + 'deg'); });
+$('#app').addEventListener('pointerout', e => { const c = e.target.closest('.act'); if(c && !c.contains(e.relatedTarget)){ c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); } });
+
+/* drag to reorder, or drop on a folder */
+let dr = null;
+$('#app').addEventListener('pointerdown', e => {
+  const c = sorting && e.target.closest('.act'); if(!c || e.button) return; e.preventDefault();
+  const r = c.getBoundingClientRect(); dr = {c, dx:e.clientX - r.left - r.width/2, dy:e.clientY - r.top - r.height/2, x:e.clientX, y:e.clientY, book:null}; c.classList.add('drag'); place();
+});
+function place(){ const c = dr.c; c.style.transform = 'none'; const r = c.getBoundingClientRect(); c.style.transform = `translate(${dr.x - dr.dx*.72 - r.left - r.width/2}px,${dr.y - dr.dy*.72 - r.top - r.height/2}px)`; }
+addEventListener('pointermove', e => {
+  if(!dr) return; dr.x = e.clientX; dr.y = e.clientY;
+  if(e.clientY < 90) scrollBy(0,-14); else if(e.clientY > innerHeight - 90) scrollBy(0,14);
+  const el = document.elementFromPoint(e.clientX, e.clientY), bk = el?.closest('.book[data-f]'), ok = bk && !['all','fav'].includes(bk.dataset.f) ? bk : null;
+  if(ok !== dr.book){ dr.book?.classList.remove('hit'); ok?.classList.add('hit'); dr.book = ok; }
+  const o = !ok && el?.closest('.act');
+  if(o && o !== dr.c){ const all = $$('.act'); all.indexOf(dr.c) < all.indexOf(o) ? o.after(dr.c) : o.before(dr.c); }
+  place();
+});
+function drop(cancel){
+  if(!dr) return; const {c, book} = dr, id = c.dataset.id, order = $$('.act').map(x => x.dataset.id); dr = null;
+  if(cancel) return render();
+  if(book){ const f = S.folders.find(x => x.id === book.dataset.f); return change('نُقلت إلى ' + f.name, () => { find(id).f = f.id; }); }
+  const cur = S.acts.filter(a => order.includes(a.id)).map(a => a.id);
+  if(cur.join() === order.join()) return render();
+  change('تغيّر الترتيب', () => { let k = 0; const m = Object.fromEntries(S.acts.map(a => [a.id, a])); S.acts = S.acts.map(a => order.includes(a.id) ? m[order[k++]] : a); });
+}
+addEventListener('pointerup', () => drop()); addEventListener('pointercancel', () => drop(true));
+
+/* ---------- details ---------- */
+function info(id){
+  const a = find(id), f = S.folders.find(x => x.id === a.f);
+  open('side', `<div class="cover"><img src="${esc(pic(a))}" alt=""><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button><div><h2>${esc(a.t)}</h2><p>${esc(a.d)}${f ? ' · ' + esc(f.name) : ''}</p></div></div>
+  <div class="in"><button class="btn main" id="o">${ic('play')}افتح الفعالية</button>
+   ${a.h.length ? `<section class="sec"><h3>الملفات المساعدة</h3><div>${a.h.map(h => `<a class="ln" href="${esc(okUrl(h.u) ? h.u : '#')}" target="_blank" rel="noopener">${ic('file')}<span>${esc(h.t)}</span></a>`).join('')}</div></section>` : ''}
+   <section class="sec"><h3><label for="nt">ملاحظاتي</label></h3><textarea id="nt" placeholder="لأي صف عرضتها؟ ماذا أغيّر المرة القادمة؟">${esc(a.n)}</textarea></section>
+   <div><button class="ln" id="cl">${ic('chat')}<span>عدّلها مع Claude<small>ينسخ رسالة جاهزة عن الفعالية ويفتح محادثتك الثابتة</small></span></button>
+    <button class="ln" id="sh">${ic('share')}<span>شاركها<small>رابط لهذه الفعالية وحدها</small></span></button>
+    <button class="ln" id="ed">${ic('pen')}<span>تعديل البيانات<small>الاسم والوصف والصورة والمجلد والملفات المساعدة</small></span></button></div></div>`,
+  () => { const v = $('#nt', dlg)?.value; if(v != null && find(id) && v !== find(id).n) change('حُفظت الملاحظة', () => { find(id).n = v; }); });
+  $('#o').onclick = () => { closeDlg(); S.opened = true; setTimeout(() => launch(a), 30); };
+  $('#ed').onclick = () => form(id); $('#sh').onclick = () => shareForm(null, [id]);
+  $('#cl').onclick = async () => {
+    const n = $('#nt').value.trim(), ok = await copy(`بدي أعدّل على فعالية «${a.t}».\nالرابط: ${a.u}\n${n ? 'ملاحظاتي: ' + n + '\n' : ''}التعديل المطلوب: `);
+    if(!S.chat) return chatForm(ok); toast(ok ? 'انتسخت الرسالة، الصقها في المحادثة' : 'تعذّر النسخ'); window.open(S.chat, '_blank', 'noopener');
+  };
+}
+function chatForm(copied){
+  open('mid', `<form class="in"><div class="hd"><h2>محادثتك الثابتة مع Claude</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div>
+  <p>${copied ? 'انتسخت الرسالة. ' : ''}افتح محادثة واحدة للتعديلات، ثم الصق رابطها هنا. بعدها يأخذك الزر إليها دائمًا.</p>
+  <a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener">${ic('chat')}افتح محادثة جديدة</a>
+  <label class="f">رابط المحادثة<input type="url" id="cu" dir="ltr" placeholder="https://claude.ai/chat/..."></label><p class="err"></p><button class="btn main">حفظ الرابط</button></form>`);
+  $('form', dlg).onsubmit = e => { e.preventDefault(); const v = $('#cu').value.trim(); if(!/^https:\/\/claude\.ai\/(chat|new|code|cowork|task)/.test(v)) return $('.err', dlg).textContent = 'الرابط يجب أن يبدأ بـ claude.ai/chat'; S.chat = v; Store.save(S); closeDlg(); toast('حُفظ رابط المحادثة'); };
+}
+function shrink(file){ return new Promise((ok, no) => { const u = URL.createObjectURL(file), m = new Image(); m.onload = () => { const k = Math.min(1, 1000 / m.width), c = document.createElement('canvas'); c.width = m.width*k; c.height = m.height*k; c.getContext('2d').drawImage(m,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', .8)); }; m.onerror = () => { URL.revokeObjectURL(u); no(); }; m.src = u; }); }
+function form(id){
+  const a = id ? clone(find(id)) : {t:'',d:'',u:'',img:'',f:S.folders.some(f => f.id === view.f) ? view.f : '',h:[],n:'',fav:false};
+  open('side', `<form class="in" novalidate><div class="hd"><h2>${id ? 'تعديل البيانات' : 'فعالية جديدة'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div>
+  <label class="f">الاسم<input type="text" name="t" value="${esc(a.t)}" maxlength="70"></label><label class="f">وصف قصير<input type="text" name="d" value="${esc(a.d)}" maxlength="110"></label>
+  <label class="f">الرابط<input type="url" name="u" dir="ltr" value="${esc(a.u)}" placeholder="https://"></label>
+  <label class="f">المجلد<select name="f"><option value="">بدون مجلد</option>${S.folders.map(f => `<option value="${f.id}" ${f.id === a.f ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}</select></label>
+  <div class="sec"><h3>الصورة</h3><div class="pick" aria-pressed="true" style="aspect-ratio:16/9;box-shadow:none"><img id="pv" src="${esc(pic(a))}" alt=""></div><input type="file" id="im" accept="image/*" hidden><button type="button" class="btn" id="ib">${ic('img')}اختر صورة</button></div>
+  <div class="sec"><h3>الملفات المساعدة</h3><div id="hl" class="sec"></div><button type="button" class="btn" id="ha">${ic('plus')}ملف مساعد</button></div>
+  <p class="err" role="alert"></p><button class="btn main">${id ? 'حفظ' : 'أضف الفعالية'}</button>${id ? `<button type="button" class="btn bad" id="del">${ic('trash')}احذف من مكتبي</button>` : ''}</form>`);
+  const F = $('form', dlg), hl = () => { $('#hl').innerHTML = a.h.map((h, i) => `<div style="display:grid;grid-template-columns:1fr 1.3fr 46px;gap:8px"><input type="text" data-h="${i}" data-k="t" value="${esc(h.t)}" placeholder="الاسم" aria-label="اسم الملف"><input type="url" dir="ltr" data-h="${i}" data-k="u" value="${esc(h.u)}" placeholder="https://" aria-label="رابط الملف"><button type="button" class="ib" data-r="${i}" aria-label="إزالة">${ic('x')}</button></div>`).join(''); };
+  hl(); $('#hl').oninput = e => { const d = e.target.dataset; a.h[d.h][d.k] = e.target.value; }; $('#hl').onclick = e => { const b = e.target.closest('[data-r]'); if(b){ a.h.splice(b.dataset.r,1); hl(); } };
+  $('#ha').onclick = () => { a.h.push({t:'',u:''}); hl(); $('#hl>div:last-child input').focus(); };
+  $('#ib').onclick = () => $('#im').click(); $('#im').onchange = async e => { if(!e.target.files[0]) return; try { a.img = await shrink(e.target.files[0]); $('#pv').src = a.img; } catch { $('.err', dlg).textContent = 'هذا الملف ليس صورة مدعومة. جرّب JPG أو PNG.'; } };
+  F.onsubmit = e => { e.preventDefault(); const er = m => { $('.err', dlg).textContent = m; $('.err', dlg).scrollIntoView({block:'center'}); };
+    a.t = F.t.value.trim(); a.d = F.d.value.trim(); a.u = F.u.value.trim(); a.f = F.f.value; a.h = a.h.map(h => ({t:h.t.trim(),u:h.u.trim()})).filter(h => h.t || h.u);
+    if(!a.t) return er('اكتب اسم الفعالية.'); if(!okUrl(a.u)) return er('رابط الفعالية يجب أن يبدأ بـ https://'); if(a.h.some(h => !h.t || !okUrl(h.u))) return er('كل ملف مساعد يحتاج اسمًا ورابطًا يبدأ بـ https://');
+    onShut = null; closeDlg(); change(id ? 'حُفظ التعديل' : 'أضيفت الفعالية', () => { if(id) S.acts = S.acts.map(x => x.id === id ? a : x); else { a.id = uid(); S.acts.unshift(a); } }); };
+  if(id) $('#del').onclick = () => { closeDlg(); change('حُذفت من مكتبك', () => { S.acts = S.acts.filter(x => x.id !== id); S.shares.forEach(s => s.ids = s.ids.filter(x => x !== id)); }); };
+}
+function folderForm(id){
+  const f = id ? {...S.folders.find(x => x.id === id)} : {name:'', c:S.folders.length % COLORS.length};
+  open('mid', `<form class="in"><div class="hd"><h2>${id ? 'تعديل المجلد' : 'مجلد جديد'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><label class="f">الاسم<input type="text" name="n" value="${esc(f.name)}" maxlength="28"></label>
+  <div class="cols" role="group" aria-label="اللون">${COLORS.map((c, i) => `<button type="button" data-c="${i}" style="--c:${c}" aria-pressed="${i === f.c}" aria-label="لون ${i+1}"></button>`).join('')}</div><p class="err" role="alert"></p><button class="btn main">${id ? 'حفظ' : 'أنشئ المجلد'}</button>${id ? `<button type="button" class="btn bad" id="del">${ic('trash')}احذف المجلد، وتبقى فعالياته</button>` : ''}</form>`);
+  $('.cols', dlg).onclick = e => { const b = e.target.closest('button'); if(b){ f.c = +b.dataset.c; $$('.cols button', dlg).forEach(x => x.setAttribute('aria-pressed', x === b)); } };
+  $('form', dlg).onsubmit = e => { e.preventDefault(); f.name = e.target.n.value.trim(); if(!f.name) return $('.err', dlg).textContent = 'اكتب اسم المجلد.'; closeDlg(); change(id ? 'حُفظ المجلد' : 'أُنشئ المجلد', () => { if(id) S.folders = S.folders.map(x => x.id === id ? f : x); else S.folders.push({...f, id:uid()}); }); };
+  if(id) $('#del').onclick = () => { closeDlg(); change('حُذف المجلد', () => { S.folders = S.folders.filter(x => x.id !== id); S.acts.forEach(a => { if(a.f === id) a.f = ''; }); view.f = 'all'; }); };
+}
+
+/* ---------- shares ---------- */
+const shareUrl = s => location.href.split(/[?#]/)[0] + '?s=' + s.code;
+function shares(){
+  open('side', `<div class="in"><div class="hd"><h2>المشاركات</h2><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><p style="color:var(--soft)">كل رابط يفتح الفعاليات التي اخترتها فقط، بدون أدوات ولا ملاحظات.</p><button class="btn main" id="ns">${ic('plus')}مشاركة جديدة</button>
+  ${S.shares.map(s => `<section class="sec" data-s="${s.id}" style="border-top:1px solid var(--line);padding-top:16px"><div class="hd"><span style="margin-inline-end:auto"><b style="font:700 18px var(--head)">${esc(s.name)}</b><br><small style="color:var(--soft);font-size:14px">${s.on ? 'شغّال' : 'موقوف'} · ${nAct(s.ids.length)}</small></span><button class="sw" role="switch" aria-checked="${s.on}" aria-label="تشغيل رابط ${esc(s.name)}"></button></div>
+   <div class="chips"><button class="btn" data-k="copy">${ic('copy')}انسخ الرابط</button><button class="btn" data-k="see">${ic('eye')}كما يرونها</button><button class="btn" data-k="edit">${ic('pen')}تعديل</button></div></section>`).join('') || '<p>لا توجد روابط بعد. أنشئ رابطًا للزملاء أو للجمعية.</p>'}</div>`);
+  $('#ns').onclick = () => shareForm();
+  $$('[data-s]', dlg).forEach(el => { const s = S.shares.find(x => x.id === el.dataset.s);
+    $('.sw', el).onclick = () => { change(s.on ? 'أُوقف الرابط' : 'عاد الرابط للعمل', () => { S.shares.find(x => x.id === s.id).on = !s.on; }); shares(); };
+    $('[data-k=copy]', el).onclick = async () => toast(await copy(shareUrl(s)) ? 'انتسخ الرابط' : 'تعذّر النسخ'); $('[data-k=see]', el).onclick = () => window.open(shareUrl(s), '_blank'); $('[data-k=edit]', el).onclick = () => shareForm(s.id); });
+}
+function shareForm(id, ids){
+  const s = id ? clone(S.shares.find(x => x.id === id)) : {name: ids ? find(ids[0]).t : '', ids: ids || [], on:true}; const sel = new Set(s.ids);
+  open('side', `<form class="in"><div class="hd"><h2>${id ? 'تعديل المشاركة' : 'مشاركة جديدة'}</h2><button type="button" class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><label class="f">لمن هذا الرابط؟<input type="text" name="n" value="${esc(s.name)}" placeholder="زملاء العربي" maxlength="40"></label>
+  <div class="sec"><h3>ماذا يرون؟</h3><div class="chips"><button type="button" class="btn" data-all="*">الكل</button>${S.folders.map(f => `<button type="button" class="btn" data-all="${f.id}">${esc(f.name)}</button>`).join('')}</div><div class="picks">${S.acts.map(a => `<button type="button" class="pick" data-p="${a.id}"><img src="${esc(pic(a))}" alt=""><i>${ic('check')}</i><b>${esc(a.t)}</b></button>`).join('')}</div></div>
+  <p class="err" role="alert"></p><button class="btn main">${id ? 'حفظ' : 'أنشئ الرابط وانسخه'}</button>${id ? `<button type="button" class="btn bad" id="del">${ic('trash')}احذف الرابط نهائيًا</button>` : ''}</form>`);
+  const paint = () => $$('.pick', dlg).forEach(p => p.setAttribute('aria-pressed', sel.has(p.dataset.p))); paint();
+  dlg.firstElementChild.onclick = e => { const p = e.target.closest('[data-p]'), g = e.target.closest('[data-all]'); if(p){ sel.has(p.dataset.p) ? sel.delete(p.dataset.p) : sel.add(p.dataset.p); paint(); } if(g){ const L = S.acts.filter(a => g.dataset.all === '*' || a.f === g.dataset.all).map(a => a.id), all = L.every(x => sel.has(x)); L.forEach(x => all ? sel.delete(x) : sel.add(x)); paint(); } };
+  $('form', dlg).onsubmit = async e => { e.preventDefault(); s.name = e.target.n.value.trim(); s.ids = S.acts.map(a => a.id).filter(x => sel.has(x)); if(!s.name) return $('.err', dlg).textContent = 'اكتب اسمًا تعرف به الرابط.'; if(!s.ids.length) return $('.err', dlg).textContent = 'اختر فعالية واحدة على الأقل.';
+    if(!id){ s.id = uid(); s.code = uid() + uid().slice(0,3); } const cp = !id && await copy(shareUrl(s)); closeDlg(); change(id ? 'حُفظت المشاركة' : 'أُنشئ الرابط', () => { if(id) S.shares = S.shares.map(x => x.id === id ? s : x); else S.shares.unshift(s); }, true); shares(); toast(id ? 'حُفظت المشاركة' : cp ? 'أُنشئ الرابط وانتسخ' : 'أُنشئ الرابط'); };
+  if(id) $('#del').onclick = () => { closeDlg(); change('حُذف الرابط', () => { S.shares = S.shares.filter(x => x.id !== id); }); };
+}
+function hist(){
+  const when = t => new Intl.DateTimeFormat('ar-u-nu-latn', {weekday:'long', day:'numeric', month:'long', hour:'numeric', minute:'2-digit'}).format(t);
+  open('side', `<div class="in"><div class="hd"><h2>سجل التعديلات</h2><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><p style="color:var(--soft)">آخر 20 تغييرًا. اضغط لترجع إلى ما قبل التغيير.</p><div>${S.hist.map(h => `<button class="ln" data-h="${h.id}">${ic('clock')}<span>${esc(h.label)}<small>${when(h.at)}</small></span></button>`).join('') || '<p>لم تغيّر شيئًا بعد.</p>'}</div></div>`);
+  $$('[data-h]', dlg).forEach(b => b.onclick = () => restore(b.dataset.h));
+}
+
+/* ---------- lock ---------- */
+function lockScreen(){
+  document.body.className = ''; let pin = ''; const C = ['95,224,255','112,204,255','134,182,255','152,160,255','168,140,255','181,123,255'];
+  $('#app').innerHTML = `<main id="lock"><div class="la"><img src="assets/logo.webp" alt=""></div><h1>فعالياتي</h1><p id="lm" aria-live="polite">${DEMO ? 'معاينة: اكتب أي 6 أرقام' : 'اكتب رمزك'}</p><div class="nodes">${C.map((c, i) => `<i style="--c:${c}"></i>${i < 5 ? `<u style="--c:${c}"></u>` : ''}`).join('')}</div>
+  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<span></span><button data-n="0">0</button><button class="nx" data-n="<" aria-label="حذف رقم">${ic('back')}</button></div></main>`;
+  const put = k => { if(k === '<') pin = pin.slice(0,-1); else if(pin.length < 6) pin += k; $$('.nodes i').forEach((x, i) => x.classList.toggle('on', i < pin.length)); if(pin.length === 6) setTimeout(() => { Store.setLock(true); removeEventListener('keydown', key); render(); scrollTo(0,0); }, 320); };
+  const key = e => { if(!$('#lock')) return removeEventListener('keydown', key); if(/^\d$/.test(e.key)) put(e.key); else if(e.key === 'Backspace') put('<'); };
+  addEventListener('keydown', key); $('.pad').onclick = e => { const b = e.target.closest('button'); if(b) put(b.dataset.n); };
+}
+
+/* ---------- visitor ---------- */
+let guest = null;
+function visitor(code){
+  const s = S.shares.find(x => x.code === code); document.body.className = 'guest';
+  if(!s || !s.on) { guest = {acts:[]}; $('#app').innerHTML = `<section class="hero" style="min-height:100dvh">${artHTML}<div class="say"><h1>هذا الرابط لم يعد متاحًا</h1><p class="d">اطلب رابطًا جديدًا ممن أرسله إليك.</p></div></section>`; return; }
+  guest = {acts:s.ids.map(find).filter(Boolean)};
+  $('#app').innerHTML = `<section class="hero">${artHTML}<div class="say"><h1>فعاليات مجد سمارة</h1><p class="d">اختر فعالية، وتبدأ مباشرة.</p></div></section><div class="grid">${guest.acts.map(a => `<article class="act"><div class="pic"><img src="${esc(pic(a))}" alt=""></div><div class="rim"></div><button class="go" data-go="${a.id}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></button></article>`).join('')}</div>`;
+}
+
+/* ---------- sky ---------- */
+(() => { const c = $('#sky'), x = c.getContext('2d'); let st = [];
+  const paint = () => { const d = Math.min(devicePixelRatio || 1, 2); c.width = innerWidth*d; c.height = innerHeight*d; x.scale(d,d); let s = 11; const r = () => (s = s*16807 % 2147483647) / 2147483647; const n = Math.round(innerWidth*innerHeight/11000); st = Array.from({length:n}, () => [r()*innerWidth, r()*innerHeight, .4 + r()*1.1, .15 + r()*.5]); st.forEach(([a,b,q,o]) => { x.globalAlpha = o; x.fillStyle = '#dfe8ff'; x.beginPath(); x.arc(a,b,q,0,7); x.fill(); }); };
+  paint(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(paint, 150); }); })();
+
+function render(){ const y = scrollY, sx = $('.shelf')?.scrollLeft; desk(); if(sx) $('.shelf').scrollLeft = sx; scrollTo(0, y); }
+const code = new URLSearchParams(location.search).get('s');
+code ? visitor(code) : Store.unlocked() ? render() : lockScreen();
+addEventListener('pageshow', e => { if(e.persisted && !code && Store.unlocked()) render(); });
+</script>
+</body>
+</html>

@@ -239,6 +239,8 @@ body:not(.teacher) .t-only{display:none!important}
 #sheet.hidden,#look.hidden{display:none}
 #sheetIn{width:min(780px,100%);max-height:90vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:18px 16px 26px}
 @media (min-width:640px){#sheet{align-items:center}#sheetIn{border-radius:26px;padding:24px}}
+#sheet.side{align-items:stretch;justify-content:flex-end}#sheet.side #sheetIn{width:min(600px,100%);max-height:none;height:100dvh;border-radius:0 26px 26px 0;padding:22px 20px 90px}
+@media (max-width:640px){#sheet.side{align-items:flex-end}#sheet.side #sheetIn{height:auto;max-height:92dvh;border-radius:26px 26px 0 0}}
 #look{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 30%,rgba(60,45,110,.96),rgba(3,6,20,.98))}
 .eyes{font-size:84px;line-height:1;animation:floaty 2.4s ease-in-out infinite}
 .bar{height:100%;border-radius:999px;transition:width .6s cubic-bezier(.22,1,.36,1)}
@@ -716,7 +718,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2027-01-01 · 16:00</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2027-01-01 · 17:00</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -739,7 +741,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
       <button id="tBook" type="button" class="tchip">📥 ملخص الرحلة كاملًا</button><button id="tAsStudent" type="button" class="tchip">🎒 جرّب كطالب (نافذة جديدة)</button><button id="tSplit" type="button" class="tchip">🖥️📱 شاشة الصف + جوال طالب</button>
     </div>
     <div class="flex flex-wrap gap-1.5 mb-4">
-      <button type="button" data-ttab="stations" class="tchip">🗺️ المحطات</button><button type="button" data-ttab="bank" class="tchip">📚 بنك الأسئلة</button>
+      <button type="button" data-ttab="stations" class="tchip">🗺️ المحطات</button><button type="button" data-ttab="bank" class="tchip">📚 الأسئلة والقصص</button>
       <button type="button" data-ttab="scenes" class="tchip">🎬 المشاهد</button><button type="button" data-ttab="demo" class="tchip">🧪 صف تجريبي</button>
     </div>
     <div id="tbody"></div>
@@ -1100,12 +1102,16 @@ const QDRAFT_KEY = 'seerah_qbank_v1';
 const qbClean = arr => arr.map(q => { const o = Object.assign({}, q); delete o.id; return o; });
 const QBASE = JSON.stringify([qbClean(Q), qbClean(BONUS), qbClean(EXTRA)]);
 let QDIRTY = false;
-const bankOf = () => JSON.parse(JSON.stringify({ Q: qbClean(Q), BONUS: qbClean(BONUS).map(q => { delete q.st; return q; }), EXTRA: qbClean(EXTRA) }));
+// stories, camp talk and crossroads: his words only. Verses, icons and which road is right stay fixed
+const textsOf = () => ({ S: STORIES.map(a => a.map(x => ({ title:x.title, text:x.text }))), C: CAMP.map(c => ({ lesson:c.lesson, talk:c.talk, q:c.poll.q, o:c.poll.o.slice() })), F: FORKS.map(f => ({ q:f.q, hint:f.hint, o:f.o.map(o => ({ t:o.t, r:o.r })) })) });
+function textsUse(t){ t.S.forEach((a,i) => a.forEach((x,k) => Object.assign(STORIES[i][k], { title:x.title, text:x.text }))); t.C.forEach((c,i) => { CAMP[i].lesson = c.lesson; CAMP[i].talk = c.talk; CAMP[i].poll.q = c.q; CAMP[i].poll.o = c.o.slice(); }); t.F.forEach((f,i) => { FORKS[i].q = f.q; FORKS[i].hint = f.hint; f.o.forEach((o,k) => Object.assign(FORKS[i].o[k], { t:o.t, r:o.r })); }); }
+const textsValid = t => { const same = (a,b) => typeof a === 'string' ? typeof b === 'string' && !!b.trim() : Array.isArray(a) ? Array.isArray(b) && a.length === b.length && a.every((x,i) => same(x, b[i])) : !!b && Object.keys(a).every(k => same(a[k], b[k])); return same(textsOf(), t); };
+const bankOf = () => JSON.parse(JSON.stringify({ Q: qbClean(Q), BONUS: qbClean(BONUS).map(q => { delete q.st; return q; }), EXTRA: qbClean(EXTRA), T: textsOf() }));
 const bankValid = d => { const ok = q => q && typeof q.prompt === 'string' && ['mcq','fix','order','hunt'].includes(q.type) && (q.type === 'order' ? Array.isArray(q.tokens) && q.tokens.length > 1 : Number.isInteger(q.a)) && (!/mcq|fix/.test(q.type) || Array.isArray(q.options) && q.a < q.options.length);
-  return Array.isArray(d.Q) && Array.isArray(d.EXTRA) && Array.isArray(d.BONUS) && d.BONUS.length === 5 && [...d.Q, ...d.BONUS, ...d.EXTRA].every(ok) && [...d.Q, ...d.EXTRA].every(q => q.st >= 0 && q.st < 5) && [0,1,2,3,4].every(st => d.Q.some(q => q.st === st)); };
-const BASE_BANK = bankOf();
+  return (!d.T || textsValid(d.T)) && Array.isArray(d.Q) && Array.isArray(d.EXTRA) && Array.isArray(d.BONUS) && d.BONUS.length === 5 && [...d.Q, ...d.BONUS, ...d.EXTRA].every(ok) && [...d.Q, ...d.EXTRA].every(q => q.st >= 0 && q.st < 5) && [0,1,2,3,4].every(st => d.Q.some(q => q.st === st)); };
+let BASE_BANK = null;   // what is written in this file (filled once everything is loaded)
 let BANKV = 0;   // version of the questions in use (0 = the ones inside this file)
-function bankUse(d, v){ const c = JSON.parse(JSON.stringify(d || BASE_BANK)); Q.splice(0, Q.length, ...c.Q); BONUS.splice(0, BONUS.length, ...c.BONUS); EXTRA.splice(0, EXTRA.length, ...c.EXTRA); BANKV = v || 0; qbRebuild(); }
+function bankUse(d, v){ const c = JSON.parse(JSON.stringify(d || BASE_BANK)); Q.splice(0, Q.length, ...c.Q); BONUS.splice(0, BONUS.length, ...c.BONUS); EXTRA.splice(0, EXTRA.length, ...c.EXTRA); textsUse(c.T || BASE_BANK.T); BANKV = v || 0; qbRebuild(); }
 const LOCAL_ROOM = /[?&]local\b/.test(location.search);   // test room on this device: both windows see the draft
 const QB = [];
 // a question keeps its answer and its place on the road when the list around it changes
@@ -2461,7 +2467,7 @@ function record(qid, res){ RES['q' + qid] = res; if(role === 'player') Live.save
 
 /* ================= QUESTION SHEET ================= */
 let QA = null;
-function openSheet(html){ $('sheetIn').innerHTML = html; $('sheet').classList.remove('hidden'); $('sheetIn').scrollTop = 0; G.open = true; G.hold.f = G.hold.b = false; }
+function openSheet(html, side){ $('sheet').classList.toggle('side', !!side); $('sheetIn').innerHTML = html; $('sheet').classList.remove('hidden'); $('sheetIn').scrollTop = 0; G.open = true; G.hold.f = G.hold.b = false; }
 function closeSheet(){ $('sheet').classList.add('hidden'); G.open = false; }
 function status(icon, txt){ const s = $('status'); if(!s) return; $('statusIcon').textContent = icon; $('statusTxt').textContent = txt; s.classList.remove('hidden'); s.classList.add('flex'); }
 function hideStatus(){ const s = $('status'); if(!s) return; s.classList.add('hidden'); s.classList.remove('flex'); }
@@ -3522,7 +3528,7 @@ function qeOpen(q, st){
         <div class="flex gap-2">${!isNew && grp !== 'BONUS' ? `<button type="button" id="qeDel" class="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-400/50 text-rose-200 font-black cursor-pointer">🗑️ حذف السؤال</button>` : ''}</div>
         <div class="flex gap-2"><button type="button" id="qeTry" class="px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-500 text-slate-100 font-black cursor-pointer">👁️ جرّب السؤال</button>
         <button type="button" id="qeSave" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-amber-300 to-amber-500 text-slate-950 font-black cursor-pointer">💾 حفظ</button></div>
-      </div>`);
+      </div>`, true);
     // keep what was typed when the form is redrawn
     const grab = () => {
       const v = id => $(id) ? $(id).value : undefined;
@@ -3596,9 +3602,31 @@ function qeOpen(q, st){
   };
   render();
 }
+// one small editor for every text that is not a question
+function txOpen(head, fields, verse){
+  const inp = 'w-full mt-1 px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-600 text-slate-100 font-bold leading-7 focus:border-amber-400 outline-none';
+  openSheet(`<div class="flex items-center justify-between mb-2"><h2 class="text-lg sm:text-xl font-black text-amber-200">✏️ ${esc(head)}</h2><button type="button" id="txX" class="tchip">✕ إغلاق</button></div>
+    ${fields.map((f,i) => `<label class="block text-sm font-black text-amber-200 mt-3">${esc(f.l)}${f.long ? `<textarea data-tx="${i}" rows="${f.long}" class="${inp}">${esc(f.get())}</textarea>` : `<input data-tx="${i}" class="${inp}" value="${esc(f.get())}">`}</label>`).join('')}
+    ${verse ? `<div class="mt-4 p-3 rounded-xl bg-amber-400/10 border border-amber-400/30"><div class="text-xs font-black text-amber-300 mb-1">🔒 الآية ثابتة ولا تُعدّل</div><p class="ayah text-lg text-amber-100">${esc(verse)}</p></div>` : ''}
+    <p id="txErr" class="hidden mt-3 text-sm font-black text-rose-300"></p>
+    <div class="flex justify-end mt-4"><button type="button" id="txSave" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-amber-300 to-amber-500 text-slate-950 font-black cursor-pointer">💾 حفظ</button></div>`, true);
+  $('txX').addEventListener('click', () => { closeSheet(); backToPanel(); });
+  $('txSave').addEventListener('click', () => {
+    const v = fields.map((f,i) => document.querySelector(`[data-tx="${i}"]`).value.trim()), k = v.findIndex(x => !x);
+    if(k >= 0){ $('txErr').textContent = `⚠️ لا تترك «${fields[k].l}» فارغًا.`; $('txErr').classList.remove('hidden'); document.querySelector(`[data-tx="${k}"]`).focus(); return; }
+    fields.forEach((f,i) => f.set(v[i])); qeSaveDraft(); closeSheet(); toast('💾 حُفظ في المسودة. لن يراه الطلاب حتى تنشر'); backToPanel();
+  });
+}
+const txF = (o, k, l, long) => ({ l, long, get: () => o[k], set: v => { o[k] = v; } });
+function txEdit(id){
+  const [t, i, k] = id.split('-');
+  if(t === 's'){ const S = STORIES[i][k]; txOpen('تعديل قصة', [txF(S,'title','عنوان القصة'), txF(S,'text','نص القصة',7)], S.ayah); }
+  else if(t === 'c'){ const C = CAMP[i]; txOpen('استراحة المخيّم: ' + STATIONS[i].short, [txF(C,'lesson','درس المحطة',5), txF(C,'talk','سؤال النقاش',2), txF(C.poll,'q','سؤال التصويت',2), ...C.poll.o.map((_,n) => txF(C.poll.o, n, 'خيار التصويت ' + (n+1)))], C.ayah); }
+  else { const F = FORKS[i]; txOpen('مفترق الطرق ' + (+i+1), [txF(F,'q','السؤال',2), txF(F,'hint','التلميح'), ...F.o.flatMap(o => [txF(o,'t', o.ok ? 'الطريق الصحيح' : 'الطريق الخطأ'), txF(o,'r', o.ok ? 'الشرح عند اختيار الصحيح' : 'الشرح عند اختيار الخطأ',3)])]); }
+}
 async function qePublish(){
   const b = $('qePub'); if(!QDIRTY || b.disabled) return; b.disabled = true; b.textContent = 'جارٍ النشر…';
-  try { const v = await KIT.publish(bankOf()); BANKV = v; QDIRTY = false; toast('✅ نُشرت الأسئلة. الرحلة القادمة بها، والرحلات الجارية لا تتغيّر'); }
+  try { const v = await KIT.publish(bankOf()); BANKV = v; QDIRTY = false; toast('✅ نُشر. الرحلة القادمة به، والرحلات الجارية لا تتغيّر'); }
   catch(e){ if(e.code !== 'stop') toast('⚠️ لم يُنشر: ' + (e.code === 'bad' ? 'يجب أن يبقى سؤال واحد على الأقل في كل محطة' : KIT.why(e))); }
   tRender();
 }
@@ -3662,19 +3690,20 @@ function tRender(){
       <div class="font-bold mb-1">${esc(q.type === 'fix' ? 'صحّح: ' + q.wrong : cleanPrompt(q.prompt))}</div>
       ${q.options ? `<div class="text-sm mb-1">${q.options.map((o,i) => `<span class="inline-block mx-1 ${i === q.a ? 'text-emerald-300 font-black' : 'text-slate-400'} ${isAyah(o) ? 'ayah' : ''}">${i === q.a ? '✅ ' : '• '}${esc(o)}</span>`).join('')}</div>` : `<div class="text-sm text-emerald-300 font-black mb-1">✅ ${esc(correctText(q))}</div>`}
       <div class="text-xs text-slate-300">💡 ${esc(q.hint)}</div><div class="text-xs text-amber-100 mt-1">🌿 ${esc(q.lesson)}</div></div>`;
-    const sCard = (S,si,k) => `<div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-amber-300">${STATIONS[si].icon} قصة اكتشاف · 🧭 التعلّم</span><button type="button" data-story="${si}-${k}" class="tchip">▶ اعرضها</button></div><div class="font-bold">${S.icon} ${esc(S.title)}</div><div class="text-xs text-slate-300 mt-1">${esc(S.text)}</div></div>`;
+    const sCard = (S,si,k) => `<div class="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-amber-300">${STATIONS[si].icon} قصة اكتشاف · 🧭 التعلّم</span><span class="flex-1"></span><button type="button" data-story="${si}-${k}" class="tchip">▶ اعرضها</button>${edit ? `<button type="button" data-txe="s-${si}-${k}" class="tchip">✏️ تعديل</button>` : ''}</div><div class="font-bold">${S.icon} ${esc(S.title)}</div><div class="text-xs text-slate-300 mt-1">${esc(S.text)}</div></div>`;
     const sts = f < 0 ? [0,1,2,3,4] : [f];
     const inRoom = role === 'host' && !LOCAL_ROOM, edit = TEACH.own && !inRoom;
     const tools = !TEACH.own ? '' : inRoom ? '<div class="p-3 mb-3 rounded-xl border border-amber-400/60 bg-amber-950/30 text-sm font-bold text-amber-100">هناك رحلة صف مفتوحة الآن، فأسئلتها ثابتة حتى تنتهي. التعديل متاح بعد الخروج منها.</div>' : `<div class="p-3 mb-3 rounded-xl border ${QDIRTY ? 'border-amber-400/60 bg-amber-950/30' : 'border-slate-700 bg-slate-900/60'}">
       <div class="flex flex-wrap gap-2 items-center"><button type="button" id="qeNew" class="tchip ${QDIRTY ? '' : 'on'}">➕ سؤال جديد</button>
       ${QDIRTY ? '<button type="button" id="qePub" class="tchip on">🚀 انشر للطلاب</button><button type="button" id="qeReset" class="tchip">↺ إلغاء المسودة</button>' : ''}<button type="button" id="qeHist" class="tchip">🕘 النسخ السابقة</button></div>
-      <p class="text-xs mt-2 ${QDIRTY ? 'text-amber-200 font-bold' : 'text-slate-400'}">${QDIRTY ? 'عندك مسودة لم تُنشر. الطلاب يرون الأسئلة المنشورة حتى تضغط «انشر للطلاب».' : 'عدّل أي سؤال أو أضف سؤالًا. التعديل يبقى مسودة حتى تنشره.'}</p><div id="qeVers"></div></div>`;
+      <p class="text-xs mt-2 ${QDIRTY ? 'text-amber-200 font-bold' : 'text-slate-400'}">${QDIRTY ? 'عندك مسودة لم تُنشر. الطلاب يرون النسخة المنشورة حتى تضغط «انشر للطلاب».' : 'عدّل أي سؤال أو قصة، أو أضف سؤالًا. التعديل يبقى مسودة حتى تنشره.'}</p><div id="qeVers"></div></div>`;
     body.innerHTML = tools + chips + sts.map(si => `<h4 class="font-black text-amber-200 mt-3 mb-2">${STATIONS[si].icon} ${esc(STATIONS[si].name)}</h4><div class="grid gap-2">` +
-      STORIES[si].map((S,k) => sCard(S,si,k)).join('') + QB.filter(q => q.st === si).map(qCard).join('') +
-      `<div class="p-3 rounded-xl bg-sky-950/40 border border-sky-500/30"><div class="text-xs font-black text-sky-300 mb-1">⛺ المخيّم: سؤال التأمل</div><div class="font-bold text-sm">${esc(CAMP[si].poll.q)}</div><div class="text-xs text-slate-300">${CAMP[si].poll.o.map(esc).join(' · ')}</div><div class="text-xs text-amber-100 mt-1">💬 للنقاش: ${esc(CAMP[si].talk)}</div></div></div>`).join('');
+      STORIES[si].map((S,k) => sCard(S,si,k)).join('') + (si === 2 ? FORKS.map((F,n) => `<div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-emerald-300">🛤️ مفترق الطرق ${n+1}</span>${edit ? `<button type="button" data-txe="f-${n}" class="tchip">✏️ تعديل</button>` : ''}</div><div class="font-bold mb-1">${esc(F.q)}</div><div class="text-sm">${F.o.map(o => `<span class="inline-block mx-1 ${o.ok ? 'text-emerald-300 font-black' : 'text-slate-400'}">${o.ok ? '✅ ' : '• '}${esc(o.t)}</span>`).join('')}</div></div>`).join('') : '') + QB.filter(q => q.st === si).map(qCard).join('') +
+      `<div class="p-3 rounded-xl bg-sky-950/40 border border-sky-500/30"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-sky-300">⛺ استراحة المخيّم</span>${edit ? `<button type="button" data-txe="c-${si}" class="tchip">✏️ تعديل</button>` : ''}</div><div class="text-xs text-slate-200 mb-2 leading-6">${esc(CAMP[si].lesson)}</div><div class="font-bold text-sm">${esc(CAMP[si].poll.q)}</div><div class="text-xs text-slate-300">${CAMP[si].poll.o.map(esc).join(' · ')}</div><div class="text-xs text-amber-100 mt-1">💬 للنقاش: ${esc(CAMP[si].talk)}</div></div></div>`).join('');
     body.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => { TEACH.st = +b.dataset.tf; tRender(); }));
     body.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => { closeTP(); setMode(TEACH.mode); const q = QB[+b.dataset.try]; askQ(q, `🔧 معاينة · ${STATIONS[q.st].short}`, backToPanel); }));
     body.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => { closeTP(); const [si,k] = b.dataset.story.split('-').map(Number); showStory(STORIES[si][k], backToPanel); }));
+    body.querySelectorAll('[data-txe]').forEach(b => b.addEventListener('click', () => { closeTP(); txEdit(b.dataset.txe); }));
     body.querySelectorAll('[data-qe]').forEach(b => b.addEventListener('click', () => { closeTP(); qeOpen(QB[+b.dataset.qe]); }));
     body.querySelectorAll('[data-qm]').forEach(b => b.addEventListener('click', () => { const [id, dir] = b.dataset.qm.split(':').map(Number); const sc = $('tpIn').scrollTop; if(qeMove(QB[id], dir)){ tRender(); $('tpIn').scrollTop = sc; } }));
     if($('qeNew')) $('qeNew').addEventListener('click', () => { closeTP(); qeOpen(null, f < 0 ? 0 : f); });
@@ -4356,13 +4385,14 @@ const Live = (() => {
 })();
 
 /* ---- shared teacher tools: the small 🔧, the PIN, his draft and what is published ---- */
+BASE_BANK = bankOf();
 const bankLive = () => bankUse(KIT && KIT.live ? KIT.live.d : null, KIT && KIT.live ? KIT.live.v : 0);
 const bankIdle = () => !G.lv && role === 'solo' && !TEACH.on;
 function bankFresh(){ if(LOCAL_ROOM || role !== 'solo') return; if(TEACH.on && TEACH.own && KIT.draft){ if(!QDIRTY){ bankUse(KIT.draft, BANKV); QDIRTY = true; } } else if(BANKV !== (KIT && KIT.live ? KIT.live.v : 0)) bankLive(); }
 async function bankPin(v){ if(LOCAL_ROOM || (v || 0) === BANKV) return true; if(!v){ bankUse(null, 0); return true; } try { bankUse(await KIT.version(v), v); return true; } catch(e){ return false; } }
 if(KIT){
   KIT.init({ id:'sirah', logo:'.logo-head', z:93, valid: bankValid,
-    hidden: () => role === 'player' || !!$('pdfBusy') || (Cine.on && !TEACH.on),
+    hidden: () => role === 'player' || !$('tpanel').classList.contains('hidden') || $('sheet').classList.contains('side') && !$('sheet').classList.contains('hidden') || !!$('pdfBusy') || (Cine.on && !TEACH.on),
     changed: () => { if(LOCAL_ROOM) return; if(bankIdle()) bankLive(); },
     toggle: (on, who) => {
       TEACH.on = on; TEACH.own = who === 'owner'; document.body.classList.toggle('teacher', on); tmapSig = '';

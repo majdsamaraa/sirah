@@ -239,6 +239,15 @@ body:not(.teacher) .t-only{display:none!important}
 #sheet.hidden,#look.hidden{display:none}
 #sheetIn{width:min(780px,100%);max-height:90vh;overflow-y:auto;border-radius:26px 26px 0 0;padding:18px 16px 26px}
 @media (min-width:640px){#sheet{align-items:center}#sheetIn{border-radius:26px;padding:24px}}
+#sheet.side .gap-x-3{column-gap:12px}
+#sheetIn.has-tq{padding-bottom:0}
+#tqBar{position:sticky;bottom:0;z-index:5;display:flex;justify-content:center;gap:8px;margin:18px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0b1230f2;border-top:1px solid #334155}
+#tqBar .tchip{flex:1;max-width:180px;min-height:46px;font-size:14px}
+body:not(.teacher) #tqBar{display:none}
+.qgrip{cursor:grab;touch-action:none;display:inline-grid;place-items:center;width:44px;height:38px;border-radius:10px;border:1px solid rgba(148,163,184,.5);background:rgba(30,41,59,.8);color:#cbd5e1;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.qgrip svg{width:18px;height:18px;pointer-events:none}.qgrip:focus-visible{outline:2px solid #f2c35b}
+.qdrag{position:relative;z-index:6;border-color:#f2c35b!important;background:#172144!important;box-shadow:0 18px 44px #000c;cursor:grabbing}
+.qlist.sorting{-webkit-user-select:none;user-select:none}.qlist.sorting .qrow:not(.qdrag){transition:transform .16s ease}
 #sheet.side{align-items:stretch;justify-content:flex-end}#sheet.side #sheetIn{width:min(600px,100%);max-height:none;height:100dvh;border-radius:0 26px 26px 0;padding:22px 20px 90px}
 @media (max-width:640px){#sheet.side{align-items:flex-end}#sheet.side #sheetIn{height:auto;max-height:92dvh;border-radius:26px 26px 0 0}}
 #look{position:fixed;inset:0;z-index:85;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 30%,rgba(60,45,110,.96),rgba(3,6,20,.98))}
@@ -718,7 +727,7 @@ body.host-mode .stat-only,body.learn-mode .stat-only{display:none!important}
     </section>
   </main>
   <p class="text-center text-xs text-amber-100/50 mt-5">صلّى الله وسلّم على نبينا محمد</p>
-  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2027-01-01 · 17:00</p>
+  <p class="text-center text-[10px] text-slate-500 mt-1" dir="ltr">v 2027-01-01 · 18:00</p>
 </div>
 
 <div id="report" dir="rtl"></div>
@@ -2467,7 +2476,15 @@ function record(qid, res){ RES['q' + qid] = res; if(role === 'player') Live.save
 
 /* ================= QUESTION SHEET ================= */
 let QA = null;
-function openSheet(html, side){ $('sheet').classList.toggle('side', !!side); $('sheetIn').innerHTML = html; $('sheet').classList.remove('hidden'); $('sheetIn').scrollTop = 0; G.open = true; G.hold.f = G.hold.b = false; }
+function openSheet(html, side){ $('sheet').classList.toggle('side', !!side); $('sheetIn').classList.remove('has-tq'); $('sheetIn').innerHTML = html; $('sheet').classList.remove('hidden'); $('sheetIn').scrollTop = 0; G.open = true; G.hold.f = G.hold.b = false; }
+// teacher: a bar at the bottom of the open card (within reach of the thumb)
+const canEdit = () => TEACH.own && !(role === 'host' && !LOCAL_ROOM);
+function teachBar(btns){
+  btns = btns.filter(Boolean); if(!TEACH.on || !btns.length) return;
+  const d = document.createElement('div'); d.id = 'tqBar';
+  btns.forEach(([id, t, f]) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'tchip'; b.textContent = t; b.addEventListener('click', f); d.appendChild(b); });
+  $('sheetIn').appendChild(d); $('sheetIn').classList.add('has-tq');
+}
 function closeSheet(){ $('sheet').classList.add('hidden'); G.open = false; }
 function status(icon, txt){ const s = $('status'); if(!s) return; $('statusIcon').textContent = icon; $('statusTxt').textContent = txt; s.classList.remove('hidden'); s.classList.add('flex'); }
 function hideStatus(){ const s = $('status'); if(!s) return; s.classList.add('hidden'); s.classList.remove('flex'); }
@@ -2496,7 +2513,6 @@ function askQ(q, label, onDone, opts = {}){
   openSheet(`
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
       <div class="text-xs sm:text-sm font-extrabold text-amber-200">${esc(label)}</div>
-      ${TEACH.on ? `<div class="flex gap-1.5"><button id="tqSolve" type="button" class="tchip">👁️ الجواب</button><button id="tqSkip" type="button" class="tchip">⏭ تخطَّ</button></div>` : ''}
       ${quiz ? `<button id="pwHint" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-200 text-xs font-extrabold cursor-pointer min-h-[38px]">💡 تلميح (نصف النقاط)</button>` : `<span class="text-xs font-bold text-emerald-300">🌱 فكّر بهدوء، ولديك محاولتان</span>`}
     </div>
     <div id="status" class="hidden mb-3 px-4 py-2.5 rounded-2xl bg-amber-950/75 border border-amber-400/60 text-amber-200 text-sm sm:text-base font-bold items-center gap-2"><span id="statusIcon">💡</span><span id="statusTxt"></span></div>
@@ -2532,6 +2548,8 @@ function askQ(q, label, onDone, opts = {}){
   box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => choose(b)));
   if(TEACH.on && TEACH.reveal) revealAnswer(q);
   if(TEACH.on){
+    const again = nq => { if(!nq || nq.st !== q.st) return onDone === backToPanel ? backToPanel() : undefined; askQ(nq, label, onDone, opts); };
+    teachBar([['tqSolve','👁️ الجواب',() => {}], canEdit() && QB[q.id] === q && ['tqEdit','✏️ تعديل',() => { stopRecite(); qeOpen(q, q.st, again); }], ['tqSkip','⏭ تخطَّ',() => {}]]);
     // teacher preview: solve it on the spot (shows the correction and the lesson) or skip it without solving
     $('tqSolve').addEventListener('click', () => {
       if(!QA || QA.answered) return;
@@ -2539,7 +2557,7 @@ function askQ(q, label, onDone, opts = {}){
       else if(q.type === 'hunt'){ const el = document.querySelector(`#box .chunk[data-c="${q.a}"]`); if(el) pick(el); }
       else { const b = document.querySelector(`#box .opt[data-o="${q.a}"]`); if(b) choose(b); }
     });
-    $('tqSkip').addEventListener('click', () => { const cb = QA && QA.onDone; closeSheet(); QA = null; if(cb === backToPanel || (cb && cb.skipBack)) cb(); });
+    $('tqSkip').addEventListener('click', () => { const cb = QA && QA.onDone; closeSheet(); QA = null; if(cb === backToPanel || (cb && cb.skipBack)) cb(); else if(opts.skip) opts.skip(); });
   }
   if($('pwHint')) $('pwHint').addEventListener('click', () => {
     if(QA.answered || QA.hinted) return; QA.hinted = true; hintsUsed++;
@@ -2765,6 +2783,7 @@ function openFork(p){
       <p class="text-xs sm:text-sm text-amber-200/80 font-bold mt-1">💡 ${esc(F.hint)}</p></div>
     <div id="fkOpts" class="grid gap-2.5 mb-3">${order.map(i => `<button type="button" data-fo="${i}" class="fk-o">${i ? '➡️' : '⬅️'} ${esc(F.o[i].t)}</button>`).join('')}</div>
     <div id="fkRes"></div>`);
+  teachBar([canEdit() && ['tqEdit','✏️ تعديل',() => txEdit('f-' + p.fid, () => openFork(p))], ['tqSkip','⏭ تخطَّ',closeSheet]]);
   const btns = [...document.querySelectorAll('#fkOpts .fk-o')];
   btns.forEach(b => b.addEventListener('click', () => {
     if(b.disabled) return;
@@ -2803,6 +2822,8 @@ function showStory(S, onDone){
   if($('stListen')) $('stListen').addEventListener('click', () => { if(!sound){ toast('الصوت مكتوم 🔇 فعّله من زر الصوت'); return; } recite(S.recite); });
   gateInit(false);
   $('contBtn').addEventListener('click', () => { if($('contBtn').disabled) return; QA = null; closeSheet(); onDone && onDone(); });
+  const at = STORIES.flatMap((a,i) => a.map((x,k) => x === S ? `s-${i}-${k}` : '')).find(Boolean);
+  teachBar([canEdit() && at && ['tqEdit','✏️ تعديل',() => { stopRecite(); txEdit(at, () => showStory(S, onDone)); }], ['tqSkip','⏭ تخطَّ',() => { QA = null; stopRecite(); closeSheet(); if(onDone === backToPanel) onDone(); }]]);
 }
 function arriveCamp(){
   if(G.arrived) return; G.arrived = true;
@@ -2814,7 +2835,7 @@ function arriveCamp(){
   const campQ = then => {
     if(MODE === 'quiz' || campQDone[si]) return then();
     campQDone[si] = true;
-    askQ(QB[Q.length + si], '⛺ سؤال المخيّم: من فوائد هذه المحطة', res => { record(Q.length + si, res); then(); }, { camp:true });
+    askQ(QB[Q.length + si], '⛺ سؤال المخيّم: من فوائد هذه المحطة', res => { record(Q.length + si, res); then(); }, { camp:true, skip: then });
   };
   if(fresh) collectPage(si, go); else { updBag(); go(); }
 }
@@ -2830,6 +2851,7 @@ function openCamp(si){
     <div class="p-4 rounded-2xl bg-slate-950/70 border border-emerald-400/30 mb-4"><div class="text-sm font-black text-emerald-200 mb-2">${esc(C.poll.q)}</div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${C.poll.o.map((o,i) => `<button type="button" data-v="${i}" class="vopt px-3 py-2.5 rounded-xl bg-slate-800 border-2 border-slate-600 text-sm sm:text-base font-bold cursor-pointer text-right">${esc(o)}</button>`).join('')}</div></div>
     <div class="flex justify-end"><button id="campGo" type="button" class="lit-btn px-6 py-3 rounded-2xl bg-gradient-to-l from-amber-300 to-amber-500 text-slate-950 font-black text-base sm:text-lg cursor-pointer">${!last ? 'انطلق إلى المحطة التالية 🐪' : (role === 'solo' ? 'اختم الرحلة وشاهد الشهادة 🌙' : 'اختم الرحلة 🌙')}</button></div>`);
+  if(role === 'solo') teachBar([canEdit() && ['tqEdit','✏️ تعديل',() => txEdit('c-' + si, () => openCamp(si))]]);
   document.querySelectorAll('.vopt').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.vopt').forEach(x => x.className = 'vopt px-3 py-2.5 rounded-xl bg-slate-800 border-2 border-slate-600 text-sm sm:text-base font-bold cursor-pointer text-right');
     b.className = 'vopt px-3 py-2.5 rounded-xl bg-emerald-500/25 border-2 border-emerald-400 text-sm sm:text-base font-bold cursor-pointer text-right'; play('pick');
@@ -3476,19 +3498,47 @@ function confirmTwice(id){ const b = $(id); if(b.dataset.sure){ return true; } b
 function qeGroup(q){ return q.id < Q.length ? 'Q' : q.id < Q.length + BONUS.length ? 'BONUS' : 'EXTRA'; }
 const qeArr = g => g === 'EXTRA' ? EXTRA : Q;
 const qeIdx = q => qeGroup(q) === 'Q' ? q.id : q.id - Q.length - BONUS.length;
-// move a question up/down among the questions of the same station (and the same group)
-function qeMove(q, dir){
-  const g = qeGroup(q); if(g === 'BONUS') return false;
-  const arr = qeArr(g), i = qeIdx(q); let j = i + dir;
-  while(j >= 0 && j < arr.length && arr[j].st !== q.st) j += dir;
-  if(j < 0 || j >= arr.length){ toast(dir < 0 ? 'هذا أول سؤال في مجموعته' : 'هذا آخر سؤال في مجموعته'); return false; }
-  [arr[i], arr[j]] = [arr[j], arr[i]]; qeSaveDraft(); return true;
+// put a question in another place among the questions of its station (same group)
+function qePlace(id, to){
+  const q = QB[id], arr = qeArr(qeGroup(q)), slots = arr.map((x,i) => i).filter(i => arr[i].st === q.st), row = slots.map(i => arr[i]), from = row.indexOf(q);
+  if(to === from || to < 0 || to >= row.length) return false;
+  row.splice(to, 0, row.splice(from, 1)[0]); slots.forEach((i,k) => { arr[i] = row[k]; }); qeSaveDraft(); return true;
+}
+// hold the grip and pull: the others make room, and the list scrolls by itself near its edges
+function qeGrip(g){
+  const row = g.closest('.qrow'), list = row.parentNode, sc = $('tpIn');
+  const redraw = () => { const t = sc.scrollTop; tRender(); sc.scrollTop = t; };
+  g.addEventListener('keydown', e => { const d = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if(!d) return; e.preventDefault();
+    const q = QB[+g.dataset.grip]; if(qePlace(q.id, [...list.children].indexOf(row) + d)){ redraw(); const n = document.querySelector(`[data-grip="${q.id}"]`); if(n) n.focus(); } });
+  g.addEventListener('pointerdown', e => {
+    if(e.button) return; e.preventDefault();
+    const rows = [...list.children], from = rows.indexOf(row), s0 = sc.scrollTop, y0 = e.clientY, gap = 8, box = rows.map(r => ({ t:r.offsetTop, h:r.offsetHeight })), me = box[from], last = box[box.length - 1];
+    let y = y0, to = from, raf = 0, on = true;
+    try { g.setPointerCapture(e.pointerId); } catch(x){}
+    list.classList.add('sorting'); row.classList.add('qdrag');
+    const step = () => {
+      if(!on) return; const b = sc.getBoundingClientRect(), up = b.top + 90 - y, dn = y - (b.bottom - 90);
+      if(up > 0) sc.scrollTop -= Math.min(16, up/5); else if(dn > 0) sc.scrollTop += Math.min(16, dn/5);
+      const dy = Math.max(box[0].t - me.t, Math.min(last.t + last.h - me.t - me.h, y - y0 + sc.scrollTop - s0)), mid = me.t + me.h/2 + dy;
+      to = from; box.forEach((o,i) => { const c = o.t + o.h/2; if(i < from && me.t + dy < c) to = Math.min(to, i); if(i > from && me.t + me.h + dy > c) to = i; });
+      row.style.transform = `translateY(${dy}px)`;
+      rows.forEach((r,i) => { if(i !== from) r.style.transform = i > from && i <= to ? `translateY(${-(me.h + gap)}px)` : i < from && i >= to ? `translateY(${me.h + gap}px)` : ''; });
+      raf = requestAnimationFrame(step);
+    };
+    const move = ev => { y = ev.clientY; }, end = ev => {
+      if(!on) return; on = false; cancelAnimationFrame(raf); g.removeEventListener('pointermove', move); ['pointerup','pointercancel','lostpointercapture'].forEach(t => g.removeEventListener(t, end));
+      if(ev.type !== 'pointercancel' && qePlace(+g.dataset.grip, to)){ redraw(); toast('↕️ تغيّر الترتيب في المسودة'); return; }
+      list.classList.remove('sorting'); row.classList.remove('qdrag'); rows.forEach(r => { r.style.transform = ''; });
+    };
+    g.addEventListener('pointermove', move); ['pointerup','pointercancel','lostpointercapture'].forEach(t => g.addEventListener(t, end)); step();
+  });
 }
 function qeSaveDraft(){
   QDIRTY = true; qbRebuild();
   KIT.saveDraft(bankOf());
 }
-function qeOpen(q, st){
+function qeOpen(q, st, live){
+  const leave = nq => live ? live(nq) : backToPanel();   // live: opened while trying the activity → return to the same question
   const isNew = !q, grp = q ? qeGroup(q) : 'Q';
   const d = q ? JSON.parse(JSON.stringify(q)) : { st: st || 0, type:'mcq', prompt:'', options:['','','',''], a:0, hint:'', why:'', lesson:'' };
   let kind = d.tf ? 'tf' : d.type;
@@ -3552,7 +3602,7 @@ function qeOpen(q, st){
     if($('qeSt')) $('qeSt').addEventListener('change', () => { d._pos = 0; fillPos(); });
     if($('qeG')) $('qeG').addEventListener('change', () => { d._pos = 0; fillPos(); });
     if($('qePos')) $('qePos').addEventListener('change', e => { d._pos = +e.target.value; });
-    $('qeX').addEventListener('click', () => { closeSheet(); backToPanel(); });
+    $('qeX').addEventListener('click', () => { closeSheet(); leave(q); });
     if($('qeK')) $('qeK').addEventListener('change', e => { grab(); kind = e.target.value;
       if(kind === 'tf'){ d.options = ['صح','خطأ']; if(d.a > 1) d.a = 0; }
       else if(kind === 'order'){ d.tokens = d.tokens || []; }
@@ -3592,37 +3642,38 @@ function qeOpen(q, st){
         const at = k < same.length ? same[k][1] : (same.length ? same[same.length - 1][1] + 1 : arr.length);
         arr.splice(at, 0, o);
       }
-      qeSaveDraft(); closeSheet(); toast('💾 حُفظ في المسودة. لن يراه الطلاب حتى تنشر'); TEACH.tab = 'bank'; TEACH.st = o.st; backToPanel();
+      qeSaveDraft(); closeSheet(); toast('💾 حُفظ في المسودة. لن يراه الطلاب حتى تنشر'); TEACH.tab = 'bank'; TEACH.st = o.st; leave(QB.find(x => x === o));
     });
     if($('qeDel')) $('qeDel').addEventListener('click', () => {
       const b = $('qeDel'); if(!b.dataset.sure){ b.dataset.sure = 1; b.textContent = '⚠️ اضغط مرة ثانية للحذف'; return; }
       const arr = grp === 'Q' ? Q : EXTRA, idx = grp === 'Q' ? q.id : q.id - Q.length - BONUS.length;
-      arr.splice(idx, 1); qeSaveDraft(); closeSheet(); toast('🗑️ تم حذف السؤال'); backToPanel();
+      arr.splice(idx, 1); qeSaveDraft(); closeSheet(); toast('🗑️ تم حذف السؤال'); leave(null);
     });
   };
   render();
 }
 // one small editor for every text that is not a question
-function txOpen(head, fields, verse){
+function txOpen(head, fields, verse, live){
+  const leave = live || backToPanel;
   const inp = 'w-full mt-1 px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-600 text-slate-100 font-bold leading-7 focus:border-amber-400 outline-none';
   openSheet(`<div class="flex items-center justify-between mb-2"><h2 class="text-lg sm:text-xl font-black text-amber-200">✏️ ${esc(head)}</h2><button type="button" id="txX" class="tchip">✕ إغلاق</button></div>
     ${fields.map((f,i) => `<label class="block text-sm font-black text-amber-200 mt-3">${esc(f.l)}${f.long ? `<textarea data-tx="${i}" rows="${f.long}" class="${inp}">${esc(f.get())}</textarea>` : `<input data-tx="${i}" class="${inp}" value="${esc(f.get())}">`}</label>`).join('')}
     ${verse ? `<div class="mt-4 p-3 rounded-xl bg-amber-400/10 border border-amber-400/30"><div class="text-xs font-black text-amber-300 mb-1">🔒 الآية ثابتة ولا تُعدّل</div><p class="ayah text-lg text-amber-100">${esc(verse)}</p></div>` : ''}
     <p id="txErr" class="hidden mt-3 text-sm font-black text-rose-300"></p>
     <div class="flex justify-end mt-4"><button type="button" id="txSave" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-amber-300 to-amber-500 text-slate-950 font-black cursor-pointer">💾 حفظ</button></div>`, true);
-  $('txX').addEventListener('click', () => { closeSheet(); backToPanel(); });
+  $('txX').addEventListener('click', () => { closeSheet(); leave(); });
   $('txSave').addEventListener('click', () => {
     const v = fields.map((f,i) => document.querySelector(`[data-tx="${i}"]`).value.trim()), k = v.findIndex(x => !x);
     if(k >= 0){ $('txErr').textContent = `⚠️ لا تترك «${fields[k].l}» فارغًا.`; $('txErr').classList.remove('hidden'); document.querySelector(`[data-tx="${k}"]`).focus(); return; }
-    fields.forEach((f,i) => f.set(v[i])); qeSaveDraft(); closeSheet(); toast('💾 حُفظ في المسودة. لن يراه الطلاب حتى تنشر'); backToPanel();
+    fields.forEach((f,i) => f.set(v[i])); qeSaveDraft(); closeSheet(); toast('💾 حُفظ في المسودة. لن يراه الطلاب حتى تنشر'); leave();
   });
 }
 const txF = (o, k, l, long) => ({ l, long, get: () => o[k], set: v => { o[k] = v; } });
-function txEdit(id){
+function txEdit(id, live){
   const [t, i, k] = id.split('-');
-  if(t === 's'){ const S = STORIES[i][k]; txOpen('تعديل قصة', [txF(S,'title','عنوان القصة'), txF(S,'text','نص القصة',7)], S.ayah); }
-  else if(t === 'c'){ const C = CAMP[i]; txOpen('استراحة المخيّم: ' + STATIONS[i].short, [txF(C,'lesson','درس المحطة',5), txF(C,'talk','سؤال النقاش',2), txF(C.poll,'q','سؤال التصويت',2), ...C.poll.o.map((_,n) => txF(C.poll.o, n, 'خيار التصويت ' + (n+1)))], C.ayah); }
-  else { const F = FORKS[i]; txOpen('مفترق الطرق ' + (+i+1), [txF(F,'q','السؤال',2), txF(F,'hint','التلميح'), ...F.o.flatMap(o => [txF(o,'t', o.ok ? 'الطريق الصحيح' : 'الطريق الخطأ'), txF(o,'r', o.ok ? 'الشرح عند اختيار الصحيح' : 'الشرح عند اختيار الخطأ',3)])]); }
+  if(t === 's'){ const S = STORIES[i][k]; txOpen('تعديل قصة', [txF(S,'title','عنوان القصة'), txF(S,'text','نص القصة',7)], S.ayah, live); }
+  else if(t === 'c'){ const C = CAMP[i]; txOpen('استراحة المخيّم: ' + STATIONS[i].short, [txF(C,'lesson','درس المحطة',5), txF(C,'talk','سؤال النقاش',2), txF(C.poll,'q','سؤال التصويت',2), ...C.poll.o.map((_,n) => txF(C.poll.o, n, 'خيار التصويت ' + (n+1)))], C.ayah, live); }
+  else { const F = FORKS[i]; txOpen('مفترق الطرق ' + (+i+1), [txF(F,'q','السؤال',2), txF(F,'hint','التلميح'), ...F.o.flatMap(o => [txF(o,'t', o.ok ? 'الطريق الصحيح' : 'الطريق الخطأ'), txF(o,'r', o.ok ? 'الشرح عند اختيار الصحيح' : 'الشرح عند اختيار الخطأ',3)])], '', live); }
 }
 async function qePublish(){
   const b = $('qePub'); if(!QDIRTY || b.disabled) return; b.disabled = true; b.textContent = 'جارٍ النشر…';
@@ -3685,8 +3736,8 @@ function tRender(){
     const f = TEACH.st;
     const chips = `<div class="flex flex-wrap gap-1.5 mb-3"><button type="button" data-tf="-1" class="tchip ${f < 0 ? 'on' : ''}">الكل</button>${STATIONS.map((S,i) => `<button type="button" data-tf="${i}" class="tchip ${f === i ? 'on' : ''}">${S.icon} ${esc(S.short)}</button>`).join('')}</div>`;
     const where = q => q.id < Q.length ? '🧭 التعلّم + 📝 الاختبار' : q.id < Q.length + 5 ? '⛺ سؤال المخيّم بالتعلّم + 📝 الاختبار' : '📝 الاختبار فقط';
-    const qCard = q => `<div class="p-3 rounded-xl bg-slate-900/70 border border-slate-700">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-sky-300">${STATIONS[q.st].icon} ${esc(q.tf ? 'صح أو خطأ' : TYPE_NAME[q.type])} · ${where(q)}</span><span class="flex gap-1.5">${edit && qeGroup(q) !== 'BONUS' ? `<button type="button" data-qm="${q.id}:-1" class="tchip" title="انقل للأعلى">⬆️</button><button type="button" data-qm="${q.id}:1" class="tchip" title="انقل للأسفل">⬇️</button>` : ''}${edit ? `<button type="button" data-qe="${q.id}" class="tchip">✏️ تعديل</button>` : ''}<button type="button" data-try="${q.id}" class="tchip">▶ جرّبه</button></span></div>
+    const qCard = q => `<div data-row="${q.id}" class="qrow p-3 rounded-xl bg-slate-900/70 border border-slate-700">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-sky-300">${STATIONS[q.st].icon} ${esc(q.tf ? 'صح أو خطأ' : TYPE_NAME[q.type])} · ${where(q)}</span><span class="flex gap-1.5">${edit && qeGroup(q) !== 'BONUS' ? `<button type="button" class="qgrip" data-grip="${q.id}" aria-label="اسحب لتغيير مكان السؤال" title="اسحب لتغيير مكانه"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/></svg></button>` : ''}${edit ? `<button type="button" data-qe="${q.id}" class="tchip">✏️ تعديل</button>` : ''}<button type="button" data-try="${q.id}" class="tchip">▶ جرّبه</button></span></div>
       <div class="font-bold mb-1">${esc(q.type === 'fix' ? 'صحّح: ' + q.wrong : cleanPrompt(q.prompt))}</div>
       ${q.options ? `<div class="text-sm mb-1">${q.options.map((o,i) => `<span class="inline-block mx-1 ${i === q.a ? 'text-emerald-300 font-black' : 'text-slate-400'} ${isAyah(o) ? 'ayah' : ''}">${i === q.a ? '✅ ' : '• '}${esc(o)}</span>`).join('')}</div>` : `<div class="text-sm text-emerald-300 font-black mb-1">✅ ${esc(correctText(q))}</div>`}
       <div class="text-xs text-slate-300">💡 ${esc(q.hint)}</div><div class="text-xs text-amber-100 mt-1">🌿 ${esc(q.lesson)}</div></div>`;
@@ -3698,14 +3749,14 @@ function tRender(){
       ${QDIRTY ? '<button type="button" id="qePub" class="tchip on">🚀 انشر للطلاب</button><button type="button" id="qeReset" class="tchip">↺ إلغاء المسودة</button>' : ''}<button type="button" id="qeHist" class="tchip">🕘 النسخ السابقة</button></div>
       <p class="text-xs mt-2 ${QDIRTY ? 'text-amber-200 font-bold' : 'text-slate-400'}">${QDIRTY ? 'عندك مسودة لم تُنشر. الطلاب يرون النسخة المنشورة حتى تضغط «انشر للطلاب».' : 'عدّل أي سؤال أو قصة، أو أضف سؤالًا. التعديل يبقى مسودة حتى تنشره.'}</p><div id="qeVers"></div></div>`;
     body.innerHTML = tools + chips + sts.map(si => `<h4 class="font-black text-amber-200 mt-3 mb-2">${STATIONS[si].icon} ${esc(STATIONS[si].name)}</h4><div class="grid gap-2">` +
-      STORIES[si].map((S,k) => sCard(S,si,k)).join('') + (si === 2 ? FORKS.map((F,n) => `<div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-emerald-300">🛤️ مفترق الطرق ${n+1}</span>${edit ? `<button type="button" data-txe="f-${n}" class="tchip">✏️ تعديل</button>` : ''}</div><div class="font-bold mb-1">${esc(F.q)}</div><div class="text-sm">${F.o.map(o => `<span class="inline-block mx-1 ${o.ok ? 'text-emerald-300 font-black' : 'text-slate-400'}">${o.ok ? '✅ ' : '• '}${esc(o.t)}</span>`).join('')}</div></div>`).join('') : '') + QB.filter(q => q.st === si).map(qCard).join('') +
+      STORIES[si].map((S,k) => sCard(S,si,k)).join('') + (si === 2 ? FORKS.map((F,n) => `<div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-emerald-300">🛤️ مفترق الطرق ${n+1}</span>${edit ? `<button type="button" data-txe="f-${n}" class="tchip">✏️ تعديل</button>` : ''}</div><div class="font-bold mb-1">${esc(F.q)}</div><div class="text-sm">${F.o.map(o => `<span class="inline-block mx-1 ${o.ok ? 'text-emerald-300 font-black' : 'text-slate-400'}">${o.ok ? '✅ ' : '• '}${esc(o.t)}</span>`).join('')}</div></div>`).join('') : '') + ['Q','BONUS','EXTRA'].map(g => `<div class="qlist grid gap-2">${QB.filter(q => q.st === si && qeGroup(q) === g).map(qCard).join('')}</div>`).join('') +
       `<div class="p-3 rounded-xl bg-sky-950/40 border border-sky-500/30"><div class="flex items-center justify-between gap-2 mb-1"><span class="text-xs font-black text-sky-300">⛺ استراحة المخيّم</span>${edit ? `<button type="button" data-txe="c-${si}" class="tchip">✏️ تعديل</button>` : ''}</div><div class="text-xs text-slate-200 mb-2 leading-6">${esc(CAMP[si].lesson)}</div><div class="font-bold text-sm">${esc(CAMP[si].poll.q)}</div><div class="text-xs text-slate-300">${CAMP[si].poll.o.map(esc).join(' · ')}</div><div class="text-xs text-amber-100 mt-1">💬 للنقاش: ${esc(CAMP[si].talk)}</div></div></div>`).join('');
     body.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => { TEACH.st = +b.dataset.tf; tRender(); }));
     body.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => { closeTP(); setMode(TEACH.mode); const q = QB[+b.dataset.try]; askQ(q, `🔧 معاينة · ${STATIONS[q.st].short}`, backToPanel); }));
     body.querySelectorAll('[data-story]').forEach(b => b.addEventListener('click', () => { closeTP(); const [si,k] = b.dataset.story.split('-').map(Number); showStory(STORIES[si][k], backToPanel); }));
     body.querySelectorAll('[data-txe]').forEach(b => b.addEventListener('click', () => { closeTP(); txEdit(b.dataset.txe); }));
     body.querySelectorAll('[data-qe]').forEach(b => b.addEventListener('click', () => { closeTP(); qeOpen(QB[+b.dataset.qe]); }));
-    body.querySelectorAll('[data-qm]').forEach(b => b.addEventListener('click', () => { const [id, dir] = b.dataset.qm.split(':').map(Number); const sc = $('tpIn').scrollTop; if(qeMove(QB[id], dir)){ tRender(); $('tpIn').scrollTop = sc; } }));
+    body.querySelectorAll('.qgrip').forEach(qeGrip);
     if($('qeNew')) $('qeNew').addEventListener('click', () => { closeTP(); qeOpen(null, f < 0 ? 0 : f); });
     if($('qePub')) $('qePub').addEventListener('click', qePublish); if($('qeHist')) $('qeHist').addEventListener('click', qeVersions);
     if($('qeReset')) $('qeReset').addEventListener('click', () => { if(!confirmTwice('qeReset')) return; KIT.dropDraft(); QDIRTY = false; bankLive(); toast('أُلغيت المسودة'); tRender(); });
@@ -4392,7 +4443,7 @@ function bankFresh(){ if(LOCAL_ROOM || role !== 'solo') return; if(TEACH.on && T
 async function bankPin(v){ if(LOCAL_ROOM || (v || 0) === BANKV) return true; if(!v){ bankUse(null, 0); return true; } try { bankUse(await KIT.version(v), v); return true; } catch(e){ return false; } }
 if(KIT){
   KIT.init({ id:'sirah', logo:'.logo-head', z:93, valid: bankValid,
-    hidden: () => role === 'player' || !$('tpanel').classList.contains('hidden') || $('sheet').classList.contains('side') && !$('sheet').classList.contains('hidden') || !!$('pdfBusy') || (Cine.on && !TEACH.on),
+    hidden: () => role === 'player' || innerWidth < 760 && !!$('tqBar') && !$('sheet').classList.contains('hidden') || !$('tpanel').classList.contains('hidden') || $('sheet').classList.contains('side') && !$('sheet').classList.contains('hidden') || !!$('pdfBusy') || (Cine.on && !TEACH.on),
     changed: () => { if(LOCAL_ROOM) return; if(bankIdle()) bankLive(); },
     toggle: (on, who) => {
       TEACH.on = on; TEACH.own = who === 'owner'; document.body.classList.toggle('teacher', on); tmapSig = '';

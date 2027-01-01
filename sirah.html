@@ -3841,7 +3841,7 @@ const Live = (() => {
     };
   }
   function makeFirebaseNet(){
-    if(!firebase.apps.length) firebase.initializeApp(cfg);
+    if(!firebase.apps.some(a => a.name === '[DEFAULT]')) firebase.initializeApp(cfg);
     const db = firebase.database();
     return {
       init: async () => (await firebase.auth().signInAnonymously()).user.uid, now: () => Date.now(),

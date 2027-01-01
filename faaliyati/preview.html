@@ -20,9 +20,8 @@
   --ease:cubic-bezier(.2,.8,.2,1); --gut:clamp(18px,4.4vw,64px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--void);color-scheme:dark}
-body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:400 16px/1.65 var(--body);overflow-x:hidden;
-  background:radial-gradient(70vw 60vh at 4% 62%,rgba(32,150,196,.17),transparent 70%),radial-gradient(70vw 70vh at 100% 90%,rgba(126,62,214,.2),transparent 70%),var(--void);background-attachment:fixed}
+html{background:linear-gradient(180deg,#070b1e 0,#0b1233 420px,#0c1338 1100px) #0c1338;color-scheme:dark}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:400 16px/1.65 var(--body);overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
 h1,h2,h3,p{margin:0}
@@ -41,6 +40,15 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .btn.bad{color:#ffb3b9}
 .ib{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:var(--soft);transition:background .2s,color .2s}
 .ib:hover{background:var(--glass);color:var(--ink)}
+
+/* ---- planes: sky behind, horizon in the middle, deck in front ---- */
+.scene{position:absolute;inset:0 0 auto;height:min(860px,118vh);overflow:hidden;pointer-events:none;z-index:-1}
+.scene::before{content:"";position:absolute;inset:0;background:radial-gradient(42% 52% at 20% 46%,rgba(38,152,214,.36),transparent 72%),radial-gradient(40% 50% at 42% 62%,rgba(126,66,226,.38),transparent 74%),radial-gradient(46% 46% at 96% 4%,rgba(70,86,214,.34),transparent 72%)}
+.scene::after{content:"";position:absolute;left:50%;top:min(560px,70vh);width:max(190vw,1500px);height:max(190vw,1500px);translate:-50% 0;border-radius:50%;background:radial-gradient(closest-side,#0d1540 0 93%,#14205a 97.5%,#2b4fa6 99.5%,#7fd4ff 100%);box-shadow:0 -2px 22px rgba(127,212,255,.55),0 -26px 110px rgba(92,112,255,.5)}
+.deck{position:relative;margin-top:2px;border-radius:44px 44px 0 0;padding-top:26px;min-height:60vh;background:linear-gradient(180deg,rgba(104,128,236,.24),rgba(46,60,140,.2) 240px,rgba(18,26,72,.35));box-shadow:inset 0 1.5px 0 rgba(190,214,255,.5),0 -30px 60px -40px #000;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+html[data-theme=light] .scene{display:none}
+html[data-theme=light] .deck{background:rgba(255,255,255,.62);box-shadow:inset 0 1.5px 0 #fff,0 -20px 50px -34px rgba(40,54,130,.5)}
+#lock{z-index:0}
 
 /* ---- top ---- */
 .top{display:flex;align-items:center;gap:6px;padding:max(14px,env(safe-area-inset-top)) var(--gut) 8px;position:relative;z-index:5}
@@ -66,28 +74,48 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .art img{width:100%;height:100%;display:block;mix-blend-mode:screen;animation:float 9s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-9px)}}
 
-/* ---- folders = glass books ---- */
-.shelf{display:flex;gap:26px;overflow-x:auto;padding:22px var(--gut) 54px;margin-bottom:-28px;scrollbar-width:none;perspective:900px}
+/* ---- folders: clear glass, the work inside shows through ---- */
+.shelf{display:flex;gap:18px;overflow-x:auto;padding:20px var(--gut) 30px;scrollbar-width:none;position:relative}
 .shelf::-webkit-scrollbar{display:none}
-.book{--c:95,224,255;position:relative;flex:none;width:136px;height:96px;text-align:start;transform-style:preserve-3d;transition:transform .4s var(--ease)}
-.book .pg,.book .cv{position:absolute;inset:0;border-radius:6px 13px 13px 6px}
-.book .pg{inset:5px 4px 4px -7px;border-radius:9px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.42) 0 1px,rgba(var(--c),.2) 1px 3px);opacity:.55}
-.book .cv{display:flex;flex-direction:column;justify-content:flex-end;padding:12px 22px 11px 12px;transform-origin:100% 50%;transition:transform .45s var(--ease),box-shadow .3s;
-  background:linear-gradient(270deg,rgba(255,255,255,.3) 0 2px,rgba(var(--c),.5) 3px 11px,rgba(5,9,30,.55) 12px 14px,transparent 15px),linear-gradient(215deg,rgba(var(--c),.52),rgba(var(--c),.17) 64%),#121a44;
-  box-shadow:inset 0 0 0 1px rgba(var(--c),.45),inset 0 1px 0 rgba(255,255,255,.35),0 12px 22px -10px #000}
-.book .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;z-index:-1}
-.book.has .cv{isolation:isolate;text-shadow:0 1px 6px #000;background:linear-gradient(270deg,rgba(255,255,255,.34) 0 2px,rgba(var(--c),.62) 3px 11px,rgba(5,9,30,.6) 12px 14px,transparent 15px),linear-gradient(to top,rgba(5,8,26,.9),rgba(5,8,26,.12) 80%)}
-.book b{font:700 15.5px/1.35 var(--head);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.book small{color:rgba(238,242,255,.78);font-size:13px;line-height:1.4}
-.book:hover .cv{transform:rotateY(16deg)}
-.book[aria-pressed=true]{transform:translateY(-7px)}
-.book[aria-pressed=true] .cv{box-shadow:inset 0 0 0 1.5px rgba(var(--c),1),inset 0 1px 0 rgba(255,255,255,.5),0 16px 34px -8px rgba(var(--c),.55)}
-.book.hit .cv{transform:rotateY(34deg);box-shadow:0 0 0 2px #fff,0 16px 34px -8px rgba(var(--c),.9)}
-.book.new .cv{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);align-items:center;justify-content:center;gap:5px;color:var(--soft);padding:10px;font-size:14px}
-.book.new .pg{display:none}
+.book{--c:95,224,255;position:relative;flex:none;color:var(--ink);transition:transform .4s var(--ease)}
+.book b{font:600 16px/1.5 var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.book small{color:var(--soft);font-size:13.5px;line-height:1.5;display:block;white-space:nowrap}
+.book img{display:block;object-fit:cover}
+.book .pane{transition:background .3s,box-shadow .3s}
+/* 1: pocket */
+.f1 .book{width:184px;height:146px;text-align:start}
+.f1 .peek img{position:absolute;top:10px;width:96px;height:78px;border-radius:14px;box-shadow:0 8px 18px -6px rgba(0,0,0,.6);transition:transform .45s var(--ease)}
+.f1 .peek img:nth-child(1){right:44px;z-index:3;top:2px}.f1 .peek img:nth-child(2){right:12px;z-index:2;transform:rotate(7deg);top:12px}.f1 .peek img:nth-child(3){right:76px;z-index:1;transform:rotate(-7deg);top:12px}
+.f1 .has .peek img{right:12px;left:12px;width:160px;height:100px;transform:none;top:2px}
+.f1 .pane{position:absolute;z-index:4;inset:56px 0 0;border-radius:22px;padding:17px 17px 0;background:linear-gradient(165deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 60%);-webkit-backdrop-filter:blur(15px) saturate(1.5);backdrop-filter:blur(15px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.1),0 18px 30px -20px #000}
+.f1 .pane b,.f1 .pane small{color:#fff;text-shadow:0 1px 8px rgba(5,8,26,.55)}.f1 .pane small{opacity:.85}
+.f1 .book:hover .peek img{transform:translateY(-7px)}.f1 .book:hover .peek img:nth-child(2){transform:translate(5px,-6px) rotate(10deg)}.f1 .book:hover .peek img:nth-child(3){transform:translate(-5px,-6px) rotate(-10deg)}
+.f1 .book[aria-pressed=true] .pane,.f1 .hit .pane{background:linear-gradient(165deg,rgba(var(--c),.5),rgba(var(--c),.16) 70%);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 0 0 1px rgba(var(--c),.6),0 18px 34px -16px rgba(var(--c),.7)}
+.f1 .new .pane{inset:56px 0 0;display:grid;place-items:center;align-content:center;gap:3px;padding:0;background:none;box-shadow:inset 0 0 0 1px var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* 2: capsule */
+.f2{gap:10px;padding-block:16px 30px}
+.f2 .book{height:58px}
+.f2 .pane{display:flex;align-items:center;gap:9px;height:100%;border-radius:99px;padding-inline:66px 22px;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.04));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.07)}
+.f2 .peek img{position:absolute;z-index:1;top:7px;right:7px;width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.45)}.f2 .peek img:nth-child(n+2){display:none}
+.f2 small{font-size:0}.f2 small i{font:500 14px var(--body)}
+.f2 .book[aria-pressed=true] .pane,.f2 .hit .pane{background:linear-gradient(180deg,rgba(var(--c),.5),rgba(var(--c),.2));box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 0 1px rgba(var(--c),.5),0 12px 28px -12px rgba(var(--c),.75)}
+.f2 .new .pane{padding-inline:20px 24px;background:none;box-shadow:inset 0 0 0 1px var(--line);font:600 15px var(--head)}
+/* 3: glass orbs on one line of light */
+.f3{gap:30px;padding-block:20px 30px}
+.f3 .book{width:104px;text-align:center}
+.f3 .peek{position:relative;display:block;width:96px;height:96px;margin:0 auto 11px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 25%,rgba(var(--c),.55),rgba(var(--c),.12));box-shadow:0 16px 26px -14px #000,0 0 0 1px rgba(255,255,255,.2);transition:box-shadow .3s}
+.f3 .peek img{width:100%;height:100%;transform:scale(1.25)}.f3 .peek img:nth-child(n+2){display:none}
+.f3 .peek::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 46% 26% at 50% 13%,rgba(255,255,255,.75),transparent 72%),radial-gradient(circle at 50% 50%,transparent 54%,rgba(190,220,255,.4) 69%,rgba(255,255,255,.75) 72%);box-shadow:inset 0 -12px 22px rgba(var(--c),.42)}
+.f3 .book:hover{transform:translateY(-4px)}
+.f3 .book[aria-pressed=true] .peek,.f3 .hit .peek{box-shadow:0 0 0 3px rgba(var(--c),1),0 0 34px rgba(var(--c),.6)}
+.f3 .new .peek{display:grid;place-items:center;background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--soft)}.f3 .new .peek::after{display:none}
+.f3 .new small{display:none}
+.hit{transform:scale(1.07)}
+.book.new svg.i{color:var(--soft)}
+.trial{display:flex;align-items:center;gap:8px;margin:0 var(--gut) 6px;font-size:14px;color:var(--soft);flex-wrap:wrap}.trial button{width:38px;height:38px;border-radius:12px;background:var(--glass);font-weight:600}.trial button[aria-pressed=true]{background:var(--cy);color:#06102a}
 
 /* ---- activities ---- */
-.bar{position:relative;display:flex;align-items:center;gap:8px;padding:6px var(--gut) 16px}
+.bar{display:flex;align-items:center;gap:8px;padding:6px var(--gut) 16px}
 .bar h2{font-size:24px;font-weight:700;margin-inline-end:auto}
 .bar .btn{min-height:42px;padding:0 15px;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,322px),1fr));gap:26px;padding:0 var(--gut) 90px}
@@ -182,11 +210,14 @@ footer{padding:0 var(--gut) 34px;color:var(--dim);font-size:14px}
 
 /* ---- day mode: bright desk, night window for the hero ---- */
 html[data-theme=light]{--void:#eceffb;--deep:#dfe4f7;--ink:#12183a;--soft:#485282;--dim:#626c9c;--cy:#0b7ca5;--line:rgba(48,66,150,.2);--glass:rgba(72,92,190,.09);color-scheme:light}
-html[data-theme=light] body{background:radial-gradient(60vw 60vh at 0 75%,rgba(70,190,232,.24),transparent 70%),radial-gradient(60vw 70vh at 100% 95%,rgba(160,110,245,.2),transparent 70%),var(--void);background-attachment:fixed}
+html[data-theme=light]{background:radial-gradient(60vw 60vh at 0 75%,rgba(70,190,232,.24),transparent 70%),radial-gradient(60vw 70vh at 100% 95%,rgba(160,110,245,.2),transparent 70%),var(--void);background-attachment:fixed}
 html[data-theme=light] #sky{display:none}
 html[data-theme=light] .hero{--ink:#eef2ff;--soft:#b3bee4;--cy:#5fe0ff;--line:rgba(160,182,255,.22);--glass:rgba(126,150,255,.13);color:var(--ink);margin:8px var(--gut) 0;padding-inline:clamp(20px,3.4vw,50px);border-radius:34px;overflow:clip;background:radial-gradient(70% 90% at 12% 80%,#0c3a5a,transparent 70%),radial-gradient(60% 90% at 40% 100%,#33195f,transparent 75%),#080c22;box-shadow:0 30px 60px -34px #1d2763}
-html[data-theme=light] .book{color:#fff}html[data-theme=light] .book .pg{background:repeating-linear-gradient(90deg,#fff 0 1px,rgba(var(--c),.55) 1px 3px);opacity:1}
-html[data-theme=light] .book.new{color:var(--soft)}
+html[data-theme=light] .f1 .pane{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 0 0 1px rgba(60,80,170,.16),0 16px 26px -20px #1d2763;background:linear-gradient(165deg,rgba(255,255,255,.86),rgba(255,255,255,.6))}
+html[data-theme=light] .f1 .book[aria-pressed=true] .pane{background:linear-gradient(165deg,rgba(255,255,255,.8),rgba(var(--c),.45));box-shadow:inset 0 0 0 1.5px rgba(var(--c),.9),0 18px 30px -16px rgba(var(--c),.8)}
+html[data-theme=light] .f1 .pane b{color:var(--ink);text-shadow:none}html[data-theme=light] .f1 .pane small{color:#333d6d;text-shadow:none;opacity:1}html[data-theme=light] .f1 .new .pane{background:none}html[data-theme=light] .f1 .new b{color:var(--ink);text-shadow:none}
+html[data-theme=light] .f2 .pane{background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(60,80,170,.16),0 8px 18px -12px rgba(40,54,130,.5)}
+html[data-theme=light] .f2 .book[aria-pressed=true] .pane{background:rgba(var(--c),.6)}
 html[data-theme=light] .act{color:#fff}html[data-theme=light] .act .rim{background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,255,255,.12) 40%,rgba(255,255,255,.35))}
 html[data-theme=light] .pick b,html[data-theme=light] .cover .ib{color:#fff}
 html[data-theme=light] dialog{background:#f6f7ff}html[data-theme=light] dialog::backdrop{background:rgba(28,36,84,.42)}
@@ -205,7 +236,8 @@ html[data-theme=light] #toast{background:#12183a;color:#fff}html[data-theme=ligh
   .hero .say{padding-block:0 12px}.hero .d{font-size:17px;margin:8px 0 18px}
   .hero .row .btn{flex:1;padding:0 14px}
   .brand span{display:none}
-  .shelf{gap:22px;padding-block:20px 50px}.book{width:124px;height:90px}
+  .shelf{gap:14px}.f2{gap:9px}.f3{gap:20px}.deck{border-radius:32px 32px 0 0;padding-top:18px}
+  .scene::after{top:585px}
   .grid{gap:18px}.bar h2{font-size:21px}
   .side{width:100vw;height:auto;max-height:93dvh;margin:auto 0 0;border-radius:28px 28px 0 0}
   @keyframes slide{from{transform:translateY(90px);opacity:0}}
@@ -252,22 +284,22 @@ const nAct = n => n === 0 ? 'فارغ' : n === 1 ? 'فعالية واحدة' : n
 const COLORS = ['95,224,255','181,123,255','255,186,92','94,226,168','255,128,150'];
 const GH = 'https://majdsamaraa.github.io/';
 
-const SEED = { v:1, chat:'', last:'a1', imgs:{}, today:null, hist:[], shares:[],
+const SEED = { v:1, chat:'', last:'a1', imgs:{}, today:null, by:'mine', use:{}, hist:[], shares:[],
   folders:[ {id:'f1',name:'لغة عربية',c:0}, {id:'f2',name:'سيرة وإيمان',c:2}, {id:'f3',name:'دراستي',c:3} ],
   acts:[
-    {id:'a1',t:'رحلة في السيرة النبوية',d:'خمس محطات من مكة إلى الفتح',u:GH+'sirah/sirah.html',img:'assets/sirah.webp',f:'f2',fav:true,n:'',h:[]},
-    {id:'a2',t:'عدسة اليقين',d:'رحلة في الإيمان بالله',u:GH+'imangod/iman.html',img:'assets/iman.webp',f:'f2',fav:false,n:'',h:[]},
-    {id:'a3',t:'وشاية ذئب',d:'قراءة وفهم: قبل النص وخلاله وبعده',u:GH+'wishaya/wishaya.html',img:'assets/wishaya.webp',f:'f1',fav:false,n:'',h:[]},
-    {id:'a4',t:'رحلة الفضاء النحوية',d:'الفعل المضارع المرفوع',u:GH+'sirah/space.html',img:'assets/space.webp',f:'f1',fav:false,n:'',h:[]},
-    {id:'a5',t:'ما قبل باب الصف',d:'متطلبات التعليم الفعّال',u:'https://claude.ai/artifact/91RLhwR7238Yjy3JxNhe1a',img:'assets/bab.webp',f:'f3',fav:false,n:'',h:[{t:'مدرّب العرض',u:'https://claude.ai/artifact/MEVG3fyqLrwn5pMywdkvXz'},{t:'نسخة المراجعة',u:'https://claude.ai/artifact/LRqhy2g39V9eyPWGsQYzb6'}]},
-    {id:'a6',t:'أسئلة السيرة على بلوكيت',d:'25 سؤالًا، للتشغيل من الماك',u:'https://play.blooket.com/host?id=6b376a11283d305b5080ec8c',img:'assets/blooket.webp',f:'f2',fav:false,n:'',h:[]}
+    {id:'a1',at:Date.parse('2026-12-13'),t:'رحلة في السيرة النبوية',d:'خمس محطات من مكة إلى الفتح',u:GH+'sirah/sirah.html',img:'assets/sirah.webp',f:'f2',fav:true,n:'',h:[]},
+    {id:'a2',at:Date.parse('2026-12-18'),t:'عدسة اليقين',d:'رحلة في الإيمان بالله',u:GH+'imangod/iman.html',img:'assets/iman.webp',f:'f2',fav:false,n:'',h:[]},
+    {id:'a3',at:Date.parse('2026-12-17'),t:'وشاية ذئب',d:'قراءة وفهم: قبل النص وخلاله وبعده',u:GH+'wishaya/wishaya.html',img:'assets/wishaya.webp',f:'f1',fav:false,n:'',h:[]},
+    {id:'a4',at:Date.parse('2026-12-12'),t:'رحلة الفضاء النحوية',d:'الفعل المضارع المرفوع',u:GH+'sirah/space.html',img:'assets/space.webp',f:'f1',fav:false,n:'',h:[]},
+    {id:'a5',at:Date.parse('2026-12-28'),t:'ما قبل باب الصف',d:'متطلبات التعليم الفعّال',u:'https://claude.ai/artifact/91RLhwR7238Yjy3JxNhe1a',img:'assets/bab.webp',f:'f3',fav:false,n:'',h:[{t:'مدرّب العرض',u:'https://claude.ai/artifact/MEVG3fyqLrwn5pMywdkvXz'},{t:'نسخة المراجعة',u:'https://claude.ai/artifact/LRqhy2g39V9eyPWGsQYzb6'}]},
+    {id:'a6',at:Date.parse('2027-01-01'),t:'أسئلة السيرة على بلوكيت',d:'25 سؤالًا، للتشغيل من الماك',u:'https://play.blooket.com/host?id=6b376a11283d305b5080ec8c',img:'assets/blooket.webp',f:'f2',fav:false,n:'',h:[]}
   ] };
 
 /* ---------- storage ---------- */
 const KEY = 'faaliyati.preview.v1';
 let mem = null;
 const Store = {
-  load(){ try { mem = JSON.parse(localStorage.getItem(KEY)) || mem; } catch {} return {...clone(SEED), ...mem}; },
+  load(){ try { mem = JSON.parse(localStorage.getItem(KEY)) || mem; } catch {} const o = {...clone(SEED), ...mem}; o.acts.forEach(a => { a.at ??= SEED.acts.find(x => x.id === a.id)?.at || Date.now(); }); return o; },
   save(s){ mem = s; try { localStorage.setItem(KEY, JSON.stringify(s)); return true; } catch { return false; } },
   unlocked(){ try { return localStorage.getItem(KEY+'.open') === '1'; } catch { return false; } },
   setLock(open){ try { open ? localStorage.setItem(KEY+'.open','1') : localStorage.removeItem(KEY+'.open'); } catch {} }
@@ -312,7 +344,7 @@ function clean(b){
   if(b?.app !== 'faaliyati' || !['folders','acts','shares'].every(k => Array.isArray(b[k]))) return null;
   const t = (x, n=200) => typeof x === 'string' ? x.slice(0, n) : '', id = x => /^\w{1,20}$/.test(x) ? x : uid();
   const imgs = Object.fromEntries(Object.entries(b.imgs || {}).filter(([k, v]) => /^i:\w+$/.test(k) && DATA.test(v))), im = u => imgs[u] || okImg(u) ? u : '';
-  const acts = b.acts.filter(a => okUrl(a?.u)).map(a => ({id:id(a.id), t:t(a.t,70), d:t(a.d,110), u:a.u, img:im(a.img), f:t(a.f,20), fav:!!a.fav, n:t(a.n,20000), h:(Array.isArray(a.h) ? a.h : []).filter(h => okUrl(h?.u)).map(h => ({t:t(h.t), u:h.u}))}));
+  const acts = b.acts.filter(a => okUrl(a?.u)).map(a => ({id:id(a.id), t:t(a.t,70), d:t(a.d,110), u:a.u, img:im(a.img), f:t(a.f,20), fav:!!a.fav, at:+a.at || Date.now(), n:t(a.n,20000), h:(Array.isArray(a.h) ? a.h : []).filter(h => okUrl(h?.u)).map(h => ({t:t(h.t), u:h.u}))}));
   return {imgs, acts, folders:b.folders.map(f => ({id:id(f?.id), name:t(f?.name,28), c:COLORS[f?.c] ? f.c : 0, img:im(f?.img)})), shares:b.shares.map(s => ({id:id(s?.id), code:id(s?.code), name:t(s?.name,40), on:!!s?.on, ids:(Array.isArray(s?.ids) ? s.ids : []).filter(x => acts.some(a => a.id === x))}))};
 }
 
@@ -338,9 +370,24 @@ async function copy(text){
 /* ---------- desk ---------- */
 const inFolder = () => S.acts.filter(a => view.f === 'all' || (view.f === 'fav' ? a.fav : a.f === view.f));
 function norm(s){ return String(s).toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي'); }
-function shown(){ const q = norm(view.q.trim()); return q ? S.acts.filter(a => norm([a.t,a.d,a.n].join(' ')).includes(q)) : inFolder(); }
-function launch(a){ S.last = a.id; Store.save(S); location.href = a.u; }
+const u = a => S.use[a.id] || {n:0, at:0};
+const SORT = {
+  mine:['ترتيبي الخاص','كما رتّبتها بالسحب', null],
+  recent:['آخر ما فتحته','الأقرب استخدامًا أولًا',(a,b) => u(b).at - u(a).at || b.at - a.at],
+  newest:['الأحدث','حسب تاريخ الإضافة',(a,b) => b.at - a.at],
+  oldest:['الأقدم','حسب تاريخ الإضافة',(a,b) => a.at - b.at],
+  most:['الأكثر عرضًا','حسب عدد مرات الفتح',(a,b) => u(b).n - u(a).n || b.at - a.at],
+  name:['الاسم','من الألف إلى الياء',(a,b) => a.t.localeCompare(b.t,'ar')]
+};
+function shown(){ const q = norm(view.q.trim()), L = q ? S.acts.filter(a => norm([a.t,a.d,a.n].join(' ')).includes(q)) : inFolder(), f = !sorting && SORT[S.by]?.[2]; return f ? [...L].sort(f) : L; }
+function sortMenu(){
+  open('mid', `<div class="in"><div class="hd"><h2>الترتيب</h2><button class="ib" data-x aria-label="إغلاق">${ic('x')}</button></div><div>${Object.entries(SORT).map(([k, [t, d]]) => `<button class="ln" data-by="${k}" aria-pressed="${S.by === k}"><span>${t}<small>${d}</small></span>${S.by === k ? ic('check') : ''}</button>`).join('')}</div><button class="btn" id="dg">${ic('sort')}رتّب بالسحب، أو انقل إلى مجلد</button></div>`);
+  $$('[data-by]', dlg).forEach(b => b.onclick = () => { S.by = b.dataset.by; Store.save(S); closeDlg(); render(); });
+  $('#dg').onclick = () => { S.by = 'mine'; Store.save(S); sorting = true; view.q = ''; closeDlg(); render(); };
+}
+function launch(a){ S.last = a.id; S.use[a.id] = {n:u(a).n + 1, at:Date.now()}; Store.save(S); location.href = a.u; }
 
+let look = 1; try { look = +localStorage.getItem(KEY + '.look') || 1; } catch {}
 const artHTML = '<div class="art"><img src="assets/logo.webp" alt=""></div>';
 const dayKey = () => new Date().toDateString();
 const today = () => S.today?.d === dayKey() ? find(S.today.id) : null;
@@ -348,20 +395,21 @@ function desk(){
   document.body.className = sorting ? 'sorting' : '';
   const td = today(), last = td || S.acts.find(a => a.id === S.last) || S.acts[0];
   const cnt = f => S.acts.filter(a => a.f === f).length, nf = S.acts.filter(a => a.fav).length;
-  const book = (id, name, n, c, im) => `<button class="book${im ? ' has' : ''}" data-f="${id}" aria-pressed="${view.f === id && !view.q}" style="--c:${c}"><span class="pg"></span><span class="cv">${im ? `<img class="ph" src="${esc(im)}" alt="">` : ''}<b>${esc(name)}</b><small>${nAct(n)}</small></span></button>`;
+  const book = (id, name, n, c, im, L) => `<button class="book${im ? ' has' : ''}" data-f="${id}" aria-pressed="${view.f === id && !view.q}" aria-label="${esc(name)}، ${nAct(n)}" style="--c:${c}"><span class="peek">${(im ? [im] : L.slice(0,3).map(pic)).map(x => `<img src="${esc(x)}" alt="" draggable="false">`).join('')}</span><span class="pane"><b>${esc(name)}</b><small>${look === 2 ? `<i>${n}</i>` : nAct(n)}</small></span></button>`;
   const fo = S.folders.find(f => f.id === view.f);
   $('#app').innerHTML = `
-  <header class="top"><div class="brand"><img src="assets/icon-180.png" alt=""><span>فعالياتي</span></div>
+  <div class="scene" aria-hidden="true"></div><header class="top"><div class="brand"><img src="assets/icon-180.png" alt=""><span>فعالياتي</span></div>
     <label class="find ${view.q ? 'on' : ''}">${ic('search')}<input id="q" type="search" placeholder="ابحث باسم أو ملاحظة" aria-label="بحث" value="${esc(view.q)}"></label>
     <button class="ib" data-do="theme" aria-label="${isLight() ? 'الوضع الليلي' : 'الوضع العادي'}" title="${isLight() ? 'الوضع الليلي' : 'الوضع العادي'}">${ic(isLight() ? 'moon' : 'sun')}</button>
     <button class="ib" data-do="menu" aria-label="القائمة" title="القائمة">${ic('menu')}</button>
     <button class="btn wide" data-do="shares" aria-label="المشاركات">${ic('share')}<span>المشاركات</span></button></header>
   ${last ? `<section class="hero">${artHTML}<div class="say"><p class="was">${td ? 'حصة اليوم' : S.opened ? 'آخر ما فتحته' : 'جاهزة للعرض'}</p><h1>${esc(last.t)}</h1><p class="d">${esc(last.d)}</p>
     <div class="row"><button class="btn main" data-go="${last.id}">${ic('play')}افتح الفعالية</button><button class="btn" data-info="${last.id}">التفاصيل</button></div></div></section>` : `<section class="hero">${artHTML}<div class="say"><h1>مكتبك جاهز</h1><p class="d">أضف أول فعالية لتبدأ.</p></div></section>`}
-  <nav class="shelf" aria-label="المجلدات">${book('all','كل الفعاليات',S.acts.length,'150,170,255')}${nf ? book('fav','المفضلة',nf,'255,212,112') : ''}${S.folders.map(f => book(f.id,f.name,cnt(f.id),COLORS[f.c] || COLORS[0],src(f.img))).join('')}
-    <button class="book new" data-do="folder"><span class="cv">${ic('plus')}مجلد جديد</span></button></nav>
-  <section><div class="bar"><h2 id="ttl"></h2>${fo ? `<button class="btn" data-do="efolder">${ic('pen')}المجلد</button>` : ''}
-    <button class="btn" data-do="sort" aria-pressed="${sorting}">${ic(sorting ? 'check' : 'sort')}${sorting ? 'انتهيت' : 'ترتيب'}</button>
+  <nav class="shelf f${look}" aria-label="المجلدات">${book('all','كل الفعاليات',S.acts.length,'126,150,255',look > 1 ? 'assets/logo.webp' : '',S.acts)}${nf ? book('fav','المفضلة',nf,'255,205,96','',S.acts.filter(a => a.fav)) : ''}${S.folders.map(f => book(f.id,f.name,cnt(f.id),COLORS[f.c] || COLORS[0],src(f.img),S.acts.filter(a => a.f === f.id))).join('')}
+    <button class="book new" data-do="folder">${look === 3 ? `<span class="peek">${ic('plus')}</span><span class="pane"><b>جديد</b></span>` : `<span class="pane">${ic('plus')}<b>مجلد جديد</b></span>`}</button></nav>
+    <div class="trial">جرّب شكل المجلدات:${[1,2,3].map(n => `<button data-look="${n}" aria-pressed="${look === n}">${n}</button>`).join('')}</div>
+  <section class="deck"><div class="bar"><h2 id="ttl"></h2>${fo ? `<button class="btn" data-do="efolder">${ic('pen')}المجلد</button>` : ''}
+    <button class="btn" data-do="sort" aria-pressed="${sorting}">${ic(sorting ? 'check' : 'sort')}${sorting ? 'انتهيت' : S.by === 'mine' ? 'الترتيب' : SORT[S.by][0]}</button>
     <button class="btn" data-do="add">${ic('plus')}فعالية</button></div><div class="grid" id="grid"></div></section>`;
   grid();
   $('#q').oninput = e => { view.q = e.target.value; e.target.closest('.find').classList.toggle('on', !!view.q); grid(); };
@@ -373,7 +421,7 @@ function grid(){
     <button class="go" data-go="${a.id}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></button>
     <div class="tl"><button class="fav" data-fav="${a.id}" aria-pressed="${!!a.fav}" aria-label="مفضلة">${ic('star')}</button></div>
     <button class="more" data-info="${a.id}" aria-label="تفاصيل ${esc(a.t)}">${ic('more')}</button></article>`).join('')
-    || `<p class="none">${view.q ? 'لا توجد فعالية بهذا الاسم. جرّب كلمة أقصر.' : 'المجلد فارغ. أضف فعالية، أو افتح «كل الفعاليات» واضغط «ترتيب» واسحب إليه.'}</p>`;
+    || `<p class="none">${view.q ? 'لا توجد فعالية بهذا الاسم. جرّب كلمة أقصر.' : 'المجلد فارغ. أضف فعالية، أو افتح «كل الفعاليات»، ثم الترتيب، واسحب إليه.'}</p>`;
 }
 const find = id => S.acts.find(a => a.id === id);
 $('#app').addEventListener('click', e => {
@@ -382,8 +430,9 @@ $('#app').addEventListener('click', e => {
   if(d.go){ S.opened = true; return launch(find(d.go)); }
   if(d.info) return info(d.info);
   if(d.fav) return change(find(d.fav).fav ? 'أزيلت من المفضلة' : 'أضيفت إلى المفضلة', () => { const a = find(d.fav); a.fav = !a.fav; if(view.f === 'fav' && !S.acts.some(x => x.fav)) view.f = 'all'; });
+  if(d.look){ look = +d.look; try { localStorage.setItem(KEY + '.look', look); } catch {} return render(); }
   if(d.f){ view.f = d.f; view.q = ''; return render(); }
-  ({theme:() => { setTheme(isLight() ? 'dark' : 'light'); render(); }, menu, shares, folder:() => folderForm(), efolder:() => folderForm(view.f), sort:() => { sorting = !sorting; view.q = ''; render(); }, add:() => form()})[d.do]?.();
+  ({theme:() => { setTheme(isLight() ? 'dark' : 'light'); render(); }, menu, shares, folder:() => folderForm(), efolder:() => folderForm(view.f), sort:() => { if(!sorting) return sortMenu(); sorting = false; render(); }, add:() => form()})[d.do]?.();
 });
 /* gentle tilt with the pointer */
 $('#app').addEventListener('pointermove', e => { if(e.pointerType !== 'mouse' || sorting || matchMedia('(prefers-reduced-motion:reduce)').matches) return; const c = e.target.closest('.act'); if(!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 7 + 'deg'); c.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 6 + 'deg'); });
@@ -452,7 +501,7 @@ function form(id){
   F.onsubmit = e => { e.preventDefault(); const er = m => { $('.err', dlg).textContent = m; $('.err', dlg).scrollIntoView({block:'center'}); };
     a.t = F.t.value.trim(); a.d = F.d.value.trim(); a.u = F.u.value.trim(); a.f = F.f.value; a.h = a.h.map(h => ({t:h.t.trim(),u:h.u.trim()})).filter(h => h.t || h.u);
     if(!a.t) return er('اكتب اسم الفعالية.'); if(!okUrl(a.u)) return er('رابط الفعالية يجب أن يبدأ بـ https://'); if(a.h.some(h => !h.t || !okUrl(h.u))) return er('كل ملف مساعد يحتاج اسمًا ورابطًا يبدأ بـ https://');
-    a.img = keep(a.img); onShut = null; closeDlg(); change(id ? 'حُفظ التعديل' : 'أضيفت الفعالية', () => { if(id) S.acts = S.acts.map(x => x.id === id ? a : x); else { a.id = uid(); S.acts.unshift(a); } }); };
+    a.img = keep(a.img); onShut = null; closeDlg(); change(id ? 'حُفظ التعديل' : 'أضيفت الفعالية', () => { if(id) S.acts = S.acts.map(x => x.id === id ? a : x); else { a.id = uid(); a.at = Date.now(); S.acts.unshift(a); } }); };
   if(id) $('#del').onclick = () => { closeDlg(); change('حُذفت من مكتبك', () => { S.acts = S.acts.filter(x => x.id !== id); S.shares.forEach(s => s.ids = s.ids.filter(x => x !== id)); }); };
 }
 function folderForm(id){
@@ -511,7 +560,7 @@ function visitor(code){
   const s = S.shares.find(x => x.code === code); document.body.className = 'guest';
   if(!s || !s.on) { guest = {acts:[]}; $('#app').innerHTML = `<section class="hero" style="min-height:100dvh">${artHTML}<div class="say"><h1>هذا الرابط لم يعد متاحًا</h1><p class="d">اطلب رابطًا جديدًا ممن أرسله إليك.</p></div></section>`; return; }
   guest = {acts:s.ids.map(find).filter(Boolean)};
-  $('#app').innerHTML = `<section class="hero">${artHTML}<div class="say"><h1>فعاليات مجد سمارة</h1><p class="d">اختر فعالية، وتبدأ مباشرة.</p></div></section><div class="grid">${guest.acts.map(a => `<article class="act"><div class="pic"><img src="${esc(pic(a))}" alt=""></div><div class="rim"></div><button class="go" data-go="${a.id}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></button></article>`).join('')}</div>`;
+  $('#app').innerHTML = `<div class="scene" aria-hidden="true"></div><section class="hero">${artHTML}<div class="say"><h1>فعاليات مجد سمارة</h1><p class="d">اختر فعالية، وتبدأ مباشرة.</p></div></section><div class="grid">${guest.acts.map(a => `<article class="act"><div class="pic"><img src="${esc(pic(a))}" alt=""></div><div class="rim"></div><button class="go" data-go="${a.id}"><b>${esc(a.t)}</b><span>${esc(a.d)}</span></button></article>`).join('')}</div>`;
 }
 
 /* ---------- sky ---------- */
